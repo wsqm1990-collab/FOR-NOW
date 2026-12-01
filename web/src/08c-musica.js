@@ -14,7 +14,7 @@ function salvarFundos(l) {
   if (prefs().musica.fundo) setPref('musica.fundo', null);
 }
 /* o volume com que cada tipo de som entra por baixo da música */
-const volFundo = v => (v.startsWith('midia/binaural/') || v.startsWith('midia/frequencias/') ? 0.3 : 0.45);
+const volFundo = v => (ehTom(v) ? 0.3 : 0.45);
 
 const Mus = {
   /* as músicas começando pela escolhida: as do mesmo uso (relaxar, focar...), ou, para dormir e

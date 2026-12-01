@@ -190,7 +190,7 @@ label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem;
 
 /* frequências: um rótulo pequeno para cada uso, com os tons dele embaixo */
 .rotulo-uso { font-size: 0.92rem; font-weight: 600; color: var(--muted); margin: 0.7rem 0 0.35rem; }
-.freqs .grupo + .rotulo-uso { margin-top: 0.9rem; }
+.por-uso .grupo + .rotulo-uso { margin-top: 0.9rem; }
 
 /* som por baixo da música, no tocador */
 .extra { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.6rem 0 0.2rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); }

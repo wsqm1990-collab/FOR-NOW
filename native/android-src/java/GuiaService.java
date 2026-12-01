@@ -67,7 +67,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         String[] lista = new String[0];
         int faixa = 0;
         MediaPlayer atual, proximo;    // playing now / the next one, while they cross
-        Tom tom;                       // a binaural beat or a frequency, made on the phone (no file, no joint)
+        Tom tom;                       // a binaural beat, a frequency or a nootropic pulse, made on the phone (no file, no joint)
         long cruzIni = 0, cruzMs = 5000;
         float alvo = 1f, vol = 1f;     // this layer's volume (from the page) and where it is now
         boolean saindo = false;        // fading out, to be removed

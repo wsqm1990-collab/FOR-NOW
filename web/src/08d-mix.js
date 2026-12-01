@@ -1,5 +1,5 @@
 /* ---------- meus mixes ----------
-   Um mix junta uma música (se quiser) com sons da natureza, ruídos e batidas binaurais, cada um no
+   Um mix junta uma música (se quiser) com sons da natureza, ruídos, binaurais e nootrópicos, cada um no
    seu volume. Enquanto monta, você ouve ao vivo (pelo Android).
    Ao salvar, o app decide sozinho para que ele serve (relaxar, focar, acalmar ou dormir) somando
    o peso de cada som pelo volume dele no conjunto, e diz por quê. Dá para trocar, se discordar. */
@@ -54,7 +54,7 @@ const Mix = {
       /* uma música de cada vez (duas músicas juntas desafinam); o resto vai por baixo */
       if (musica) e.camadas = e.camadas.filter(c => !c.v.startsWith('midia/musicas/'));
       if (e.camadas.length >= 5) e.camadas.splice(e.camadas.findIndex(c => !c.v.startsWith('midia/musicas/')), 1);
-      e.camadas.push({ v, vol: musica ? 0.85 : v.startsWith('midia/binaural/') ? 0.35 : v.startsWith('midia/frequencias/') ? 0.3 : 0.5 });
+      e.camadas.push({ v, vol: musica ? 0.85 : v.startsWith('midia/binaural/') ? 0.35 : ehTom(v) ? 0.3 : 0.5 });
     }
     this.ouvir();
   },

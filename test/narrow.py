@@ -89,7 +89,7 @@ async def main():
             await page.evaluate('Sessao.ativa && Sessao.sair()')
             await ver('music-rain-under', "(() => { Mus.tocar('R08', false); Guia.setExtras([{ v: 'midia/sons/N06.ogg', vol: 0.3 }]); render(); })()", 400)
             await ver('music-under-sheet', 'folhaExtra()', 300)
-            await page.evaluate("(() => { fecharFolha(); Guia.setExtras([{ v: 'midia/sons/N02.ogg', vol: 0.45 }, { v: 'midia/binaural/delta.ogg', vol: 0.3 }, { v: 'midia/frequencias/f528.ogg', vol: 0.3 }, { v: 'midia/ruidos/rosa.ogg', vol: 0.45 }]); render(); })()")
+            await page.evaluate("(() => { fecharFolha(); Guia.setExtras([{ v: 'midia/sons/N02.ogg', vol: 0.45 }, { v: 'midia/binaural/delta.ogg', vol: 0.3 }, { v: 'midia/frequencias/f528.ogg', vol: 0.3 }, { v: 'midia/nootropicos/ruido16.ogg', vol: 0.45 }]); render(); })()")
             await ver('music-528-under', None)
             await page.evaluate("(() => { fecharFolha(); Sessao.ativa && Sessao.sair(); setPref('musica.fundos', []); })()")
             await ver('sound-sheet', "folhaSons('paz', 'midia/sons/N01.ogg')", 300)

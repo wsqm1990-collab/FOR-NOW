@@ -39,6 +39,12 @@ const SONS = [
   ['midia/binaural/alfa.ogg', ['Binaural alpha, 10\u00a0Hz', 'Binaural alfa, 10\u00a0Hz', 'Binaural alfa, 10\u00a0Hz'], 'binaural'],
   ['midia/binaural/beta.ogg', ['Binaural beta, 16\u00a0Hz', 'Binaural beta, 16\u00a0Hz', 'Binaural beta, 16\u00a0Hz'], 'binaural'],
   ['midia/binaural/gama.ogg', ['Binaural gamma, 40\u00a0Hz', 'Binaural gama, 40\u00a0Hz', 'Binaural gamma, 40\u00a0Hz'], 'binaural'],
+  /* sons nootrópicos: pulsam num ritmo fixo, também feitos no celular (veja PULSOS); não precisam de fones */
+  ['midia/nootropicos/alfa10.ogg', ['Relax awake, 10\u00a0Hz', 'Relaxar acordado, 10\u00a0Hz', 'Relajarse despierto, 10\u00a0Hz'], 'nootropico'],
+  ['midia/nootropicos/smr14.ogg', ['Calm focus, 14\u00a0Hz', 'Foco calmo, 14\u00a0Hz', 'Foco tranquilo, 14\u00a0Hz'], 'nootropico'],
+  ['midia/nootropicos/beta18.ogg', ['Active focus, 18\u00a0Hz', 'Foco ativo, 18\u00a0Hz', 'Foco activo, 18\u00a0Hz'], 'nootropico'],
+  ['midia/nootropicos/gama40.ogg', ['Memory, 40\u00a0Hz', 'Memória, 40\u00a0Hz', 'Memoria, 40\u00a0Hz'], 'nootropico'],
+  ['midia/nootropicos/ruido16.ogg', ['Attention noise, 16\u00a0Hz', 'Ruído de atenção, 16\u00a0Hz', 'Ruido de atención, 16\u00a0Hz'], 'nootropico'],
   ['midia/frequencias/f174.ogg', ['174\u00a0Hz', '174\u00a0Hz', '174\u00a0Hz'], 'frequencia'],
   ['midia/frequencias/f285.ogg', ['285\u00a0Hz', '285\u00a0Hz', '285\u00a0Hz'], 'frequencia'],
   ['midia/frequencias/f396.ogg', ['396\u00a0Hz', '396\u00a0Hz', '396\u00a0Hz'], 'frequencia'],
@@ -82,6 +88,7 @@ const CATEGORIAS = [
   ['natureza', ['Nature', 'Natureza', 'Naturaleza']],
   ['ruido', ['Noise', 'Ruídos', 'Ruidos']],
   ['binaural', ['Binaural', 'Binaurais', 'Binaurales']],
+  ['nootropico', ['Nootropic', 'Nootrópicos', 'Nootrópicos']],
   ['frequencia', ['Frequencies', 'Frequências', 'Frecuencias']],
 ];
 /* tons feitos no celular, sem arquivo: um tom gravado que repete tremeria um instante a cada emenda.
@@ -106,6 +113,18 @@ const TONS = {
   'midia/frequencias/f741.ogg': [741, 741, -30.1, 0],
   'midia/frequencias/f852.ogg': [852, 852, -30.3, 0],
   'midia/frequencias/f963.ogg': [963, 963, -30.3, 0],
+};
+/* sons nootrópicos, também feitos no celular. Pulsam num ritmo fixo e não precisam de fones.
+   iso: um tom que cresce e some N vezes por segundo, sem estalo (isocrônico) [ritmo, hertz do tom, LUFS];
+   ruido: ruído rosa, cada ouvido o seu, pulsando N vezes por segundo [ritmo, profundidade 0..1, LUFS].
+   Os tons ficam numa escala pentatônica (sol, lá, dó, mi): tocando juntos, não brigam; os graves vêm
+   um pouco mais fortes, como nas frequências. */
+const PULSOS = {
+  'midia/nootropicos/alfa10.ogg': ['iso', 10, 196, -25],
+  'midia/nootropicos/smr14.ogg': ['iso', 14, 220, -25.5],
+  'midia/nootropicos/beta18.ogg': ['iso', 18, 261.63, -26.5],
+  'midia/nootropicos/gama40.ogg': ['iso', 40, 329.63, -27.5],
+  'midia/nootropicos/ruido16.ogg': ['ruido', 16, 0.5, -27],
 };
 /* as 12 frequências, na ordem de sempre (7,83 e 40 Hz só se ouvem como batida binaural) */
 const FREQUENCIAS = [
@@ -155,9 +174,9 @@ const PERFIL = {
   'midia/ruidos/marrom.ogg': [[0.05, 0.50, 0.10, 0.35], ['Deep, even noise, like a distant river; covers other sounds', 'Ruído grave e uniforme, como um rio distante; cobre outros barulhos', 'Ruido grave y uniforme, como un río lejano; tapa otros ruidos']],
   'midia/ruidos/rosa.ogg': [[0.10, 0.25, 0.15, 0.50], ['Balanced noise, like fine steady rain', 'Ruído equilibrado, como chuva fina e constante', 'Ruido equilibrado, como lluvia fina y constante']],
   'midia/ruidos/branco.ogg': [[0.05, 0.65, 0.05, 0.25], ['Even hiss that covers voices and noise', 'Chiado uniforme que cobre vozes e barulhos', 'Siseo uniforme que tapa voces y ruidos']],
-  'midia/binaural/delta.ogg': [[0.05, 0.00, 0.15, 0.80], ['A tone in each ear, heard as a very slow pulse (2 per second). Headphones.', 'Um tom em cada ouvido, ouvido como um pulso bem lento (2 por segundo). Use fones.', 'Un tono en cada oído, que se oye como un pulso muy lento (2 por segundo). Usa auriculares.']],
-  'midia/binaural/teta.ogg': [[0.20, 0.00, 0.60, 0.20], ['Slow pulse (6 per second), common in meditation. Headphones.', 'Pulso lento (6 por segundo), comum em meditação. Use fones.', 'Pulso lento (6 por segundo), común en meditación. Usa auriculares.']],
-  'midia/binaural/schumann.ogg': [[0.25, 0.00, 0.55, 0.20], ['A beat of 7.83 per second, the frequency of the Schumann resonance (of Earth\'s atmosphere); used to meditate. Headphones.', 'Batida de 7,83 por segundo, a frequência da ressonância Schumann (da atmosfera da Terra); usada para meditar. Use fones.', 'Pulso de 7,83 por segundo, la frecuencia de la resonancia Schumann (de la atmósfera de la Tierra); se usa para meditar. Usa auriculares.']],
+  'midia/binaural/delta.ogg': [[0.05, 0.00, 0.15, 0.80], ['To fall asleep: a very slow pulse, 2 per second, the rhythm of deep sleep (delta). Headphones.', 'Para pegar no sono: pulso bem lento, 2 por segundo, o ritmo do sono profundo (delta). Use fones.', 'Para dormirte: pulso muy lento, 2 por segundo, el ritmo del sueño profundo (delta). Usa auriculares.']],
+  'midia/binaural/teta.ogg': [[0.20, 0.00, 0.60, 0.20], ['To calm down and meditate: a slow pulse, 6 per second, the rhythm of deep relaxation (theta). Headphones.', 'Para acalmar e meditar: pulso lento, 6 por segundo, o ritmo do relaxamento profundo (teta). Use fones.', 'Para calmarte y meditar: pulso lento, 6 por segundo, el ritmo de la relajación profunda (theta). Usa auriculares.']],
+  'midia/binaural/schumann.ogg': [[0.25, 0.00, 0.55, 0.20], ['To calm down and meditate: 7.83 per second, the Schumann resonance (a natural rhythm of Earth\'s atmosphere). Headphones.', 'Para acalmar e meditar: 7,83 por segundo, a ressonância Schumann (um ritmo natural da atmosfera da Terra). Use fones.', 'Para calmarte y meditar: 7,83 por segundo, la resonancia Schumann (un ritmo natural de la atmósfera de la Tierra). Usa auriculares.']],
   'midia/frequencias/f174.ogg': [[0.15, 0.00, 0.25, 0.60], ['Pure tone, the deepest. Traditionally: safety and relief', 'Tom puro, o mais grave. Na tradição: segurança e alívio', 'Tono puro, el más grave. En la tradición: seguridad y alivio']],
   'midia/frequencias/f285.ogg': [[0.25, 0.00, 0.20, 0.55], ['Pure tone, low and warm. Traditionally: restoring the body', 'Tom puro, grave e quente. Na tradição: restaurar o corpo', 'Tono puro, grave y cálido. En la tradición: restaurar el cuerpo']],
   'midia/frequencias/f396.ogg': [[0.20, 0.00, 0.60, 0.20], ['Pure tone, low-mid. Traditionally: letting go of fear and guilt', 'Tom puro, médio-grave. Na tradição: soltar o medo e a culpa', 'Tono puro, medio grave. En la tradición: soltar el miedo y la culpa']],
@@ -168,9 +187,15 @@ const PERFIL = {
   'midia/frequencias/f741.ogg': [[0.15, 0.65, 0.15, 0.05], ['Pure tone, high. Traditionally: clarity and expression', 'Tom puro, agudo. Na tradição: clareza e expressão', 'Tono puro, agudo. En la tradición: claridad y expresión']],
   'midia/frequencias/f852.ogg': [[0.15, 0.65, 0.15, 0.05], ['Pure tone, high. Traditionally: intuition', 'Tom puro, agudo. Na tradição: intuição', 'Tono puro, agudo. En la tradición: intuición']],
   'midia/frequencias/f963.ogg': [[0.15, 0.65, 0.15, 0.05], ['Pure tone, the highest. Traditionally: spiritual connection', 'Tom puro, o mais agudo. Na tradição: conexão espiritual', 'Tono puro, el más agudo. En la tradición: conexión espiritual']],
-  'midia/binaural/alfa.ogg': [[0.60, 0.20, 0.15, 0.05], ['Pulse of 10 per second, linked to awake calm. Headphones.', 'Pulso de 10 por segundo, ligado à calma acordada. Use fones.', 'Pulso de 10 por segundo, ligado a la calma despierta. Usa auriculares.']],
-  'midia/binaural/beta.ogg': [[0.05, 0.85, 0.05, 0.05], ['Faster pulse (16 per second), for attention. Headphones.', 'Pulso mais rápido (16 por segundo), para atenção. Use fones.', 'Pulso más rápido (16 por segundo), para la atención. Usa auriculares.']],
-  'midia/binaural/gama.ogg': [[0.05, 0.85, 0.05, 0.05], ['Fast pulse (40 per second), used for concentration. Headphones.', 'Pulso rápido (40 por segundo), usado para concentração. Use fones.', 'Pulso rápido (40 por segundo), usado para concentrarse. Usa auriculares.']],
+  'midia/binaural/alfa.ogg': [[0.60, 0.20, 0.15, 0.05], ['To relax without getting sleepy: 10 per second, the rhythm of awake calm (alpha). Headphones.', 'Para relaxar sem dar sono: 10 por segundo, o ritmo da calma acordada (alfa). Use fones.', 'Para relajarte sin que te dé sueño: 10 por segundo, el ritmo de la calma despierta (alfa). Usa auriculares.']],
+  'midia/binaural/beta.ogg': [[0.05, 0.85, 0.05, 0.05], ['To focus and stay alert: 16 per second, the rhythm of active thinking (beta). Headphones.', 'Para focar e ficar alerta: 16 por segundo, o ritmo do pensamento ativo (beta). Use fones.', 'Para concentrarte y estar alerta: 16 por segundo, el ritmo del pensamiento activo (beta). Usa auriculares.']],
+  'midia/binaural/gama.ogg': [[0.05, 0.85, 0.05, 0.05], ['For concentration and memory: 40 per second, the gamma rhythm, studied in memory research. Headphones.', 'Para concentração e memória: 40 por segundo, o ritmo gama, estudado em pesquisas sobre memória. Use fones.', 'Para la concentración y la memoria: 40 por segundo, el ritmo gamma, estudiado en investigaciones sobre la memoria. Usa auriculares.']],
+  /* nootrópicos: o que cada um faz vem do ritmo do cérebro a que corresponde; a pesquisa é pequena */
+  'midia/nootropicos/alfa10.ogg': [[0.60, 0.25, 0.10, 0.05], ['To relax without getting sleepy: a tone that pulses 10 times a second (alpha, the rhythm of awake calm).', 'Para relaxar sem dar sono: um tom que pulsa 10 vezes por segundo (alfa, o ritmo da calma acordada).', 'Para relajarte sin que te dé sueño: un tono que pulsa 10 veces por segundo (alfa, el ritmo de la calma despierta).']],
+  'midia/nootropicos/smr14.ogg': [[0.15, 0.75, 0.05, 0.05], ['For calm focus, like reading or studying: pulses 14 times a second (SMR, the rhythm of still, relaxed attention).', 'Para foco calmo, como ler ou estudar: pulsa 14 vezes por segundo (SMR, o ritmo da atenção tranquila).', 'Para un foco tranquilo, como leer o estudiar: pulsa 14 veces por segundo (SMR, el ritmo de la atención tranquila).']],
+  'midia/nootropicos/beta18.ogg': [[0.05, 0.85, 0.05, 0.05], ['For active focus, tasks that need energy: pulses 18 times a second (beta, the rhythm of active thinking).', 'Para foco ativo, tarefas que pedem energia: pulsa 18 vezes por segundo (beta, o ritmo do pensamento ativo).', 'Para un foco activo, tareas que piden energía: pulsa 18 veces por segundo (beta, el ritmo del pensamiento activo).']],
+  'midia/nootropicos/gama40.ogg': [[0.05, 0.85, 0.05, 0.05], ['For concentration and memory: pulses 40 times a second (gamma). 40\u00a0Hz sound is being studied for memory; results are still early.', 'Para concentração e memória: pulsa 40 vezes por segundo (gama). O som de 40\u00a0Hz está sendo estudado para a memória; os resultados ainda são iniciais.', 'Para la concentración y la memoria: pulsa 40 veces por segundo (gamma). El sonido de 40\u00a0Hz se estudia para la memoria; los resultados aún son iniciales.']],
+  'midia/nootropicos/ruido16.ogg': [[0.05, 0.85, 0.05, 0.05], ['For attention, if you get distracted easily: pink noise pulsing 16 times a second. In studies, noise and a 16\u00a0Hz pulse helped a little those who struggle more to focus; for others, noise can get in the way.', 'Para atenção, se você se distrai fácil: ruído rosa pulsando 16 vezes por segundo. Em estudos, ruído e pulso de 16\u00a0Hz ajudaram um pouco quem tem mais dificuldade de foco; em quem não tem, o ruído pode atrapalhar.', 'Para la atención, si te distraes fácil: ruido rosa que pulsa 16 veces por segundo. En estudios, el ruido y un pulso de 16\u00a0Hz ayudaron un poco a quien más le cuesta concentrarse; a los demás, el ruido les puede estorbar.']],
   'midia/musicas/R01.ogg': [[0.60, 0.15, 0.15, 0.10], ['Real piano: a calm, singing melody', 'Piano de verdade: melodia cantada e tranquila', 'Piano real: melodía cantada y tranquila']],
   'midia/musicas/R02.ogg': [[0.25, 0.05, 0.55, 0.15], ['Real piano, slow and soft, a little wistful', 'Piano de verdade, lento e suave, um pouco melancólico', 'Piano real, lento y suave, algo melancólico']],
   'midia/musicas/R03.ogg': [[0.20, 0.05, 0.15, 0.60], ['Real piano, soft and flowing, unhurried', 'Piano de verdade, macio, fluindo sem pressa', 'Piano real, suave, fluye sin prisa']],
@@ -200,13 +225,24 @@ function listaDoEstilo(v) {
 /* versão 8D: o som gira devagar em volta de você (com fones). Só no que vai para o Android. */
 const tem8D = v => /^midia\/(musicas|sons)\/\w+\.ogg$/.test(v || '');
 const com8D = v => (prefs().oitoD && temMidia() && tem8D(v)) ? v.replace('midia/', 'midia/8d/') : v;
-/* o nome que vai ao Android: um tom vai como receita ("tom:esq:dir:nível:harmônico"), o resto como arquivo */
+/* o nome que vai ao Android: um som feito no celular vai como receita, o resto como arquivo.
+   "tom:esq:dir:nível:harmônico", "iso:hertz:ritmo:nível", "ruido:rosa:ritmo:profundidade:nível" */
 const nativo = v => {
+  const p = PULSOS[v];
+  if (p) {
+    const pot = Math.pow(10, (p[3] + 0.691) / 10);      /* a potência, somando os dois ouvidos, que dá esses LUFS */
+    if (p[0] === 'iso') return `iso:${p[2]}:${p[1]}:${Math.sqrt(pot * 8 / 3).toFixed(5)}`;   /* o pulso (sen²) deixa 3/8 da potência de um tom firme */
+    const d = p[2];                                      /* ruído rosa de RMS 1 por ouvido; o filtro de LUFS o ouve ~0,34 dB mais alto */
+    return `ruido:rosa:${p[1]}:${d}:${Math.sqrt(pot / (1.081 * 2 * (1 - d + 3 * d * d / 8))).toFixed(5)}`;
+  }
   const t = TONS[v];
   if (!t) return com8D(v);
   const nivel = Math.pow(10, (t[2] + 0.691) / 20);      /* pico de um seno que dá esses LUFS nos dois ouvidos */
   return `tom:${t[0]}:${t[1]}:${nivel.toFixed(5)}:${t[3]}`;
 };
+const ehReceita = id => /^(tom|iso|ruido):/.test(id || '');
+/* um tom (binaural, frequência ou nootrópico pulsante) entra por baixo mais baixo que natureza e ruído */
+const ehTom = v => !!TONS[v] || (PULSOS[v] || [])[0] === 'iso';
 /* gravações só existem no app instalado; no navegador ficam os sons feitos em código */
 const temMidia = () => !!(Nat.on && window.__fnMidia !== false);
 const listaSons = () => FUNDOS.filter(f => f.c !== 'reserva' && (temMidia() || !f.v.startsWith('midia/'))).map(f => [f.v, tr(f.n)]);

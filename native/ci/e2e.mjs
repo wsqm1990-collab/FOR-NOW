@@ -326,6 +326,20 @@ async function main() {
     (lct.match(/W ForNow[^\n]+/g) || []).slice(0, 4), false);
   await cabe('music with a frequency underneath');
   screen('15c-music-528-underneath');
+
+  // ---- nootropic sounds underneath: a pulsing tone and a pulsing pink noise, both made on the phone
+  limparLog();
+  await click(A('extraEscolher'), 800);
+  await click('#folha ' + A('extraSom', '[data-v="midia/nootropicos/smr14.ogg"]'), 2500);
+  await click(A('extraEscolher'), 800);
+  await click('#folha ' + A('extraSom', '[data-v="midia/nootropicos/ruido16.ogg"]'), 3000);
+  const lcn = logcat();
+  const stN = await ev(`Nat.call('guiaState')`);
+  check('music: a pulsing tone and a pulsing noise join underneath, made on the phone (5 layers)', /som iso:220:14:/.test(lcn) && /som ruido:rosa:16:0\.5:/.test(lcn) && /mix 5 camadas/.test(lcn) && stN && stN.running && !stN.pausadoEm,
+    (lcn.match(/(som|mix|receita) [^\n]+/g) || []).slice(0, 8));
+  check('the nootropic sounds made no error on the phone', !/W ForNow.*(tom|receita)/.test(lcn), (lcn.match(/W ForNow[^\n]+/g) || []).slice(0, 4), false);
+  await cabe('music with nootropic sounds underneath');
+  screen('15d-music-nootropic-underneath');
   await click(A('sSair'), 800);
   await ev(`setPref('musica.fundos', [])`);
   await click(A('musDormir'), 2500);

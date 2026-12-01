@@ -509,7 +509,7 @@ function viewRespSessao(g) {
 /* ----- músicas e sono ----- */
 /* uma linha da lista: ícone, nome e para quê; um mix tem o lápis para editar */
 function linhaFundo(x) {
-  const ic = x.mix ? icone('mix') : x.musica ? icone('musica') : x.c === 'binaural' ? icone('binaural') : x.c === 'frequencia' ? icone('onda') : x.c === 'ruido' ? icone('ruido') : icone('natureza');
+  const ic = x.mix ? icone('mix') : x.musica ? icone('musica') : x.c === 'binaural' ? icone('binaural') : x.c === 'nootropico' ? icone('nootropico') : x.c === 'frequencia' ? icone('onda') : x.c === 'ruido' ? icone('ruido') : icone('natureza');
   const det = x.mix ? `${t('my_mix')}: ${Mix.descricao(x.mix)}` : porQue(x.v);
   const tocar = `<button class="linha-item" data-a="musTocar" data-v="${esc(x.musica || x.v)}">${ic}<span class="txt"><span class="t">${esc(x.nome)}</span><span class="d">${esc(det)}</span></span></button>`;
   return x.mix ? `<div class="linha-mix">${tocar}<button class="icone editar" data-a="mixEditar" data-id="${esc(x.mix.id)}" aria-label="${esc(t('edit_x', { s: x.nome }))}">${icone('lapis')}</button></div>` : tocar;
@@ -521,6 +521,7 @@ function viewMusica() {
     ['music_songs', lista.filter(x => x.musica)],
     ['music_nature', lista.filter(x => x.c === 'natureza')],
     ['music_tones', lista.filter(x => x.c === 'ruido' || x.c === 'binaural')],
+    ['music_nootropics', lista.filter(x => x.c === 'nootropico'), 'nootropic_det'],
     ['music_freqs', lista.filter(x => x.c === 'frequencia'), 'freq_det'],
     ['my_mixes', lista.filter(x => x.mix)],
   ].filter(([, l]) => l.length);
@@ -547,7 +548,7 @@ function viewMix() {
   if (!e) { S.tela = 'musica'; return viewMusica(); }
   const chipMix = (v, nome) => `<button class="chip" data-a="mixCamada" data-v="${esc(v)}" aria-pressed="${Mix.tem(v)}">${esc(nome)}</button>`;
   const de = c => FUNDOS.filter(f => f.c === c && (temMidia() || !f.v.startsWith('midia/')));
-  const natureza = de('natureza'), ruidos = de('ruido'), binaurais = de('binaural');
+  const natureza = de('natureza'), ruidos = de('ruido');
   const musicas = FUNDOS.filter(f => f.musica);
   const vol = c => `<div class="item mix-vol"><div class="txt">${esc(nomeSom(c.v))}</div>
       <input type="range" min="5" max="100" step="5" value="${Math.round(c.vol * 100)}" data-in="mixVol" data-v="${esc(c.v)}" aria-label="${esc(t('volume_of', { s: nomeSom(c.v) }))}">
@@ -560,9 +561,9 @@ function viewMix() {
       <div class="grupo">${musicas.map(f => chipMix(f.v, tr(f.n))).join('')}</div></div>
     <div class="secao"><h2>${esc(t('mix_nature'))}</h2><div class="grupo">${natureza.map(f => chipMix(f.v, tr(f.n))).join('')}</div></div>
     <div class="secao"><h2>${esc(t('music_noise'))}</h2><div class="grupo">${ruidos.map(f => chipMix(f.v, tr(f.n))).join('')}</div></div>
-    <div class="secao"><h2>${esc(t('music_binaural'))}</h2><p class="pequeno">${esc(t('binaural_det'))}</p>
-      <div class="grupo">${binaurais.map(f => chipMix(f.v, tr(f.n))).join('')}</div></div>
-    ${temMidia() ? `<div class="secao freqs"><h2>${esc(t('music_freqs'))}</h2><p class="pequeno">${esc(t('freq_det'))}</p>${freqPorUso(chipMix)}</div>` : ''}
+    <div class="secao por-uso"><h2>${esc(t('music_binaural'))}</h2><p class="pequeno">${esc(t('binaural_det'))}</p>${porUso(daCategoria('binaural'), chipMix)}</div>
+    ${temMidia() ? `<div class="secao por-uso"><h2>${esc(t('music_nootropics'))}</h2><p class="pequeno">${esc(t('nootropic_det'))}</p>${porUso(daCategoria('nootropico'), chipMix)}</div>
+    <div class="secao freqs por-uso"><h2>${esc(t('music_freqs'))}</h2><p class="pequeno">${esc(t('freq_det'))}</p>${freqPorUso(chipMix)}</div>` : ''}
     <div class="secao"><h2>${esc(t('mix_volumes'))}</h2>${e.camadas.length ? e.camadas.map(vol).join('') : `<p class="pequeno">${esc(t('mix_empty'))}</p>`}</div>
     ${temMidia() ? `<div class="secao">${linha8D()}</div>` : ''}
     <div class="cartao mix-uso" id="mix-uso">${mixUsoHtml()}</div>
@@ -604,13 +605,17 @@ function viewMusSessao(g) {
     <div class="barra">${pausado ? botao('sContinuar', t('resume')) : botao('sPausar', t('pause'))}${varias ? botao('musProxima', t('next_track')) : ''}${botao('sSair', t('stop'))}</div>
   </section>`;
 }
-/* "sons por baixo": até 4 camadas (natureza, ruído, binaural, frequência) tocando junto com a música,
-   cada uma no volume que quiser */
-const iconeFundo = v => icone(v.startsWith('midia/binaural/') ? 'binaural' : v.startsWith('midia/frequencias/') ? 'onda' : v.startsWith('midia/ruidos/') ? 'ruido' : 'natureza');
+/* "sons por baixo": até 4 camadas (natureza, ruído, binaural, nootrópico, frequência) tocando junto com
+   a música, cada uma no volume que quiser */
+const iconeFundo = v => icone(v.startsWith('midia/binaural/') ? 'binaural' : v.startsWith('midia/nootropicos/') ? 'nootropico' : v.startsWith('midia/frequencias/') ? 'onda' : v.startsWith('midia/ruidos/') ? 'ruido' : 'natureza');
+/* binaurais, nootrópicos e frequências dizem para que servem também no tocador (o nome não diz tudo).
+   Ali vai só a primeira frase dos binaurais e nootrópicos; a lista de músicas mostra tudo, com a pesquisa. */
+const dizPraQue = v => /^midia\/(binaural|nootropicos|frequencias)\//.test(v);
+const praQueCurto = v => (v.startsWith('midia/frequencias/') ? porQue(v) : porQue(v).replace(/\.\s[\s\S]*$/, '.'));
 function blocoExtra(g) {
   const l = extrasDe(g);
   const linha = x => `<div class="extra-camada">
-      <div class="extra-nome">${iconeFundo(x.v)}<span class="txt"><span class="t">${esc(nomeSom(x.v))}</span>${x.v.startsWith('midia/frequencias/') ? `<span class="d">${esc(porQue(x.v))}</span>` : ''}</span>
+      <div class="extra-nome">${iconeFundo(x.v)}<span class="txt"><span class="t">${esc(nomeSom(x.v))}</span>${dizPraQue(x.v) ? `<span class="d">${esc(praQueCurto(x.v))}</span>` : ''}</span>
         <button class="icone" data-a="extraTirar" data-v="${esc(x.v)}" aria-label="${esc(t('remove_x', { s: nomeSom(x.v) }))}">✕</button></div>
       <input type="range" min="5" max="100" step="5" value="${Math.round(x.vol * 100)}" data-in="extraVol" data-v="${esc(x.v)}" aria-label="${esc(t('volume_of', { s: nomeSom(x.v) }))}">
     </div>`;
@@ -621,11 +626,14 @@ function blocoExtra(g) {
     ${l.some(x => x.v.startsWith('midia/binaural/')) ? `<p class="pequeno centro">${esc(t('binaural_phones'))}</p>` : ''}
   </div>`;
 }
-/* as 12 frequências, separadas pelo que cada uma costuma fazer (do grave ao agudo em cada uso) */
-function freqPorUso(chip) {
-  return USOS.map(u => [u, FREQUENCIAS.filter(([v]) => usoDe(v) === u)]).filter(([, l]) => l.length)
+/* sons separados pelo que cada um costuma fazer: "Para relaxar", "Para focar"... ([valor, nomes]) */
+function porUso(lista, chip) {
+  return USOS.map(u => [u, lista.filter(([v]) => usoDe(v) === u)]).filter(([, l]) => l.length)
     .map(([u, l]) => `<p class="rotulo-uso">${esc(tr(USO_TITULO[u]))}</p><div class="grupo">${l.map(([v, n]) => chip(v, tr(n))).join('')}</div>`).join('');
 }
+const daCategoria = c => FUNDOS.filter(f => f.c === c).map(f => [f.v, f.n]);
+/* as 12 frequências (do grave ao agudo em cada uso) */
+const freqPorUso = chip => porUso(FREQUENCIAS, chip);
 function folhaExtra() {
   const l = extrasDe(Guia.g);
   const tem = v => l.some(x => x.v === v);
@@ -635,8 +643,9 @@ function folhaExtra() {
     ${l.length ? `<div class="grupo">${chip('silencio', t('bg_clear'))}</div>` : ''}
     <div class="secao"><h2>${esc(t('mix_nature'))}</h2><div class="grupo">${de('natureza').map(f => chip(f.v, tr(f.n))).join('')}</div></div>
     <div class="secao"><h2>${esc(t('music_noise'))}</h2><div class="grupo">${de('ruido').map(f => chip(f.v, tr(f.n))).join('')}</div></div>
-    <div class="secao"><h2>${esc(t('music_binaural'))}</h2><p class="pequeno">${esc(t('binaural_det'))}</p><div class="grupo">${de('binaural').map(f => chip(f.v, tr(f.n))).join('')}</div></div>
-    <div class="secao freqs"><h2>${esc(t('music_freqs'))}</h2><p class="pequeno">${esc(t('freq_det'))} ${esc(t('freq_under'))}</p>${freqPorUso(chip)}</div>
+    <div class="secao por-uso"><h2>${esc(t('music_binaural'))}</h2><p class="pequeno">${esc(t('binaural_det'))}</p>${porUso(daCategoria('binaural'), chip)}</div>
+    <div class="secao por-uso"><h2>${esc(t('music_nootropics'))}</h2><p class="pequeno">${esc(t('nootropic_det'))}</p>${porUso(daCategoria('nootropico'), chip)}</div>
+    <div class="secao freqs por-uso"><h2>${esc(t('music_freqs'))}</h2><p class="pequeno">${esc(t('freq_det'))} ${esc(t('freq_under'))}</p>${freqPorUso(chip)}</div>
     <button class="btn discreto" data-a="fecharFolha">${esc(t('back_word'))}</button>`);
 }
 function atualizarMusica() {
@@ -656,6 +665,7 @@ const ICONES = {
   uso_dormir: '<path d="M19.2 14.6A7.6 7.6 0 1 1 9.4 4.8a6.1 6.1 0 0 0 9.8 9.8z"/>',
   binaural: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
   ruido: '<path d="M3 12h2l1.5-4 2 8 2-10 2 12 2-9 2 6 1.5-3H21"/>',
+  nootropico: '<path d="M9.2 17.5h5.6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.7 10.7c.6.5.9 1.2.9 1.9v1.4h5.6v-1.4c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3.5z"/>',
   onda: '<path d="M2 12c1.7-4.7 3.3-7 5-7s3.3 2.3 5 7 3.3 7 5 7 3.3-2.3 5-7"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   natureza: '<path d="M3 15c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 3.3-1.5 4.8-.6"/><path d="M3 10c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 3.3-1.5 4.8-.6"/>',
