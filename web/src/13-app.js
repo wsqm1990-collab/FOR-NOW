@@ -55,7 +55,7 @@ const ACT = {
     if (e) e.textContent = t('ai_testing');
     const r = await IA.testar();
     const el = $('#ia-estado');
-    const falha = { chave: 'ai_test_fail_chave', credito: 'ai_test_fail_credito', limite: 'ai_test_fail_limite' };
+    const falha = { chave: 'ai_test_fail_chave', credito: 'ai_test_fail_credito', limite: 'ai_test_fail_limite', workspace: 'ai_test_fail_workspace' };
     if (el) el.textContent = r.ok ? t('ai_test_ok', { m: r.modelo || IA.nome() }) : t(falha[r.motivo] || 'ai_test_fail');
   },
   iaApagar: () => { IA.apagar(); render(); aviso(t('ai_deleted')); },

@@ -653,6 +653,20 @@ async def main():
         check('levels and EQ asked by the AI are held to sensible limits', mm['camadas'][1]['eq'] == [0, 0, -9] and mm['camadas'][1]['vol'] > 0.1, mm['camadas'][1])
         check("a line that promises is replaced by the app's own, with the measured level", not any('guarantee' in l for l in mm['porque']['linhas']) and '18' in mm['porque']['linhas'][1] and 'below the music' in mm['porque']['linhas'][1], mm['porque']['linhas'])
         check('it records that Claude made it, and keeps only known research notes', mm['porque']['origem'] == 'claude' and 'naoexiste' not in mm['porque']['notas'] and mm['nome'] == 'Cabin in the rain', mm['porque']['notas'])
+        r = await page.evaluate("""async () => {
+          LS.set('ia.chave', 'sk-ant-api03-SEMWS'); LS.del('ia.modelo'); LS.del('ia.ws');
+          const pedidos = [];
+          window.__mock.ia = o => {
+            pedidos.push(o);
+            if (o.url.includes('/organizations/workspaces')) return { status: 200, text: JSON.stringify({ data: [{ id: 'wrkspc_outro', name: 'Projetos' }, { id: 'wrkspc_padrao', name: 'Default' }] }) };
+            if (!(o.headers || {})['anthropic-workspace-id']) return { status: 400, text: JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'This API key is not tied to a workspace: send anthropic-workspace-id.' } }) };
+            return { status: 200, text: JSON.stringify({ content: [{ type: 'tool_use', name: 'criar_mix', input: { nome: 'Sea', objetivo: 'relaxar', resumo: 'The sea.', camadas: [{ id: 'N02', db: 0, eq: [0, 0, 0], porque: 'Water sounds.' }], notas: ['natureza'] } }] }) };
+          };
+          const m = await Assist.criar('relax with the sea', { fone: false });
+          return { m, ws: LS.get('ia.ws', ''), cab: pedidos.map(x => (x.headers || {})['anthropic-workspace-id'] || '') };
+        }""")
+        check('a key tied to no workspace: the app finds the Default one and asks again with it (as in Swordbell)', r['ws'] == 'wrkspc_padrao' and r['cab'][-1] == 'wrkspc_padrao' and r['m']['porque']['origem'] == 'claude', [r['ws'], r['cab']])
+        await page.evaluate("(() => { LS.set('ia.chave', 'sk-ant-api03-TESTE'); LS.del('ia.ws'); })()")
         r = await page.evaluate("""async () => { window.__mock.ia = o => ({ status: 401, text: '{"type":"error","error":{"type":"authentication_error"}}' }); return await Assist.criar('relax with the sea', { fone: false }); }""")
         check('when the AI refuses the key, the phone makes the mix and says to check the key', r['porque']['origem'] == 'celular' and any('key' in a for a in r['porque']['avisos']) and any(c['v'] == 'midia/sons/N02.ogg' for c in r['camadas']), r['porque']['avisos'])
         r = await page.evaluate("""async () => { window.__mock.ia = o => ({ erro: 'no network' }); return await Assist.criar('focus with a stream', { fone: false }); }""")

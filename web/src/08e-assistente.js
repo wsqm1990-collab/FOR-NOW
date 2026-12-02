@@ -383,8 +383,23 @@ const IA = {
   provedor(k = this.chave()) { return /^sk-ant-/.test(k) ? 'claude' : /^AIza/.test(k) ? 'gemini' : ''; },
   nome(p = this.provedor()) { return p === 'claude' ? 'Claude' : p === 'gemini' ? 'Gemini' : ''; },
   ligada() { return !!(Nat.on && this.provedor()); },
-  salvar(k) { k = String(k || '').trim(); if (!this.provedor(k)) return false; LS.set('ia.chave', k); LS.del('ia.modelo'); return true; },
-  apagar() { LS.del('ia.chave'); LS.del('ia.modelo'); },
+  salvar(k) { k = String(k || '').trim(); if (!this.provedor(k)) return false; LS.set('ia.chave', k); LS.del('ia.modelo'); LS.del('ia.ws'); return true; },
+  apagar() { LS.del('ia.chave'); LS.del('ia.modelo'); LS.del('ia.ws'); },
+  /* uma chave do Claude que não está presa a um workspace precisa dizer qual usar em cada pedido:
+     o app acha o "Default" da conta e guarda (como no Swordbell) */
+  cabClaude(k, json) {
+    const h = { 'x-api-key': k, 'anthropic-version': '2023-06-01' };
+    if (json) h['content-type'] = 'application/json';
+    const ws = LS.get('ia.ws', '');
+    if (ws) h['anthropic-workspace-id'] = ws;
+    return h;
+  },
+  async descobrirWs(k) {
+    const r = await this.http('https://api.anthropic.com/v1/organizations/workspaces?include_default=true&limit=20', { 'x-api-key': k, 'anthropic-version': '2023-06-01' }, null, 'GET');
+    const lista = (r.json && r.json.data) || [];
+    const w = lista.find(x => /default/i.test(x.name || '') || /default/i.test(x.id || '')) || lista[0];
+    return (w && w.id) || '';
+  },
   async http(url, headers, body, metodo = 'POST') {
     const r = await Nat.call('httpJson', { url, headers, body: body ? JSON.stringify(body) : '', metodo, timeoutMs: 60000 });
     let j = null;
@@ -399,7 +414,7 @@ const IA = {
   },
   async achar(p, k) {
     if (p === 'claude') {
-      const r = await this.http('https://api.anthropic.com/v1/models?limit=50', { 'x-api-key': k, 'anthropic-version': '2023-06-01' }, null, 'GET');
+      const r = await this.http('https://api.anthropic.com/v1/models?limit=50', this.cabClaude(k), null, 'GET');
       const ids = ((r.json && r.json.data) || []).map(m => m.id);
       return ids.find(i => /haiku/.test(i)) || ids.find(i => /sonnet/.test(i)) || ids[0] || '';
     }
@@ -417,13 +432,13 @@ const IA = {
     } catch (e) { return { ok: false, motivo: 'rede' }; }
   },
   async pedir(p, k, sistema, usuario, esquema, maxTok = 1800) {
-    let modelo = await this.modelo(p, k);
-    for (let tent = 0; tent < 2; tent++) {
+    let modelo = await this.modelo(p, k), buscouWs = false, trocouModelo = false, semEsquema = false;
+    for (let tent = 0; tent < 4; tent++) {
       let r;
       if (p === 'claude') {
         const corpo = { model: modelo, max_tokens: maxTok, system: sistema, messages: [{ role: 'user', content: usuario }] };
         if (esquema) { corpo.tools = [{ name: 'criar_mix', description: 'Return the mix.', input_schema: esquema }]; corpo.tool_choice = { type: 'tool', name: 'criar_mix' }; }
-        r = await this.http('https://api.anthropic.com/v1/messages', { 'x-api-key': k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, corpo);
+        r = await this.http('https://api.anthropic.com/v1/messages', this.cabClaude(k, true), corpo);
         if (r.status === 200) {
           const blocos = (r.json && r.json.content) || [];
           const uso = blocos.find(b => b.type === 'tool_use');
@@ -432,24 +447,36 @@ const IA = {
           return { ok: true, dados: uso ? uso.input : null, texto: txt, modelo };
         }
       } else {
-        const corpo = { systemInstruction: { parts: [{ text: sistema }] }, contents: [{ role: 'user', parts: [{ text: usuario }] }], generationConfig: { maxOutputTokens: maxTok, temperature: 0.7 } };
-        if (esquema) { corpo.generationConfig.responseMimeType = 'application/json'; corpo.generationConfig.responseJsonSchema = esquema; }
+        const texto = esquema && semEsquema ? `${usuario}\n\nReply with only one JSON object with these keys: ${Object.keys(esquema.properties).join(', ')}.` : usuario;
+        const corpo = { systemInstruction: { parts: [{ text: sistema }] }, contents: [{ role: 'user', parts: [{ text: texto }] }], generationConfig: { maxOutputTokens: maxTok, temperature: 0.7 } };
+        if (esquema) { corpo.generationConfig.responseMimeType = 'application/json'; if (!semEsquema) corpo.generationConfig.responseJsonSchema = esquema; }
         r = await this.http(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, { 'x-goog-api-key': k, 'content-type': 'application/json' }, corpo);
         if (r.status === 200) {
           const txt = (((((r.json || {}).candidates || [])[0] || {}).content || {}).parts || []).map(x => x.text || '').join('');
           let dados = null;
-          if (esquema) { try { dados = JSON.parse(txt); } catch { dados = null; } }
+          if (esquema) { try { dados = JSON.parse(txt.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')); } catch { dados = null; } }
           LS.set('ia.modelo', modelo);
           return { ok: true, dados, texto: txt, modelo };
         }
       }
-      if (r.status === 401 || r.status === 403 || (r.status === 400 && p === 'gemini' && /API key/i.test(JSON.stringify(r.json || {})))) return { ok: false, motivo: 'chave' };
+      const msg = JSON.stringify(r.json || {});
+      if (p === 'claude' && r.status === 400 && /workspace/i.test(msg)) {
+        if (buscouWs) return { ok: false, motivo: 'workspace' };
+        buscouWs = true;
+        const ws = await this.descobrirWs(k);
+        if (ws && ws !== LS.get('ia.ws', '')) { LS.set('ia.ws', ws); continue; }
+        return { ok: false, motivo: 'workspace' };
+      }
+      if (r.status === 401 || r.status === 403 || (r.status === 400 && p === 'gemini' && /API key/i.test(msg))) return { ok: false, motivo: 'chave' };
       if (r.status === 429) return { ok: false, motivo: 'limite' };
-      if ((r.status === 404 || r.status === 400) && tent === 0) {
+      if (r.status === 402 || /credit|billing|balance/i.test(msg)) return { ok: false, motivo: 'credito' };
+      /* o Gemini que não entende o esquema: pede só o JSON, sem ele */
+      if (p === 'gemini' && r.status === 400 && esquema && !semEsquema && /schema|Unknown name/i.test(msg)) { semEsquema = true; continue; }
+      if ((r.status === 404 || (r.status === 400 && /model/i.test(msg))) && !trocouModelo) {
+        trocouModelo = true;
         const outro = await this.achar(p, k);
         if (outro && outro !== modelo) { modelo = outro; continue; }
       }
-      if (r.status === 402 || /credit|billing/i.test(JSON.stringify(r.json || {}))) return { ok: false, motivo: 'credito' };
       return { ok: false, motivo: 'erro', status: r.status };
     }
     return { ok: false, motivo: 'erro' };
@@ -554,7 +581,7 @@ function validarIA(d, fone, texto) {
   return plano;
 }
 
-const FALHA_IA = { chave: 'assist_ai_failed_chave', credito: 'assist_ai_failed_credito', limite: 'assist_ai_failed_limite' };
+const FALHA_IA = { chave: 'assist_ai_failed_chave', credito: 'assist_ai_failed_credito', limite: 'assist_ai_failed_limite', workspace: 'assist_ai_failed_workspace' };
 const Assist = {
   ocupado: false,
   /* monta, salva em Mixes e devolve o mix; a IA online primeiro, se houver chave e internet */
