@@ -14,6 +14,19 @@ const FONTES = {
   nhlbi: { nome: ['NHLBI — Insomnia treatment and stimulus control', 'NHLBI — Tratamento da insônia e controle de estímulos', 'NHLBI — Tratamiento del insomnio y control de estímulos'], url: 'https://www.nhlbi.nih.gov/health/insomnia/treatment' },
   riemann: { nome: ['Riemann et al. — European insomnia guideline, 2023', 'Riemann e colaboradores — Diretriz europeia de insônia, 2023', 'Riemann y colaboradores — Guía europea de insomnio, 2023'], url: 'https://pubmed.ncbi.nlm.nih.gov/38016484/' },
   samu: { nome: ['Brazilian Ministry of Health — SAMU 192', 'Ministério da Saúde — SAMU 192', 'Ministerio de Salud de Brasil — SAMU 192'], url: 'https://www.gov.br/saude/pt-br/composicao/saes/samu-192' },
+  /* o que o assistente de mix e as seções Treino e Estudo usam para escolher e explicar sons */
+  musicaSono: { nome: ['Jespersen et al., Cochrane, 2022 — listening to music for insomnia in adults', 'Jespersen e colaboradores, Cochrane, 2022 — ouvir música para insônia em adultos', 'Jespersen y colaboradores, Cochrane, 2022 — escuchar música para el insomnio en adultos'], url: 'https://pubmed.ncbi.nlm.nih.gov/36000763/' },
+  musicaEstresse: { nome: ['de Witte et al., Health Psychology Review, 2020 — music and stress (104 trials)', 'de Witte e colaboradores, Health Psychology Review, 2020 — música e estresse (104 estudos)', 'de Witte y colaboradores, Health Psychology Review, 2020 — música y estrés (104 estudios)'], url: 'https://pubmed.ncbi.nlm.nih.gov/31167611/' },
+  andamento: { nome: ['Bernardi et al., Heart, 2006 — music tempo, breathing and heart rate', 'Bernardi e colaboradores, Heart, 2006 — andamento da música, respiração e coração', 'Bernardi y colaboradores, Heart, 2006 — tempo de la música, respiración y corazón'], url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846/' },
+  natureza: { nome: ['Buxton et al., PNAS, 2021 — health benefits of natural sounds', 'Buxton e colaboradores, PNAS, 2021 — benefícios dos sons da natureza', 'Buxton y colaboradores, PNAS, 2021 — beneficios de los sonidos de la naturaleza'], url: 'https://pubmed.ncbi.nlm.nih.gov/33753555/' },
+  ruidoSono: { nome: ['Riedy et al., Sleep Medicine Reviews, 2021 — noise as a sleep aid', 'Riedy e colaboradores, Sleep Medicine Reviews, 2021 — ruído para dormir', 'Riedy y colaboradores, Sleep Medicine Reviews, 2021 — el ruido para dormir'], url: 'https://pubmed.ncbi.nlm.nih.gov/33007706/' },
+  mascara: { nome: ['Venetjoki et al., Ergonomics, 2006 — speech, masking and task performance', 'Venetjoki e colaboradores, Ergonomics, 2006 — fala, mascaramento e concentração', 'Venetjoki y colaboradores, Ergonomics, 2006 — habla, enmascaramiento y concentración'], url: 'https://pubmed.ncbi.nlm.nih.gov/16950722/' },
+  ruidoTdah: { nome: ['Nigg et al., JAACAP, 2024 — white and pink noise and attention', 'Nigg e colaboradores, JAACAP, 2024 — ruído branco e rosa e atenção', 'Nigg y colaboradores, JAACAP, 2024 — ruido blanco y rosa y atención'], url: 'https://pubmed.ncbi.nlm.nih.gov/38428577/' },
+  pulso16: { nome: ['Woods et al., Communications Biology, 2024 — music with a 16 Hz pulse and attention', 'Woods e colaboradores, Communications Biology, 2024 — música com pulso de 16 Hz e atenção', 'Woods y colaboradores, Communications Biology, 2024 — música con pulso de 16 Hz y atención'], url: 'https://doi.org/10.1038/s42003-024-07026-3' },
+  binaural: { nome: ['Ingendoh et al., PLOS ONE, 2023 — binaural beats, a systematic review', 'Ingendoh e colaboradores, PLOS ONE, 2023 — batidas binaurais, revisão sistemática', 'Ingendoh y colaboradores, PLOS ONE, 2023 — pulsos binaurales, revisión sistemática'], url: 'https://pubmed.ncbi.nlm.nih.gov/37205669/' },
+  musicaTreino: { nome: ['Terry et al., Psychological Bulletin, 2020 — music in exercise and sport (139 studies)', 'Terry e colaboradores, Psychological Bulletin, 2020 — música no exercício e no esporte (139 estudos)', 'Terry y colaboradores, Psychological Bulletin, 2020 — música en el ejercicio y el deporte (139 estudios)'], url: 'https://doi.org/10.1037/bul0000216' },
+  focoExterno: { nome: ['Chua et al., Psychological Bulletin, 2021 — where to put your attention when you move', 'Chua e colaboradores, Psychological Bulletin, 2021 — onde pôr a atenção ao se mexer', 'Chua y colaboradores, Psychological Bulletin, 2021 — dónde poner la atención al moverse'], url: 'https://doi.org/10.1037/bul0000335' },
+  pausas: { nome: ['Biwer et al., British Journal of Educational Psychology, 2023 — Pomodoro breaks', 'Biwer e colaboradores, British Journal of Educational Psychology, 2023 — pausas no estilo Pomodoro', 'Biwer y colaboradores, British Journal of Educational Psychology, 2023 — pausas al estilo Pomodoro'], url: 'https://pubmed.ncbi.nlm.nih.gov/36859717/' },
   ubs: { nome: ['Brazilian Ministry of Health — Anxiety in primary care', 'Ministério da Saúde — Ansiedade na atenção primária', 'Ministerio de Salud de Brasil — Ansiedad en atención primaria'], url: 'https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/' },
 };
 
@@ -77,6 +90,10 @@ const MUSICAS = [
   ['M08', ['Ethereal choir', 'Coral etéreo', 'Coro etéreo'], 'canticos'],
   ['M10', ['Soft guitar', 'Violão suave', 'Guitarra suave'], 'violao'],
   ['M11', ['Gentle morning', 'Manhã suave', 'Mañana suave'], 'manha'],
+  /* feitas com ElevenLabs para as seções Treino e Estudo */
+  ['T01', ['Workout: electronic', 'Treino: eletrônica', 'Entrenamiento: electrónica'], 'treino'],
+  ['T02', ['Workout: funk-pop', 'Treino: funk-pop', 'Entrenamiento: funk-pop'], 'treino'],
+  ['E01', ['Lo-fi to study', 'Lo-fi para estudar', 'Lo-fi para estudiar'], 'estudo'],
 ];
 const CATEGORIAS = [
   ['piano', ['Piano', 'Piano', 'Piano']],
@@ -85,6 +102,8 @@ const CATEGORIAS = [
   ['canticos', ['Choir', 'Coral', 'Coro']],
   ['violao', ['Guitar', 'Violão', 'Guitarra']],
   ['manha', ['Morning', 'Manhã', 'Mañana']],
+  ['treino', ['Workout', 'Treino', 'Entrenamiento']],
+  ['estudo', ['Study', 'Estudo', 'Estudio']],
   ['natureza', ['Nature', 'Natureza', 'Naturaleza']],
   ['ruido', ['Noise', 'Ruídos', 'Ruidos']],
   ['binaural', ['Binaural', 'Binaurais', 'Binaurales']],
@@ -210,6 +229,9 @@ const PERFIL = {
   'midia/musicas/M08.ogg': [[0.10, 0.00, 0.30, 0.60], ['Soft, long voices that float', 'Vozes suaves e longas que flutuam', 'Voces suaves y largas que flotan']],
   'midia/musicas/M10.ogg': [[0.30, 0.55, 0.10, 0.05], ['Gentle guitar, no words, steady pace', 'Violão dedilhado, sem palavras, ritmo constante', 'Guitarra punteada, sin palabras, ritmo constante']],
   'midia/musicas/M11.ogg': [[0.25, 0.65, 0.05, 0.05], ['Light and bright, to start or keep going', 'Leve e clara, para começar ou seguir em frente', 'Ligera y clara, para empezar o seguir adelante']],
+  'midia/musicas/T01.ogg': [[0.05, 0.85, 0.05, 0.05], ['Upbeat electronic, about 128 beats a minute, no words: rhythm and energy for a workout.', 'Eletrônica animada, cerca de 128 batidas por minuto, sem letra: ritmo e energia para o treino.', 'Electrónica animada, unos 128 pulsos por minuto, sin letra: ritmo y energía para entrenar.']],
+  'midia/musicas/T02.ogg': [[0.10, 0.80, 0.05, 0.05], ['Cheerful funk-pop, about 115 beats a minute, no words: a steady groove for lifting.', 'Funk-pop alegre, cerca de 115 batidas por minuto, sem letra: um balanço firme para levantar peso.', 'Funk-pop alegre, unos 115 pulsos por minuto, sin letra: un ritmo firme para levantar pesas.']],
+  'midia/musicas/E01.ogg': [[0.25, 0.65, 0.05, 0.05], ['Calm lo-fi, about 75 beats a minute, no words: a steady background for studying.', 'Lo-fi calmo, cerca de 75 batidas por minuto, sem letra: um fundo constante para estudar.', 'Lo-fi tranquilo, unos 75 pulsos por minuto, sin letra: un fondo constante para estudiar.']],
 };
 const usoDe = v => {
   if (v && v.startsWith('mix:')) { const m = Mix.de(v); return m ? m.cat : null; }
@@ -219,7 +241,7 @@ const usoDe = v => {
 const porQue = v => (PERFIL[v] ? tr(PERFIL[v][1]) : '');
 /* uma música como fundo: ela e as outras do mesmo estilo, uma depois da outra (null se não é música) */
 function listaDoEstilo(v) {
-  const m = /^midia\/musicas\/([MR]\d\d)\.ogg$/.exec(v || '');
+  const m = /^midia\/musicas\/([A-Z]\d\d)\.ogg$/.exec(v || '');
   return m ? Mus.lista(m[1], 'estilo') : null;
 }
 /* versão 8D: o som gira devagar em volta de você (com fones). Só no que vai para o Android. */
@@ -227,16 +249,20 @@ const tem8D = v => /^midia\/(musicas|sons)\/\w+\.ogg$/.test(v || '');
 const com8D = v => (prefs().oitoD && temMidia() && tem8D(v)) ? v.replace('midia/', 'midia/8d/') : v;
 /* o nome que vai ao Android: um som feito no celular vai como receita, o resto como arquivo.
    "tom:esq:dir:nível:harmônico", "iso:hertz:ritmo:nível", "ruido:rosa:ritmo:profundidade:nível" */
-const nativo = v => {
+const nativo = (v, hz) => {
   const p = PULSOS[v];
   if (p) {
-    const pot = Math.pow(10, (p[3] + 0.691) / 10);      /* a potência, somando os dois ouvidos, que dá esses LUFS */
-    if (p[0] === 'iso') return `iso:${p[2]}:${p[1]}:${Math.sqrt(pot * 8 / 3).toFixed(5)}`;   /* o pulso (sen²) deixa 3/8 da potência de um tom firme */
+    /* afinado (hz): outro tom, com o volume corrigido pela curva do ouvido (veja curvaHz no assistente) */
+    const lufs = p[0] === 'iso' && hz ? p[3] + curvaHz(hz) - curvaHz(p[2]) : p[3];
+    const pot = Math.pow(10, (lufs + 0.691) / 10);      /* a potência, somando os dois ouvidos, que dá esses LUFS */
+    if (p[0] === 'iso') return `iso:${hz || p[2]}:${p[1]}:${Math.sqrt(pot * 8 / 3).toFixed(5)}`;   /* o pulso (sen²) deixa 3/8 da potência de um tom firme */
     const d = p[2];                                      /* ruído rosa de RMS 1 por ouvido; o filtro de LUFS o ouve ~0,34 dB mais alto */
     return `ruido:rosa:${p[1]}:${d}:${Math.sqrt(pot / (1.081 * 2 * (1 - d + 3 * d * d / 8))).toFixed(5)}`;
   }
   const t = TONS[v];
   if (!t) return com8D(v);
+  /* um binaural afinado: a mesma batida em volta da nota da música */
+  if (hz && v.startsWith('midia/binaural/')) { const b = (t[1] - t[0]) / 2; return `tom:${(hz - b).toFixed(2)}:${(hz + b).toFixed(2)}:${Math.pow(10, (t[2] + 0.691) / 20).toFixed(5)}:${t[3]}`; }
   const nivel = Math.pow(10, (t[2] + 0.691) / 20);      /* pico de um seno que dá esses LUFS nos dois ouvidos */
   return `tom:${t[0]}:${t[1]}:${nivel.toFixed(5)}:${t[3]}`;
 };

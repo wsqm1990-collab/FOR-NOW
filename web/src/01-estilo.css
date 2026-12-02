@@ -256,3 +256,30 @@ label input[type="text"] { margin-top: 0.1rem; }
 .disco.parado { animation-play-state: paused; opacity: 0.7; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .disco { animation: none; } }
+
+/* o assistente de mix */
+.assist-cta { background: var(--soft); border-radius: 1.5rem; margin: 0.5rem 0 0.1rem; }
+.assist-cta .ic { color: var(--soft-fg); }
+.assist-cta > span[aria-hidden] { color: var(--muted); font-size: 1.4rem; }
+.assist-txt { width: 100%; min-height: 5.5rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; padding: 0.7rem 0.9rem; resize: vertical; }
+.assist-fone { flex-direction: row; align-items: center; gap: 0.6rem; font-size: 1rem; color: var(--fg); min-height: 2.8rem; }
+.assist-fone input { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); }
+.assist-nome { font-family: var(--voz); font-size: 1.35rem; font-weight: 500; line-height: 1.3; }
+.assist-camada { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0; }
+.assist-camada + .assist-camada { border-top: 1px solid var(--line); }
+.assist-camada .ic { width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: var(--accent); margin-top: 0.15rem; }
+.assist-camada p { margin: 0; overflow-wrap: anywhere; }
+.nota-ciencia { padding: 0.75rem 0; }
+.nota-ciencia + .nota-ciencia { border-top: 1px solid var(--line); }
+.nota-ciencia p { margin: 0.4rem 0 0; overflow-wrap: anywhere; }
+.nivel { display: inline-block; font-size: 0.82rem; padding: 0.15rem 0.65rem; border-radius: 999px; background: var(--soft); color: var(--soft-fg); }
+.nivel-boa { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.nivel-pouca, .nivel-nenhuma { background: color-mix(in srgb, var(--warn) 13%, transparent); color: var(--warn); }
+.aviso-assist { color: var(--warn); }
+.ia-chave { width: 100%; min-height: 3.2rem; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; padding: 0 0.9rem; }
+/* Treino e Estudo */
+.linha-item.escolha[aria-pressed="true"] { background: var(--soft); }
+.linha-item.escolha[aria-pressed="true"] .t::after { content: '  ✓'; color: var(--accent); }
+.fase { font-size: 1.05rem; color: var(--soft-fg); margin: 0.35rem 0 0; }
+.descanso { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.6rem 0; }
+.descanso-conta { font-family: var(--voz); font-size: 2rem; text-align: center; margin: 0; font-variant-numeric: tabular-nums; }

@@ -113,7 +113,13 @@ const Guia = {
   },
   /* lista de músicas: a próxima agora, com uma transição curta */
   /* as camadas como vão ao Android (na versão 8D, se ligada; os tons como receita) */
-  camadasPlano(camadas) { return Mix.plano(camadas).map(c => ({ sons: c.sons.map(nativo), vol: c.vol })); },
+  camadasPlano(camadas) {
+    return Mix.plano(camadas).map(c => {
+      const x = { sons: c.sons.map(s => nativo(s, c.hz)), vol: c.vol };
+      if (c.eq) x.eq = c.eq;
+      return x;
+    });
+  },
   /* tudo o que toca ao fundo, como camadas: o mix (ou o som / a lista) e os sons por baixo, cada um no seu volume */
   camadasDe(g) {
     const base = g.camadas ? this.camadasPlano(g.camadas)

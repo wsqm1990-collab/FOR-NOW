@@ -15,6 +15,7 @@ import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.audiofx.Equalizer;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -71,9 +72,13 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         long cruzIni = 0, cruzMs = 5000;
         float alvo = 1f, vol = 1f;     // this layer's volume (from the page) and where it is now
         boolean saindo = false;        // fading out, to be removed
+        int[] eq;                      // lows, mids, highs in dB (null = as recorded); see ligarEq
         String chave() { return lista.length > 0 ? lista[0] : ""; }
     }
     private float volAtual = 0f, volVoz = 1f, volSom = VOL_AMBIENTE, focoFator = 1f;
+    /* a cue the page asked for at a set time (the rest between sets in a workout): it keeps working with the screen off */
+    private long avisoEm = 0, avisoAntesEm = 0;
+    private String avisoTexto = "", avisoAntesTexto = "";
     private boolean receptorLigado = false;
 
     private String id = "", lang = "en-US", som = "silencio";
@@ -247,6 +252,14 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
                     if (pausadoEm > 0) pausarAmbiente();
                 }
             }
+            if (o.has("aviso")) {
+                JSONObject a = o.optJSONObject("aviso");
+                avisoEm = a == null ? 0 : a.optLong("em", 0);
+                avisoTexto = a == null ? "" : a.optString("texto", "");
+                avisoAntesEm = a == null ? 0 : a.optLong("antesEm", 0);
+                avisoAntesTexto = a == null ? "" : a.optString("antes", "");
+                Log.i(ForNowPlugin.TAG, avisoEm > 0 ? "aviso em " + Math.max(0, (avisoEm - System.currentTimeMillis()) / 1000) + " s" : "aviso cancelado");
+            }
             if (o.optBoolean("proxima", false) && pausadoEm == 0) pularFaixa();
             if (o.optBoolean("refalar", false) && voz && pausadoEm == 0) falarPasso(indiceAtual());
             salvarEstado(false, false, 0);
@@ -324,6 +337,19 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             }
         }
         if (pausadoEm == 0) misturar(totalMs - e);
+        long agoraMs = System.currentTimeMillis();
+        if (avisoAntesEm > 0 && agoraMs >= avisoAntesEm) {
+            avisoAntesEm = 0;
+            if (pausadoEm == 0 && voz && avisoAntesTexto.length() > 0) Fala.get(this).dizer(avisoAntesTexto, lang, rate, volVoz);
+        }
+        if (avisoEm > 0 && agoraMs >= avisoEm) {
+            avisoEm = 0;
+            if (pausadoEm == 0) {
+                vibrar(350);
+                if (voz && avisoTexto.length() > 0) Fala.get(this).dizer(avisoTexto, lang, rate, volVoz);
+                Log.i(ForNowPlugin.TAG, "aviso tocou");
+            }
+        }
         // finer steps while tracks cross or layers glide, so it stays smooth
         handler.postDelayed(tick, pausadoEm > 0 ? 1000 : emMovimento() ? 40 : 200);
     }
@@ -482,6 +508,12 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
                 Camada k = new Camada();
                 k.lista = lerLista(c, c.optString("som", ""));
                 k.alvo = k.vol = (float) Math.max(0, Math.min(1, c.optDouble("vol", 1)));
+                JSONArray eq = c.optJSONArray("eq");
+                if (eq != null && eq.length() == 3) {
+                    k.eq = new int[3];
+                    for (int j = 0; j < 3; j++) k.eq[j] = (int) Math.max(-12, Math.min(12, Math.round(eq.optDouble(j, 0))));
+                    if (k.eq[0] == 0 && k.eq[1] == 0 && k.eq[2] == 0) k.eq = null;
+                }
                 if (k.lista.length > 0) out.add(k);
             }
             return out;
@@ -560,6 +592,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             if (mp == null) continue;
             c.faixa = k;
             float v = volAtual * c.vol;
+            ligarEq(c, mp);
             try { mp.setVolume(v, v); mp.start(); } catch (Exception ignored) { }
             c.atual = mp;
             Log.i(ForNowPlugin.TAG, "som " + c.lista[k] + " (" + (k + 1) + "/" + n + ")");
@@ -573,7 +606,12 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         for (Camada nova : novas) {
             Camada igual = null;
             for (Camada c : camadas) if (!c.saindo && !ficam.contains(c) && java.util.Arrays.equals(c.lista, nova.lista)) { igual = c; break; }
-            if (igual != null) { igual.alvo = nova.alvo; ficam.add(igual); continue; }
+            if (igual != null) {
+                igual.alvo = nova.alvo;
+                if (!java.util.Arrays.equals(igual.eq, nova.eq)) { igual.eq = nova.eq; ligarEq(igual, igual.atual); ligarEq(igual, igual.proximo); }
+                ficam.add(igual);
+                continue;
+            }
             nova.vol = 0f;                       // comes in from silence
             camadas.add(nova);
             ficam.add(nova);
@@ -605,6 +643,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             int k = (c.faixa + tent) % n;
             MediaPlayer mp = abrirFaixa(c.lista[k]);
             if (mp == null) continue;
+            ligarEq(c, mp);
             try { mp.start(); } catch (Exception ignored) { }
             c.proximo = mp;
             c.faixa = k;
@@ -628,8 +667,43 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
 
     private static void soltar(MediaPlayer mp) {
         if (mp == null) return;
+        Equalizer e = EQS.remove(mp);
+        if (e != null) try { e.release(); } catch (Exception ignored) { }
         try { mp.stop(); } catch (Exception ignored) { }
         try { mp.release(); } catch (Exception ignored) { }
+    }
+
+    /* each playing track's equalizer, released together with the track */
+    private static final java.util.IdentityHashMap<MediaPlayer, Equalizer> EQS = new java.util.IdentityHashMap<>();
+
+    /**
+     * Shapes a layer's sound: lows (100 Hz), mids (1 kHz) and highs (8 kHz) in dB, joined smoothly on a log
+     * scale across the bands this phone's equalizer has (usually five). Taking the highs out of rain for sleep,
+     * or a little of the mids out of a noise so the melody stays clear. A phone without one just plays it flat.
+     */
+    private static void ligarEq(Camada c, MediaPlayer mp) {
+        if (mp == null) return;
+        Equalizer e = EQS.get(mp);
+        try {
+            if (c.eq == null) { if (e != null) e.setEnabled(false); return; }
+            if (e == null) { e = new Equalizer(0, mp.getAudioSessionId()); EQS.put(mp, e); }
+            short[] faixa = e.getBandLevelRange();
+            short n = e.getNumberOfBands();
+            for (short b = 0; b < n; b++) {
+                double hz = e.getCenterFreq(b) / 1000.0, x = Math.log10(Math.max(20, hz)), db;
+                if (x <= 2) db = c.eq[0];
+                else if (x <= 3) db = c.eq[0] + (c.eq[1] - c.eq[0]) * (x - 2);
+                else if (x <= Math.log10(8000)) db = c.eq[1] + (c.eq[2] - c.eq[1]) * (x - 3) / (Math.log10(8000) - 3);
+                else db = c.eq[2];
+                short mb = (short) Math.max(faixa[0], Math.min(faixa[1], Math.round(db * 100)));
+                e.setBandLevel(b, mb);
+            }
+            e.setEnabled(true);
+            Log.i(ForNowPlugin.TAG, "eq " + c.eq[0] + "/" + c.eq[1] + "/" + c.eq[2] + " dB em " + n + " bandas");
+        } catch (Throwable t) {
+            Log.w(ForNowPlugin.TAG, "eq indisponivel: " + t.getMessage());
+            if (e != null) { EQS.remove(mp); try { e.release(); } catch (Exception ignored) { } }
+        }
     }
 
     private boolean emMovimento() {

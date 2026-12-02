@@ -384,6 +384,49 @@ async function main() {
   screen('19-mixer');
   await click(A('voltar'), 1000);
   check('mix: leaving the mixer stops its sound', !(await ev(`Nat.call('guiaState').then(s => s.running)`)));
+
+  // ---- the mix assistant on the phone: each layer's EQ reaches Android's equalizer; headphones; the AI's door
+  const fon = await ev(`Nat.call('fones')`);
+  check('the headphones check answers on the phone', fon && typeof fon.fones === 'boolean', fon);
+  const ruim = await ev(`Nat.call('httpJson', { url: 'https://example.com/', headers: {}, body: '{}' }).then(() => 'aceitou', () => 'recusou')`);
+  check('the AI door only opens to Anthropic and Google', ruim === 'recusou', ruim);
+  const semChave = await ev(`Nat.call('httpJson', { url: 'https://api.anthropic.com/v1/messages', headers: { 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: '{}' }).then(r => r.status, e => 'erro: ' + e.message)`);
+  check('a request reaches Anthropic from the phone (without a key: 401)', semChave === 401, semChave, false);
+  limparLog();
+  await ev(`(async () => { LS.del('ia.chave'); const m = await Assist.criar('dormir com chuva', { fone: false }); S.assistId = m.id; S.tela = 'assistente'; render(); return m.id; })()`);
+  await sleep(1200);
+  await cabe('assistant result');
+  screen('20-assistant');
+  await click(A('assistTocar'), 4000);
+  const lca = logcat();
+  check('the assistant mix plays, the rain shaped by an equalizer (or played flat where the phone has none)', /som midia\/sons\/N01\.ogg/.test(lca) && /eq 0\/0\/-6 dB em \d+ bandas|eq indisponivel/.test(lca), (lca.match(/(som|eq|mix) [^\n]+/g) || []).slice(0, 8));
+  check('the equalizer works on this phone', /eq 0\/0\/-6 dB em \d+ bandas/.test(lca), (lca.match(/eq [^\n]+/g) || []).slice(0, 4), false);
+  await click(A('sSair'), 800);
+
+  // ---- Workout: the rest cue comes from Android, so it works with the screen off
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); S.tela = 'treino'; render(); })()`); await sleep(600);
+  await cabe('workout');
+  screen('21-workout');
+  limparLog();
+  await click(A('treinoComecar'), 3000);
+  await click(A('treinoDescanso'), 10000);
+  const lcw = logcat();
+  check('workout: the new song plays, and "next set" sounds when the rest ends', /som midia\/musicas\/T01\.ogg/.test(lcw) && /aviso em \d+ s/.test(lcw) && /aviso tocou/.test(lcw), (lcw.match(/(som|aviso) [^\n]+/g) || []).slice(0, 8));
+  screen('22-workout-session');
+  await click(A('sSair'), 800);
+  // ---- Study: focus blocks with spoken cues, here with the new lo-fi
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 90); S.tela = 'estudo'; render(); })()`); await sleep(600);
+  await cabe('study');
+  limparLog();
+  await click(A('estudoSom', '[data-v="midia/musicas/E01.ogg"]'), 800);
+  await click(A('estudoComecar'), 3000);
+  const lcs = logcat();
+  const stE = await ev(`Nat.call('guiaState')`);
+  check('study: the lo-fi plays and the session runs', /som midia\/musicas\/E01\.ogg/.test(lcs) && stE && stE.running, (lcs.match(/som [^\n]+/g) || []).slice(0, 4));
+  await cabe('study session');
+  screen('23-study-session');
+  await click(A('sSair'), 800);
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); S.tela = 'inicio'; render(); })()`); await sleep(400);
   await ev(`(() => { S.tela = 'inicio'; render(); })()`); await sleep(400);
   await ev(`(() => { S.tela = 'inicio'; render(); })()`); await sleep(400);
   await click(A('ajustes'), 600); await click(A('ajLang', '[data-v="en"]'), 600); await click(A('voltar'), 400);

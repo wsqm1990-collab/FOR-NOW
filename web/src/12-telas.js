@@ -2,7 +2,7 @@
 const S = { tela: 'inicio', de: null, ficha: null, filtro: 'todos', alarmeTocando: false, precisaApk: false, sug: null };
 
 const PAIS = {
-  paz: 'inicio', cochilo: 'inicio', respirar: 'inicio', musica: 'inicio', mix: 'musica', creditos: 'ajustes', apoio: 'inicio', historico: 'inicio', revisao: 'inicio', ajustes: 'inicio',
+  paz: 'inicio', cochilo: 'inicio', respirar: 'inicio', musica: 'inicio', mix: 'musica', treino: 'inicio', estudo: 'inicio', assistente: 'musica', creditos: 'ajustes', apoio: 'inicio', historico: 'inicio', revisao: 'inicio', ajustes: 'inicio',
   tecnicas: 'ajustes', diagnostico: 'ajustes', privacidade: 'ajustes', acesso: 'ajustes', preparar: 'ajustes',
   contato: 'apoio', ficha: 'tecnicas',
 };
@@ -21,6 +21,9 @@ function render() {
     case 'respirar': html = viewRespirar(); break;
     case 'musica': html = viewMusica(); break;
     case 'mix': html = viewMix(); break;
+    case 'treino': html = viewTreino(); break;
+    case 'estudo': html = viewEstudo(); break;
+    case 'assistente': html = viewAssistente(); break;
     case 'creditos': html = viewCreditos(); break;
     case 'cochilo': html = viewCochilo(); break;
     case 'cochiloSessao': html = viewCochiloSessao(); break;
@@ -82,6 +85,8 @@ function viewInicio() {
       ${item('pazAbrir', 'paz', t('peace'), t('peace_det'))}
       ${item('musica', 'musica', t('music'), t('music_det'))}
       ${item('cochilo', 'cochilo', t('nap'), t('nap_det'))}
+      ${item('treino', 'treino', t('workout'), t('workout_det'))}
+      ${item('estudo', 'estudo', t('study'), t('study_det'))}
       ${item('madrugada', 'noite', t('night'), t('night_det'))}
       ${item('apoio', 'apoio', t('support'), '', 'apoio')}
     </nav>
@@ -350,6 +355,7 @@ function viewAjustes() {
     <div class="secao"><h2>${esc(t('sounds'))}</h2>
       ${[['pico', t('pico_sound')], ['paz', nomeModo('paz')], ['cochilo', nomeModo('cochilo')], ['madrugada', nomeModo('madrugada')], ['respirar', t('breathe')]].map(([m, n]) => `<div class="item"><div class="txt">${esc(n)}</div>${botaoSom(m)}</div>`).join('')}
       ${temMidia() ? linha8D() : ''}</div>
+    ${Nat.on ? secaoIA() : ''}
     <div class="secao"><h2>${esc(t('look'))}</h2>
       ${chips('ajTema', p.tema, [['auto', t('theme_auto')], ['claro', t('light')], ['escuro', t('dark')]])}
       ${chips('ajTexto', String(p.texto), [['1', t('text_normal')], ['1.15', t('text_big')], ['1.3', t('text_bigger')]])}</div>
@@ -361,6 +367,22 @@ function viewAjustes() {
       ${chips('ajAtualizar', String(p.atualizar !== false), [['true', t('auto_update')], ['false', t('only_when_ask')]])}
       ${botao('atualizarAgora', t('check_update'))}</div>
   </section>`;
+}
+/* a chave da IA online do assistente: só neste celular */
+function secaoIA() {
+  const k = IA.chave(), p = IA.provedor();
+  const mascara = k ? `${k.slice(0, 7)}…${k.slice(-4)}` : '';
+  return `<div class="secao"><h2>${esc(t('ai_title'))}</h2>
+      <p class="pequeno">${esc(t('ai_det'))}</p>
+      <p><b>${esc(p ? t('ai_using', { p: IA.nome(p) }) : t('ai_off'))}</b>${mascara ? ` <span class="pequeno">${esc(mascara)}</span>` : ''}</p>
+      <label class="pequeno" for="ia-chave">${esc(t('ai_key_label'))}</label>
+      <input id="ia-chave" class="ia-chave" type="password" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <div class="linha">${botao('iaSalvar', t('ai_save'))}${k ? botao('iaTestar', t('ai_test'), 'discreto') : ''}</div>
+      <p class="pequeno" id="ia-estado" aria-live="polite"></p>
+      ${k ? botao('iaApagar', t('ai_delete'), 'discreto') : ''}
+      <p class="pequeno">${esc(t('ai_privacy'))}</p>
+      <p class="fonte"><a href="#" data-a="link" data-v="https://platform.claude.com/settings/keys">${esc(t('ai_get_claude'))}</a></p>
+      <p class="fonte"><a href="#" data-a="link" data-v="https://aistudio.google.com/apikey">${esc(t('ai_get_gemini'))}</a></p></div>`;
 }
 function viewTecnicas() {
   const p = prefs();
@@ -512,7 +534,8 @@ function linhaFundo(x) {
   const ic = x.mix ? icone('mix') : x.musica ? icone('musica') : x.c === 'binaural' ? icone('binaural') : x.c === 'nootropico' ? icone('nootropico') : x.c === 'frequencia' ? icone('onda') : x.c === 'ruido' ? icone('ruido') : icone('natureza');
   const det = x.mix ? `${t('my_mix')}: ${Mix.descricao(x.mix)}` : porQue(x.v);
   const tocar = `<button class="linha-item" data-a="musTocar" data-v="${esc(x.musica || x.v)}">${ic}<span class="txt"><span class="t">${esc(x.nome)}</span><span class="d">${esc(det)}</span></span></button>`;
-  return x.mix ? `<div class="linha-mix">${tocar}<button class="icone editar" data-a="mixEditar" data-id="${esc(x.mix.id)}" aria-label="${esc(t('edit_x', { s: x.nome }))}">${icone('lapis')}</button></div>` : tocar;
+  const porque = x.mix && x.mix.porque ? `<button class="icone editar" data-a="assistVer" data-id="${esc(x.mix.id)}" aria-label="${esc(t('assist_why_btn'))}: ${esc(x.nome)}">${icone('assistente')}</button>` : '';
+  return x.mix ? `<div class="linha-mix">${tocar}${porque}<button class="icone editar" data-a="mixEditar" data-id="${esc(x.mix.id)}" aria-label="${esc(t('edit_x', { s: x.nome }))}">${icone('lapis')}</button></div>` : tocar;
 }
 function viewMusica() {
   const m = prefs().musica, uso = S.musUso || m.uso || 'relaxar';
@@ -528,6 +551,7 @@ function viewMusica() {
   const tile = u => `<button class="uso-tile uso-${u}" data-a="musUso" data-v="${u}" aria-pressed="${uso === u}">${icone('uso_' + u)}<span class="t">${esc(tr(USO_NOME[u]))}</span></button>`;
   return `<section class="tela">${topo(t('music'))}
     <button class="btn dormir-agora" data-a="musDormir"><span>${esc(t('sleep_now'))}</span><small>${esc(t('sleep_det'))}</small></button>
+    ${temMidia() ? `<button class="linha-item assist-cta" data-a="assistAbrir">${icone('assistente')}<span class="txt"><span class="t">${esc(t('assist_cta'))}</span><span class="d">${esc(t('assist_cta_det'))}</span></span><span aria-hidden="true">›</span></button>` : ''}
     <p class="pergunta-uso">${esc(t('music_what_for'))}</p>
     <div class="usos">${USOS.map(tile).join('')}</div>
     <p class="sub centro uso-det">${esc(tr(USO_DET[uso]))}</p>
@@ -584,7 +608,7 @@ function mixUsoHtml() {
 }
 function atualizarMixUso() { const el = $('#mix-uso'); if (el) el.innerHTML = mixUsoHtml(); }
 function viewMusSessao(g) {
-  const dormir = !!(Sessao.r && Sessao.r.extra.dormir);
+  const dormir = !!(Sessao.r && Sessao.r.extra.dormir), tipo = Sessao.r && Sessao.r.extra.tipo;
   if (Sessao.fase === 'quieto' || !g) {
     return `<section class="sessao"><div class="instr-caixa"><p class="instr calado">…</p></div>
       <div class="barra">${botao('sSair', t('end'), 'discreto')}</div></section>`;
@@ -592,13 +616,15 @@ function viewMusSessao(g) {
   const pausado = !!g.pausadoEm, fr = Guia.frase(g), varias = !!(g.sons && g.sons.length > 1);
   const timer = Sessao.r.extra.min;
   return `<section class="sessao musica${dormir ? ' noturna' : ''}">
-    <div class="topo"><span class="marca">${esc(dormir ? t('sleep_now') : t('music'))}</span><div class="grupo" style="justify-content:flex-end">${temMidia() ? `<button class="chip" data-a="tog8D" aria-pressed="${!!prefs().oitoD}">8D</button>` : ''}${dormir ? `<button class="chip" data-a="sVoz" aria-pressed="${g.voz}">${esc(g.voz ? t('voice_on') : t('text_only'))}</button>` : ''}</div></div>
+    <div class="topo"><span class="marca">${esc(dormir ? t('sleep_now') : tipo === 'treino' ? t('workout') : tipo === 'estudo' ? t('study') : t('music'))}</span><div class="grupo" style="justify-content:flex-end">${temMidia() ? `<button class="chip" data-a="tog8D" aria-pressed="${!!prefs().oitoD}">8D</button>` : ''}${dormir ? `<button class="chip" data-a="sVoz" aria-pressed="${g.voz}">${esc(g.voz ? t('voice_on') : t('text_only'))}</button>` : ''}</div></div>
     <div class="musica-agora">
       <div class="disco${pausado ? ' parado' : ''}" aria-hidden="true"><span></span></div>
       <p class="pequeno">${esc(t('now_playing'))}</p>
       <p class="titulo-faixa" id="mus-nome">${esc(Mus.nomeAtual(g))}</p>
       ${!dormir && timer ? `<p class="sub" id="mus-resta">${esc(t('ends_in', { n: Mus.restaMin(g) }))}</p>` : ''}
+      ${tipo === 'estudo' ? `<p class="fase" id="mus-fase">${esc(faseEstudo(g))}</p>` : ''}
     </div>
+    ${tipo === 'treino' ? `<div class="descanso" id="descanso">${descansoHtml()}</div>` : ''}
     <p id="instr" class="instr pequena${fr.calado ? ' calado' : ''}" aria-live="polite">${esc(fr.texto)}</p>
     ${temMidia() ? blocoExtra(g) : ''}
     <p class="estado" id="estado">${pausado ? esc(t('paused')) : ''}</p>
@@ -607,7 +633,7 @@ function viewMusSessao(g) {
 }
 /* "sons por baixo": até 4 camadas (natureza, ruído, binaural, nootrópico, frequência) tocando junto com
    a música, cada uma no volume que quiser */
-const iconeFundo = v => icone(v.startsWith('midia/binaural/') ? 'binaural' : v.startsWith('midia/nootropicos/') ? 'nootropico' : v.startsWith('midia/frequencias/') ? 'onda' : v.startsWith('midia/ruidos/') ? 'ruido' : 'natureza');
+const iconeFundo = v => icone(v.startsWith('midia/musicas/') ? 'musica' : v.startsWith('midia/binaural/') ? 'binaural' : v.startsWith('midia/nootropicos/') ? 'nootropico' : v.startsWith('midia/frequencias/') ? 'onda' : v.startsWith('midia/ruidos/') ? 'ruido' : 'natureza');
 /* binaurais, nootrópicos e frequências dizem para que servem também no tocador (o nome não diz tudo).
    Ali vai só a primeira frase dos binaurais e nootrópicos; a lista de músicas mostra tudo, com a pesquisa. */
 const dizPraQue = v => /^midia\/(binaural|nootropicos|frequencias)\//.test(v);
@@ -651,9 +677,116 @@ function folhaExtra() {
 function atualizarMusica() {
   const g = Guia.g;
   if (!g || Sessao.modo !== 'musica') return;
-  const n = $('#mus-nome'), r = $('#mus-resta');
+  const n = $('#mus-nome'), r = $('#mus-resta'), f = $('#mus-fase'), d = $('#descanso');
   if (n) { const v = Mus.nomeAtual(g); if (n.textContent !== v) n.textContent = v; }
   if (r) { const v = t('ends_in', { n: Mus.restaMin(g) }); if (r.textContent !== v) r.textContent = v; }
+  if (f) { const v = faseEstudo(g); if (f.textContent !== v) f.textContent = v; }
+  if (d && (Treino.descansoAte || d.dataset.ativo === '1')) { const h = descansoHtml(); if (d.innerHTML !== h) d.innerHTML = h; }
+}
+/* estudo: em que bloco está e quanto falta nele */
+function faseEstudo(g) {
+  if (!g || !g.fases) return '';
+  const i = Math.min(Guia.indice(g), g.fases.length - 1), f = g.fases[i];
+  let fim = 0;
+  for (let k = 0; k <= i; k++) fim += g.dur[k];
+  const m = Math.max(1, Math.ceil((fim - Guia.decorrido(g)) / 60000));
+  if (f === 'fim') return '';
+  const n = g.fases.filter(x => x === 'foco').length, j = g.fases.slice(0, i + 1).filter(x => x === 'foco').length;
+  return `${f === 'foco' ? t('phase_focus', { i: j, n }) : t('phase_break')} · ${t('phase_left', { m })}`;
+}
+/* treino: o cronômetro de descanso entre as séries */
+function descansoHtml() {
+  const resta = Treino.descansoAte ? Math.max(0, Math.ceil((Treino.descansoAte - agora()) / 1000)) : 0;
+  if (resta > 0) {
+    const mmss = `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, '0')}`;
+    return `<p class="descanso-conta" data-ativo="1">${esc(t('rest_left', { s: mmss }))}</p>${botao('treinoDescansoCancelar', t('rest_cancel'), 'discreto')}`;
+  }
+  if (Treino.descansoAte) Treino.descansoAte = 0;
+  return botao('treinoDescanso', t('rest_btn', { s: `${prefs().treino.descanso} s` }), 'forte');
+}
+
+/* ----- o assistente de mix ----- */
+function folhaAssistente(texto) {
+  if (!temMidia()) { aviso(t('assist_only_app')); return; }
+  const ex = ['assist_ex1', 'assist_ex2', 'assist_ex3', 'assist_ex4'].map(k => `<button class="chip" data-a="assistEx" data-v="${esc(t(k))}">${esc(t(k))}</button>`).join('');
+  const ia = IA.ligada() ? t('assist_ai_on', { p: IA.nome() }) : t('assist_ai_off');
+  abrirFolha(`<p class="pergunta">${esc(t('assist_title'))}</p><p class="sub centro">${esc(t('assist_intro'))}</p>
+    <textarea id="assist-txt" class="assist-txt" rows="3" maxlength="400" placeholder="${esc(t('assist_placeholder'))}">${esc(texto || '')}</textarea>
+    <div class="grupo">${ex}</div>
+    <label class="assist-fone"><input type="checkbox" id="assist-fone"${Assist.foneVisto ? ' checked' : ''}> ${esc(t('assist_phones'))}</label>
+    ${botao('assistCriar', t('assist_make'), 'forte', 'id="assist-criar"')}
+    <p class="pequeno centro">${esc(ia)}</p>
+    ${botao('fecharFolha', t('back_word'), 'discreto')}`);
+}
+function viewAssistente() {
+  const m = Mix.de(S.assistId || '');
+  if (!m || !m.porque) { S.tela = 'musica'; return viewMusica(); }
+  const p = m.porque;
+  const notas = (p.notas || []).filter(k => CIENCIA[k]).map(k => {
+    const [nivel, txt, fonte] = CIENCIA[k];
+    return `<div class="nota-ciencia"><span class="nivel nivel-${nivel}">${esc(tr(NIVEL[nivel]))}</span><p>${esc(tr(txt))}</p>${fonte && FONTES[fonte] ? `<p class="fonte"><a href="#" data-a="link" data-v="${FONTES[fonte].url}">${esc(tr(FONTES[fonte].nome))}</a></p>` : ''}</div>`;
+  }).join('');
+  const camadas = m.camadas.map((c, i) => `<div class="assist-camada">${iconeFundo(c.v)}<p>${esc((p.linhas || [])[i] || nomeSom(c.v))}</p></div>`).join('');
+  const origem = p.origem && p.origem !== 'celular' ? t('assist_by_ai', { p: p.origem === 'claude' ? 'Claude' : 'Gemini' }) : t('assist_by_phone');
+  return `<section class="tela">${topo(t('assist_title'))}
+    <div class="cartao assist-topo"><p class="assist-nome">${esc(m.nome)}</p>
+      <p><b>${esc(t('mix_for'))}</b> ${esc(tr(USO_NOME[m.cat] || USO_NOME.relaxar))}</p>
+      <p>${esc(p.resumo || '')}</p>
+      ${p.pedido ? `<p class="pequeno">${esc(t('assist_asked', { s: p.pedido }))}</p>` : ''}
+      ${(p.avisos || []).map(a => `<p class="pequeno aviso-assist">${esc(a)}</p>`).join('')}
+      ${p.ajustado ? `<p class="pequeno aviso-assist">${esc(t('assist_adjusted'))}</p>` : ''}
+    </div>
+    ${botao('assistTocar', t('assist_play'), 'forte', `data-id="${esc(m.id)}"`)}
+    <div class="secao"><h2>${esc(t('assist_layers'))}</h2>${camadas}</div>
+    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notas}</div>
+    <p class="pequeno">${esc(tr(AVISO_MIX))}</p>
+    <p class="pequeno">${esc(origem)} ${esc(t('assist_saved'))}</p>
+    <div class="linha">${botao('mixEditar', t('assist_adjust'), '', `data-id="${esc(m.id)}"`)}${botao('assistAbrir', t('assist_again'), 'discreto')}</div>
+  </section>`;
+}
+
+/* ----- Treino e Estudo: o som de cada um, em grupos que dizem para que servem ----- */
+function listaSecao(grupos, acao, atual) {
+  return grupos.map(([k, ids]) => {
+    const l = ids.filter(v => v === 'silencio' || disponivel(v));
+    if (!l.length) return '';
+    return `<p class="rotulo-uso">${esc(t(k))}</p><div class="lista-inicio">${l.map(v => {
+      const det = v === 'silencio' ? t('estudo_silencio_det') : praQueCurto(v) || porQue(v);
+      return `<button class="linha-item escolha" data-a="${acao}" data-v="${esc(v)}" aria-pressed="${v === atual}">${v === 'silencio' ? icone('silencio') : iconeFundo(v)}<span class="txt"><span class="t">${esc(nomeSom(v))}</span>${det ? `<span class="d">${esc(det)}</span>` : ''}</span></button>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+function notasCiencia(keys) {
+  return keys.filter(k => CIENCIA[k]).map(k => {
+    const [nivel, txt, fonte] = CIENCIA[k];
+    return `<div class="nota-ciencia"><span class="nivel nivel-${nivel}">${esc(tr(NIVEL[nivel]))}</span><p>${esc(tr(txt))}</p>${fonte && FONTES[fonte] ? `<p class="fonte"><a href="#" data-a="link" data-v="${FONTES[fonte].url}">${esc(tr(FONTES[fonte].nome))}</a></p>` : ''}</div>`;
+  }).join('');
+}
+function viewTreino() {
+  const p = prefs().treino;
+  const temAnimada = TREINO_SONS[0][1].some(v => v.startsWith('midia/musicas/T') && disponivel(v));
+  return `<section class="tela">${topo(t('workout'))}
+    <p class="sub">${esc(t('workout_intro'))}</p>
+    <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('treinoMin', String(p.min), [30, 45, 60, 90].map(n => [String(n), t('min_x', { n })]))}</div>
+    <div class="secao"><h2>${esc(t('rest_between'))}</h2>${chips('treinoDesc', String(p.descanso), [60, 90, 120, 180].map(n => [String(n), `${n} s`]))}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', p.som)}</div>
+    ${botao('treinoComecar', t('workout_start'), 'forte')}
+    ${temMidia() ? botao('assistAbrir', t('workout_assist'), 'discreto', `data-v="${esc(t('workout_ask'))}"`) : ''}
+    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['musicaTreino', 'focoExterno'])}</div>
+  </section>`;
+}
+function viewEstudo() {
+  const p = prefs().estudo;
+  return `<section class="tela">${topo(t('study'))}
+    <p class="sub">${esc(t('study_intro'))}</p>
+    <div class="secao"><h2>${esc(t('focus_block'))}</h2>${chips('estudoFoco', String(p.foco), [25, 50].map(n => [String(n), t('min_x', { n })]))}</div>
+    <div class="secao"><h2>${esc(t('break_block'))}</h2>${chips('estudoPausa', String(p.pausa), [5, 10].map(n => [String(n), t('min_x', { n })]))}</div>
+    <div class="secao"><h2>${esc(t('rounds'))}</h2>${chips('estudoRodadas', String(p.rodadas), [1, 2, 3, 4].map(n => [String(n), String(n)]))}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', p.som)}</div>
+    ${botao('estudoComecar', t('study_start'), 'forte')}
+    ${temMidia() ? botao('assistAbrir', t('study_assist'), 'discreto', `data-v="${esc(t('study_ask'))}"`) : ''}
+    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['mascara', 'ruidoFoco', 'pausas'])}</div>
+  </section>`;
 }
 
 /* ícones de traço fino, na cor do texto de destaque */
@@ -665,6 +798,10 @@ const ICONES = {
   uso_dormir: '<path d="M19.2 14.6A7.6 7.6 0 1 1 9.4 4.8a6.1 6.1 0 0 0 9.8 9.8z"/>',
   binaural: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
   ruido: '<path d="M3 12h2l1.5-4 2 8 2-10 2 12 2-9 2 6 1.5-3H21"/>',
+  silencio: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+  treino: '<path d="M6.5 7.5v9M4 9.5v5M17.5 7.5v9M20 9.5v5M6.5 12h11"/>',
+  estudo: '<path d="M4 5.5c2.6-.9 5.3-.6 8 1.2 2.7-1.8 5.4-2.1 8-1.2v12.6c-2.6-.9-5.3-.6-8 1.2-2.7-1.8-5.4-2.1-8-1.2z"/><path d="M12 6.7v12.6"/>',
+  assistente: '<path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path d="M18.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
   nootropico: '<path d="M9.2 17.5h5.6M10 20.5h4"/><path d="M12 3.5a6 6 0 0 0-3.7 10.7c.6.5.9 1.2.9 1.9v1.4h5.6v-1.4c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3.5z"/>',
   onda: '<path d="M2 12c1.7-4.7 3.3-7 5-7s3.3 2.3 5 7 3.3 7 5 7 3.3-2.3 5-7"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',

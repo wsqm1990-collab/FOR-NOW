@@ -30,7 +30,13 @@ const Mix = {
 
   /* as camadas como o Android toca: uma música segue com as do mesmo estilo */
   plano(camadas) {
-    return camadas.filter(c => c.vol > 0).map(c => ({ sons: (listaDoEstilo(c.v) || [c.v]).map(somReal), vol: Math.round(c.vol * 100) / 100 }));
+    return camadas.filter(c => c.vol > 0).map(c => {
+      /* "so": só esta música (os tons foram afinados nela); eq: [graves, médios, agudos] em dB; hz: tom afinado */
+      const x = { sons: (c.so ? [c.v] : listaDoEstilo(c.v) || [c.v]).map(somReal), vol: Math.round(c.vol * 100) / 100 };
+      if (c.eq) x.eq = c.eq;
+      if (c.hz) x.hz = c.hz;
+      return x;
+    });
   },
   descricao(m) { return m.camadas.map(c => nomeSom(c.v)).join(', '); },
 
@@ -39,7 +45,7 @@ const Mix = {
   editar(id) {
     const m = this.de(id);
     if (!m) return false;
-    this.edit = JSON.parse(JSON.stringify({ id: m.id, nome: m.nome, camadas: m.camadas, uso: m.uso || 'auto' }));
+    this.edit = JSON.parse(JSON.stringify({ id: m.id, nome: m.nome, camadas: m.camadas, uso: m.uso || 'auto' }));   /* eq, hz e so vão junto */
     return true;
   },
   tem(v) { return !!this.edit && this.edit.camadas.some(c => c.v === v); },
@@ -90,12 +96,18 @@ const Mix = {
   salvar(nome) {
     const e = this.edit;
     if (!e || !e.camadas.length) return null;
+    const antes = e.id ? this.de(e.id) : null;
     const m = {
       id: e.id || 'm' + uid(),
       nome: (nome || '').trim().slice(0, 40) || this.nomeSugerido(),
-      camadas: e.camadas.map(c => ({ v: c.v, vol: Math.round(c.vol * 100) / 100 })),
+      camadas: e.camadas.map(c => { const x = { v: c.v, vol: Math.round(c.vol * 100) / 100 }; if (c.eq) x.eq = c.eq; if (c.hz) x.hz = c.hz; if (c.so) x.so = true; return x; }),
       uso: e.uso || 'auto',
     };
+    /* um mix do assistente guarda a explicação; mexido depois, ela avisa que é da versão original */
+    if (antes && antes.porque) {
+      m.porque = Object.assign({}, antes.porque);
+      if (JSON.stringify(antes.camadas.map(c => [c.v, c.vol])) !== JSON.stringify(m.camadas.map(c => [c.v, c.vol]))) m.porque.ajustado = true;
+    }
     m.cat = this.usoFinal(m);
     const l = this.todos();
     const i = l.findIndex(x => x.id === m.id);

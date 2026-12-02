@@ -35,6 +35,8 @@ window.__mock = {
       if (m === 'info') return Promise.resolve({ shell: 2, shellId: M.shellId || 'abc123', midia: M.midia !== false, versionCode: 7, installer: '', sdk: 35, maker: 'Xiaomi', model: 'POCO', talkback: M.talkback });
       if (m === 'fetchText') return Promise.resolve({ text: JSON.stringify({ build: 999, zip: 'https://example.invalid/web.zip', sha256: '', minShell: 2, shellId: M.novoShell || 'abc123' }) });
       if (m === 'fetchBundle') return Promise.resolve({ path: '/data/bundles/999' });
+      if (m === 'fones') return Promise.resolve({ fones: !!M.fones, tipo: M.fones ? 'fio' : '' });
+      if (m === 'httpJson') { const r = M.ia ? M.ia(o) : { status: 0, text: '' }; return r && r.erro ? Promise.reject(new Error(r.erro)) : Promise.resolve(r); }
       return Promise.resolve({});
     }
     if (name === 'WebView' && m === 'setServerBasePath') { window.__switched = o.path; return Promise.resolve({}); }

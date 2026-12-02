@@ -29,7 +29,7 @@ const Mus = {
   tocar(v, dormir) {
     const p = prefs(), m = p.musica;
     v = ID_SUBSTITUI[v] || v;
-    const ehMusica = /^[MR]\d\d$/.test(v), ehMix = v.startsWith('mix:');
+    const ehMusica = /^[A-Z]\d\d$/.test(v), ehMix = v.startsWith('mix:');
     if (ehMusica) setPref('musica.ultima', v);
     const sons = ehMix ? null : ehMusica ? this.lista(v, dormir ? 'estilo' : 'uso') : [v];
     const minutos = Number(m.timer) || 0;            /* 0 = sem fim (8 horas) */
@@ -53,6 +53,25 @@ const Mus = {
     render();
   },
   dormir() { this.tocar(prefs().musica.ultima || 'R03', true); },
+  /* Treino e Estudo: o mesmo tocador, com passos que falam (foco, pausa…) no tempo exato e o próprio título */
+  sessao(v, cfg) {
+    if (v !== 'silencio' && !v.startsWith('mix:') && !disponivel(v)) v = 'silencio';
+    const ehMix = v.startsWith('mix:');
+    const sons = ehMix || v === 'silencio' ? null : listaDoEstilo(v) || [v];
+    Sessao.novo('musica', { som: v, tipo: cfg.tipo, min: Math.round(cfg.totalS / 60) });
+    Sessao.tec = 'musica';
+    Sessao.fase = 'guia';
+    Sessao.r.passos.push({ tec: 'musica', ini: agora(), fim: null });
+    Hist.salvar(Sessao.r);
+    Treino.descansoAte = 0;
+    Guia.iniciar({
+      tec: 'musica', tipo: cfg.tipo, passos: cfg.passos, fases: cfg.fases || null, exato: true, sons, som: ehMix ? v : sons ? sons[0] : 'silencio',
+      voz: prefs().voz.musica !== false, totalMs: cfg.totalS * 1000, fimFadeMs: 4000, volSom: 0.6,
+    });
+    Sessao.salvarEstado();
+    S.tela = 'sessao';
+    render();
+  },
   nomeAtual(g = Guia.g) {
     if (!g) return '';
     const v = g.sons && g.sons.length ? g.sons[Math.min(g.faixa || 0, g.sons.length - 1)] : g.som;

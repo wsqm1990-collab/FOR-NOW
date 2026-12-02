@@ -52,7 +52,7 @@ console.log('shell id:', shellId);
 const mf = path.join(main, 'AndroidManifest.xml');
 let m = read(mf);
 const perms = ['FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_MEDIA_PLAYBACK', 'POST_NOTIFICATIONS', 'WAKE_LOCK', 'VIBRATE',
-  'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'USE_FULL_SCREEN_INTENT']
+  'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'USE_FULL_SCREEN_INTENT', 'MODIFY_AUDIO_SETTINGS']
   .filter(p => !m.includes(`android.permission.${p}"`))
   .map(p => `    <uses-permission android:name="android.permission.${p}" />`);
 perms.push('    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />');

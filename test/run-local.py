@@ -596,6 +596,134 @@ async def main():
         uso = await page.locator('#mix-uso').inner_text()
         check('a mix with active focus is for focusing', 'This mix is for: Focus' in uso, uso)
         await page.evaluate("(() => { Mix.pararDeOuvir && Mix.pararDeOuvir(); Mix.edit = null; S.tela = 'inicio'; render(); })()")
+        # ---- the mix assistant (on the phone, then the online AI faked), Workout and Study
+        await page.evaluate("(() => { setPref('musica.fundos', []); LS.del('ia.chave'); window.__mock.fones = false; window.__mock.ia = null; S.tela = 'inicio'; render(); })()")
+        home = (await page.locator('nav.lista-inicio').inner_text()).replace('\n', ' ')
+        check('the home screen has Workout and Study, right after Nap', 'Workout' in home and 'Study' in home and home.index('Nap') < home.index('Workout') < home.index('Study'), home)
+        await tap(A('musica'), 300)
+        await tap(A('assistAbrir'), 400)
+        check('the assistant asks what you want, with 4 examples and a headphones box', await page.locator('#assist-txt').count() == 1 and await page.locator('#folha ' + A('assistEx')).count() == 4 and await page.locator('#assist-fone').count() == 1)
+        check('without a key it says the phone assistant understands words', 'No online AI' in await page.locator('#folha').inner_text())
+        await page.screenshot(path=OUT + '/42-assistente-pedido.png')
+        await page.fill('#assist-txt', "I'm anxious and want to sleep with rain")
+        await tap(A('assistCriar'), 900)
+        m = (await page.evaluate("Mix.todos()"))[-1]
+        check('the assistant saved a sleep mix with a name, a song and the rain', m['cat'] == 'dormir' and any(c['v'] == 'midia/sons/N01.ogg' for c in m['camadas']) and any(c['v'].startswith('midia/musicas/') for c in m['camadas']) and m['nome'].endswith('to sleep'), m['nome'])
+        chuva = next(c for c in m['camadas'] if c['v'] == 'midia/sons/N01.ogg')
+        check('the rain sits below the song, with its highs softened for sleep', chuva['vol'] < 0.6 and chuva.get('eq') == [0, 0, -6], chuva)
+        tela = await page.locator('section.tela').inner_text()
+        check('the result explains each layer and what research says, with how strong it is', all(x in tela for x in ['Why each layer', 'What research says', 'Strong evidence', 'below the music', "doesn't guarantee", 'Made on the phone']), tela[:400])
+        check('each research note links to its source', await page.locator('.nota-ciencia ' + A('link')).count() >= 2)
+        await page.screenshot(path=OUT + '/43-assistente-resultado.png', full_page=True)
+        await tap(A('assistTocar'), 400)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('playing it sends every layer to Android, the rain with its EQ', len(g['camadas']) == len(m['camadas']) and any(c.get('eq') == [0, 0, -6] for c in g['camadas']), g['camadas'])
+        await tap(A('sSair'), 300)
+        p_ = await page.evaluate("() => { const p = montarMix('binaural to sleep', { fone: true }); return { c: p.camadas, plano: Guia.camadasPlano(p.camadas) }; }")
+        b_ = next(c for c in p_['c'] if c['v'] == 'midia/binaural/delta.ogg')
+        rec = next(x for x in p_['plano'] if x['sons'][0].startswith('tom:'))['sons'][0]
+        e_, d_ = float(rec.split(':')[1]), float(rec.split(':')[2])
+        musp = next(x for x in p_['plano'] if x['sons'][0].startswith('midia/musicas/'))
+        check('with headphones the binaural is tuned to the song (a 2 Hz beat around its key note) and that song plays alone', b_.get('hz') and abs((e_ + d_) / 2 - b_['hz']) < 0.02 and abs(d_ - e_ - 2) < 0.02 and len(musp['sons']) == 1, [b_, rec])
+        p_ = await page.evaluate("() => { const p = montarMix('binaural to sleep', { fone: false }); return { c: p.camadas.map(c => c.v), a: p.avisos }; }")
+        check('without headphones there is no binaural, and it says why', not any(v.startswith('midia/binaural/') for v in p_['c']) and any('headphones' in a for a in p_['a']), p_)
+        p_ = await page.evaluate("() => montarMix('focar para estudar sem música', {}).camadas.map(c => c.v)")
+        check('to study it picks a steady sound, no song, and not the harsh white noise', p_ and not any(v.startswith('midia/musicas/') for v in p_) and 'midia/ruidos/branco.ogg' not in p_, p_)
+        p_ = await page.evaluate("() => montarMix('quero dormir sem chuva', {}).camadas.map(c => c.v)")
+        check('"without rain" leaves the rain out', p_ and not any(v in ('midia/sons/N01.ogg', 'midia/sons/N06.ogg') for v in p_), p_)
+        check('anxious and wanting to sleep makes a sleep mix (the activity decides)', await page.evaluate("montarMix('estou ansioso e quero dormir', {}).obj") == 'dormir')
+        # the online AI, faked: Claude
+        r = await page.evaluate("""async () => {
+          LS.set('ia.chave', 'sk-ant-api03-TESTE'); LS.del('ia.modelo');
+          const pedidos = [];
+          window.__mock.ia = o => { pedidos.push(o); return { status: 200, text: JSON.stringify({ content: [{ type: 'tool_use', name: 'criar_mix', input: {
+            nome: 'Cabin in the rain', objetivo: 'dormir', resumo: 'Slow piano with rain on the roof.',
+            camadas: [ { id: 'R08', db: 0, eq: [0, 0, -3], porque: 'Slow and predictable.' },
+                       { id: 'N06', db: -40, eq: [0, 0, -20], porque: 'Steady rain; this will guarantee your sleep.' },
+                       { id: 'bin_delta', db: -12, eq: [0, 0, 0], porque: 'Deep sleep rhythm.' },
+                       { id: 'XYZ', db: -5, eq: [0, 0, 0], porque: 'made up' } ],
+            notas: ['musicaSono', 'naoexiste', 'natureza'] } }] }) }; };
+          const m = await Assist.criar('sleep in a cabin with rain', { fone: false });
+          return { p: pedidos.map(x => ({ url: x.url, h: x.headers, corpo: JSON.parse(x.body) })), m };
+        }""")
+        req = r['p'][0]
+        check('with a Claude key the request goes to Anthropic, key in the header, with the catalog and a forced mix tool', req['url'] == 'https://api.anthropic.com/v1/messages' and req['h'].get('x-api-key') == 'sk-ant-api03-TESTE' and req['corpo']['tool_choice']['name'] == 'criar_mix' and 'Catalog' in req['corpo']['messages'][0]['content'], req['url'])
+        mm = r['m']
+        check('the app keeps only real sounds, and drops the binaural without headphones', [c['v'] for c in mm['camadas']] == ['midia/musicas/R08.ogg', 'midia/sons/N06.ogg'], [c['v'] for c in mm['camadas']])
+        check('levels and EQ asked by the AI are held to sensible limits', mm['camadas'][1]['eq'] == [0, 0, -9] and mm['camadas'][1]['vol'] > 0.1, mm['camadas'][1])
+        check("a line that promises is replaced by the app's own, with the measured level", not any('guarantee' in l for l in mm['porque']['linhas']) and '18' in mm['porque']['linhas'][1] and 'below the music' in mm['porque']['linhas'][1], mm['porque']['linhas'])
+        check('it records that Claude made it, and keeps only known research notes', mm['porque']['origem'] == 'claude' and 'naoexiste' not in mm['porque']['notas'] and mm['nome'] == 'Cabin in the rain', mm['porque']['notas'])
+        r = await page.evaluate("""async () => { window.__mock.ia = o => ({ status: 401, text: '{"type":"error","error":{"type":"authentication_error"}}' }); return await Assist.criar('relax with the sea', { fone: false }); }""")
+        check('when the AI refuses the key, the phone makes the mix and says to check the key', r['porque']['origem'] == 'celular' and any('key' in a for a in r['porque']['avisos']) and any(c['v'] == 'midia/sons/N02.ogg' for c in r['camadas']), r['porque']['avisos'])
+        r = await page.evaluate("""async () => { window.__mock.ia = o => ({ erro: 'no network' }); return await Assist.criar('focus with a stream', { fone: false }); }""")
+        check('with no internet, the phone makes the mix', r['porque']['origem'] == 'celular' and any(c['v'] == 'midia/sons/N04.ogg' for c in r['camadas']), r['porque'])
+        r = await page.evaluate("""async () => {
+          LS.set('ia.chave', 'AIzaTESTE123'); LS.del('ia.modelo');
+          const pedidos = [];
+          window.__mock.ia = o => { pedidos.push(o); return { status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ nome: 'Stream focus', objetivo: 'focar', resumo: 'A steady stream.', camadas: [{ id: 'N04', db: 0, eq: [0, 0, 0], porque: 'Steady water covers noise.' }], notas: ['mascara'] }) }] } }] }) }; };
+          const m = await Assist.criar('focus with a stream', { fone: false });
+          return { p: pedidos.map(x => ({ url: x.url, h: x.headers, corpo: JSON.parse(x.body) })), m };
+        }""")
+        req = r['p'][0]
+        check('with a Gemini key the request goes to Google, key in the header, asking for JSON', 'generativelanguage.googleapis.com' in req['url'] and req['h'].get('x-goog-api-key') == 'AIzaTESTE123' and req['corpo']['generationConfig'].get('responseMimeType') == 'application/json', req['url'])
+        check('and the mix is saved as made by Gemini', r['m']['porque']['origem'] == 'gemini' and r['m']['nome'] == 'Stream focus', r['m']['nome'])
+        # editing an assistant mix keeps its EQ, and the explanation says it is from the original
+        r = await page.evaluate("""() => { const m = Mix.todos().find(x => x.porque && x.camadas.some(c => c.eq)); Mix.editar(m.id); Mix.volume(Mix.edit.camadas[Mix.edit.camadas.length - 1].v, 0.2); Mix.pararDeOuvir(); const s = Mix.salvar(m.nome); return { eq: s.camadas.map(c => c.eq || null), aj: !!(s.porque && s.porque.ajustado) }; }""")
+        check('editing an assistant mix keeps its EQ and notes the explanation is from the original', any(r['eq']) and r['aj'], r)
+        await page.evaluate("(() => { Sessao.ativa && Sessao.sair(); S.tela = 'musica'; S.musUso = 'dormir'; render(); })()")
+        check('assistant mixes have a "why" button in My mixes', await page.locator(A('assistVer')).count() >= 1)
+        # the key in Settings
+        await page.evaluate("(() => { LS.del('ia.chave'); window.__mock.ia = null; S.tela = 'ajustes'; render(); })()")
+        aj = await page.locator('section.tela').inner_text()
+        check('Settings has the online AI, its privacy note and links to create a key', 'Online AI for the mix assistant' in aj and 'Off (no key)' in aj and 'stays only on this phone' in aj and 'Create a Gemini key' in aj, aj[:200])
+        await page.fill('#ia-chave', 'not-a-key')
+        await tap(A('iaSalvar'), 200)
+        check('a wrong key is refused with a clear message', "doesn't look like" in await page.locator('#ia-estado').inner_text())
+        await page.fill('#ia-chave', 'sk-ant-api03-OUTRA')
+        await tap(A('iaSalvar'), 300)
+        aj = await page.locator('section.tela').inner_text()
+        check('a Claude key is saved and shown only in part', 'Using: Claude' in aj and 'sk-ant-…' in aj and 'api03-OUTRA' not in aj, aj[:300])
+        await page.evaluate("window.__mock.ia = o => ({ status: 200, text: JSON.stringify({ content: [{ type: 'text', text: 'ok' }] }) })")
+        await tap(A('iaTestar'), 700)
+        check('testing the key says it works', 'It works' in await page.locator('#ia-estado').inner_text(), await page.locator('#ia-estado').inner_text())
+        await page.screenshot(path=OUT + '/44-ajustes-ia.png', full_page=True)
+        await tap(A('iaApagar'), 300)
+        check('the key can be deleted', await page.evaluate("IA.chave()") == '')
+        # Workout
+        await page.evaluate("(() => { window.__mock.ia = null; S.tela = 'treino'; render(); })()")
+        tr_ = await page.locator('section.tela').inner_text()
+        check('Workout has duration, rest, sounds grouped by what they are for, and the research', all(x in tr_ for x in ['Duration', 'Rest between sets', 'To focus on the movement', 'To cover gym noise', 'What research says']), tr_[:300])
+        await page.screenshot(path=OUT + '/45-treino.png', full_page=True)
+        await tap(A('treinoDesc', '[data-v="60"]'), 200)
+        await tap(A('treinoComecar'), 500)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('the workout starts with the chosen sound and a spoken start', g['passos'][0]['t'].startswith('Workout started') and (g['som'].startswith('iso:') or g['som'].startswith('midia/')), [g['som'], g['passos'][0]['t']])
+        await tap(A('treinoDescanso'), 300)
+        u = achar(await calls(), 'guiaUpdate', lambda o: 'aviso' in o)[-1][2]['aviso']
+        ag = await page.evaluate('Date.now()')
+        check('the rest asks Android to say "Next set" in 60 s, with a 10 s warning (works with the screen off)', u['texto'] == 'Next set.' and 58000 < u['em'] - ag <= 60500 and u['antesEm'] == u['em'] - 10000 and u['antes'] == 'Ten seconds.', u)
+        import re as _re
+        check('the screen counts the rest down', bool(_re.search(r'Rest: (1:00|0:5\d)', await page.locator('#descanso').inner_text())), await page.locator('#descanso').inner_text())
+        await page.screenshot(path=OUT + '/46-treino-descanso.png', full_page=True)
+        await tap(A('treinoDescansoCancelar'), 300)
+        u = achar(await calls(), 'guiaUpdate', lambda o: 'aviso' in o)[-1][2]['aviso']
+        check('cancelling the rest cancels the cue', u.get('em') == 0, u)
+        await tap(A('sSair'), 300)
+        # Study
+        await page.evaluate("(() => { S.tela = 'estudo'; render(); })()")
+        await tap(A('estudoRodadas', '[data-v="2"]'), 200)
+        await tap(A('estudoSom', '[data-v="midia/sons/N04.ogg"]'), 200)
+        await page.screenshot(path=OUT + '/47-estudo.png', full_page=True)
+        await tap(A('estudoComecar'), 500)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        ps = [(x['t'], x['s']) for x in g['passos']]
+        check('study: focus, break, focus again and the end, with exact times and spoken cues', [x[1] for x in ps] == [1500, 300, 1500, 6] and ps[0][0] == 'Time to focus: 25 minutes.' and ps[1][0].startswith('Break: 5 minutes') and ps[2][0] == 'Back to focus: 25 minutes.', ps)
+        check('study plays the chosen stream', g['som'] == 'midia/sons/N04.ogg', g['som'])
+        fase = await page.locator('#mus-fase').inner_text()
+        check('the screen says which block it is and how long is left', fase.startswith('Focus 1 of 2') and '25 min left' in fase, fase)
+        await page.screenshot(path=OUT + '/48-estudo-sessao.png', full_page=True)
+        await tap(A('sSair'), 300)
+        await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")
         # a saved choice from the version with one sound underneath still works
         await page.evaluate("(() => { setPref('musica.fundos', []); setPref('musica.fundo', { v: 'midia/sons/N01.ogg', vol: 0.4 }); })()")
         check('the old single sound underneath becomes the first layer', await page.evaluate("JSON.stringify(fundosSalvos())") == '[{"v":"midia/sons/N01.ogg","vol":0.4}]', await page.evaluate("JSON.stringify(fundosSalvos())"))

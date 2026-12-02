@@ -7,6 +7,58 @@ const ACT = {
   cochilo: () => Coch.abrir(),
   voltarCochilo: () => { S.tela = 'cochiloSessao'; render(); },
   madrugada: () => abrirMadrugada(),
+  /* Treino e Estudo */
+  treino: () => { S.tela = 'treino'; render(); },
+  estudo: () => { S.tela = 'estudo'; render(); },
+  treinoMin: el => { setPref('treino.min', Number(el.dataset.v)); render(); },
+  treinoDesc: el => { setPref('treino.descanso', Number(el.dataset.v)); render(); },
+  treinoSom: el => { setPref('treino.som', el.dataset.v); render(); ouvirSom(el.dataset.v); },
+  treinoComecar: () => { ouvirSom('silencio'); Treino.comecar(); },
+  treinoDescanso: () => Treino.descanso(),
+  treinoDescansoCancelar: () => Treino.cancelar(),
+  estudoFoco: el => { setPref('estudo.foco', Number(el.dataset.v)); render(); },
+  estudoPausa: el => { setPref('estudo.pausa', Number(el.dataset.v)); render(); },
+  estudoRodadas: el => { setPref('estudo.rodadas', Number(el.dataset.v)); render(); },
+  estudoSom: el => { setPref('estudo.som', el.dataset.v); render(); ouvirSom(el.dataset.v); },
+  estudoComecar: () => { ouvirSom('silencio'); Estudo.comecar(); },
+  /* o assistente de mix */
+  assistAbrir: el => {
+    folhaAssistente((el && el.dataset && el.dataset.v) || '');
+    if (Nat.on) Nat.safe('fones').then(r => { Assist.foneVisto = !!(r && r.fones); const cb = $('#assist-fone'); if (cb && Assist.foneVisto) cb.checked = true; });
+  },
+  assistEx: el => { const tx = $('#assist-txt'); if (tx) { tx.value = el.dataset.v; tx.focus(); } },
+  assistCriar: async () => {
+    const tx = $('#assist-txt'), cb = $('#assist-fone'), b = $('#assist-criar');
+    const texto = tx ? tx.value.trim() : '';
+    if (!texto) { aviso(t('assist_empty')); return; }
+    if (b) { b.disabled = true; b.textContent = t('assist_making'); }
+    const m = await Assist.criar(texto, { fone: cb ? cb.checked : false });
+    fecharFolha();
+    if (!m) { aviso(t('assist_empty')); return; }
+    S.assistId = m.id;
+    S.tela = 'assistente';
+    render();
+    window.scrollTo(0, 0);
+  },
+  assistVer: el => { S.assistId = el.dataset.id; S.tela = 'assistente'; render(); window.scrollTo(0, 0); },
+  assistTocar: el => { if (Nat.on) Nat.safe('previaParar'); Mus.tocar('mix:' + el.dataset.id, false); },
+  /* a chave da IA online */
+  iaSalvar: () => {
+    const i = $('#ia-chave'), e = $('#ia-estado');
+    const k = i ? i.value.trim() : '';
+    if (!IA.salvar(k)) { if (e) e.textContent = t('ai_bad_key'); return; }
+    render();
+    aviso(t('ai_saved'));
+  },
+  iaTestar: async () => {
+    const e = $('#ia-estado');
+    if (e) e.textContent = t('ai_testing');
+    const r = await IA.testar();
+    const el = $('#ia-estado');
+    const falha = { chave: 'ai_test_fail_chave', credito: 'ai_test_fail_credito', limite: 'ai_test_fail_limite' };
+    if (el) el.textContent = r.ok ? t('ai_test_ok', { m: r.modelo || IA.nome() }) : t(falha[r.motivo] || 'ai_test_fail');
+  },
+  iaApagar: () => { IA.apagar(); render(); aviso(t('ai_deleted')); },
   apoio: () => { S.tela = 'apoio'; render(); },
   historico: () => { S.tela = 'historico'; render(); },
   revisao: () => { S.tela = 'revisao'; render(); },

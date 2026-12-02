@@ -543,6 +543,86 @@ public class ForNowPlugin extends Plugin {
         }, "fn-bundle").start();
     }
 
+    /** Whether something to listen with privately is connected (headphones by wire, USB or Bluetooth). */
+    @PluginMethod
+    public void fones(PluginCall call) {
+        JSObject r = new JSObject();
+        String tipo = "";
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+            if (am != null && Build.VERSION.SDK_INT >= 23) {
+                for (android.media.AudioDeviceInfo d : am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)) {
+                    int t = d.getType();
+                    if (t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET) tipo = "fio";
+                    else if (t == android.media.AudioDeviceInfo.TYPE_USB_HEADSET) tipo = "usb";
+                    else if (t == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || (Build.VERSION.SDK_INT >= 31 && t == 26)) { if (tipo.isEmpty()) tipo = "bluetooth"; }
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "fones", e);
+        }
+        r.put("fones", !tipo.isEmpty());
+        r.put("tipo", tipo);
+        call.resolve(r);
+    }
+
+    /* the only places the mix assistant may send a request to (the online AI the person chose, with their own key) */
+    private static final String[] HOSTS_IA = { "api.anthropic.com", "generativelanguage.googleapis.com" };
+
+    /** A JSON request to the online AI, made outside the page (no CORS); the key goes in the headers the page sends. */
+    @PluginMethod
+    public void httpJson(final PluginCall call) {
+        final String url = call.getString("url", "");
+        final JSObject cab = call.getObject("headers", new JSObject());
+        final String corpo = call.getString("body", "");
+        final boolean get = "GET".equals(call.getString("metodo", "POST"));
+        final int ms = Math.max(5000, Math.min(120000, call.getInt("timeoutMs", 60000)));
+        String host = "";
+        try { host = new URL(url).getHost(); } catch (Exception ignored) { }
+        boolean ok = url.startsWith("https://");
+        boolean conhecido = false;
+        for (String h : HOSTS_IA) if (h.equals(host)) conhecido = true;
+        if (!ok || !conhecido) { call.reject("bad_args"); return; }
+        new Thread(new Runnable() {
+            @Override public void run() {
+                HttpURLConnection c = null;
+                try {
+                    c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(ms);
+                    c.setUseCaches(false);
+                    c.setRequestMethod(get ? "GET" : "POST");
+                    java.util.Iterator<String> it = cab.keys();
+                    while (it.hasNext()) { String k = it.next(); c.setRequestProperty(k, cab.getString(k)); }
+                    if (!get) {
+                        c.setDoOutput(true);
+                        byte[] b = corpo.getBytes(StandardCharsets.UTF_8);
+                        c.setFixedLengthStreamingMode(b.length);
+                        try (java.io.OutputStream out = c.getOutputStream()) { out.write(b); }
+                    }
+                    int code = c.getResponseCode();
+                    InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    if (in != null) {
+                        try (InputStream i2 = in) {
+                            byte[] buf = new byte[8192];
+                            int n;
+                            while ((n = i2.read(buf)) > 0 && out.size() < 2000000) out.write(buf, 0, n);
+                        }
+                    }
+                    JSObject r = new JSObject();
+                    r.put("status", code);
+                    r.put("text", new String(out.toByteArray(), StandardCharsets.UTF_8));
+                    call.resolve(r);
+                } catch (Exception e) {
+                    call.reject("http_failed: " + e.getMessage());
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+            }
+        }, "fn-ia").start();
+    }
+
     /** A small text file from the internet (the update check), read outside the page. */
     @PluginMethod
     public void fetchText(final PluginCall call) {

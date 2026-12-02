@@ -29,6 +29,8 @@ const PADRAO = {
   oitoD: false,                 // sons e músicas em 8D (girando em volta; com fones)
   cochiloMin: 20,
   cochiloVoz: true,
+  treino: { min: 60, descanso: 90, som: 'midia/musicas/T01.ogg' },          // a seção Treino
+  estudo: { foco: 25, pausa: 5, rodadas: 4, som: 'midia/sons/N06.ogg' },            // a seção Estudo (blocos de foco e pausas)
   ordem: { pico: ['ambiente', 'respiracao', 'som'], paz: ['musculos', 'somLongo'] },
   ocultas: { pico: [], paz: [] },
   primeira: { pico: null, paz: null },
