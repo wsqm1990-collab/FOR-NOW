@@ -1,0 +1,23 @@
+{
+ "nota": "ElevenLabs Music (eleven_music_v2_5), 2 Dez 2026: três faixas instrumentais de 3 minutos para as seções Treino e Estudo. Os links valem algumas horas; tools/musica-nova.py as baixa e trata como as outras músicas do app.",
+ "faixas": [
+  {
+   "id": "T01",
+   "nome": "Treino: eletrônica 128 BPM",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/3DHkVX1J2zGP8wJtmazr/TrjieRnlkqHosq2JwgQ8/content.mp3?Expires=1796227200&KeyName=assets-cdn-key-1&Signature=ZhrAbtI35xV2Zm8J7EYuCBFBplE=",
+   "prompt": "Energetic instrumental workout track at 128 BPM: punchy four-on-the-floor kick, driving synth bass, bright uplifting arpeggios and steady claps, positive and motivating, crisp modern production, consistent energy from start to finish with no breakdowns or sudden stops."
+  },
+  {
+   "id": "T02",
+   "nome": "Treino: funk-pop 115 BPM",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/WCm0fJf7ZCkzRLnwAeEg/Zxk8DVclVnZ8iVzKavrW/content.mp3?Expires=1796227200&KeyName=assets-cdn-key-1&Signature=m7kCS4ec-banreYZIweusLXI9QM=",
+   "prompt": "Upbeat instrumental funk-pop workout groove at 115 BPM: tight punchy drums, slap bass, clean rhythm guitar and warm brass stabs, confident and cheerful, steady danceable groove for lifting weights, polished modern production, even energy throughout with no breakdowns."
+  },
+  {
+   "id": "E01",
+   "nome": "Estudo: lo-fi 75 BPM",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/q7CruFd2gEWgqOAFqz5v/KY1iBYoBk9mFCjLm8duD/content.mp3?Expires=1796227200&KeyName=assets-cdn-key-1&Signature=NMrYgkD3lCuKRS0txb8HRo2k_gI=",
+   "prompt": "Relaxed instrumental lo-fi hip hop beat at 75 BPM for studying: soft dusty drums, warm Rhodes piano chords, mellow round bass and gentle vinyl crackle, calm and steady, unobtrusive, no sudden changes and no vocal samples."
+  }
+ ]
+}
