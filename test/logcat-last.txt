@@ -1,0 +1,1078 @@
+--------- beginning of main
+12-03 14:16:18.200  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:18.202  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623313, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:18.202  4031  4031 V Capacitor: callback: 68623313, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:18.202  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:18.204  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623314, pluginId: ForNow, methodName: previa
+12-03 14:16:18.204  4031  4031 V Capacitor: callback: 68623314, pluginId: ForNow, methodName: previa, methodData: {"nome":"midia\/musicas\/E01.ogg","ms":9000,"vol":0.7}
+12-03 14:16:18.209   468   468 D NuPlayerDriver: NuPlayerDriver(0x79f8445fcb50) created, clientPid(4031)
+12-03 14:16:18.210   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-03 14:16:18.210   468   468 D MediaPlayerService: OMX service is not available
+12-03 14:16:18.212   468  7476 D GenericSource: FileSource remote
+12-03 14:16:18.229   468  7475 I GenericSource: start
+12-03 14:16:18.231   468  7480 D CCodec  : allocate(c2.android.opus.decoder)
+12-03 14:16:18.232  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:18.233   468  7480 I CCodec  : setting up 'default' as default (vendor) store
+12-03 14:16:18.234   468  7480 I CCodec  : Created component [c2.android.opus.decoder]
+12-03 14:16:18.235   468  7480 D CCodecConfig: read media type: audio/opus
+12-03 14:16:18.235   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 14:16:18.236   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 14:16:18.236   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 14:16:18.236   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 14:16:18.236   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 14:16:18.236   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 14:16:18.237   468  7480 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 14:16:18.238   468  7480 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:16:18.238   468  7480 D CCodecConfig: c2 config diff is Dict {
+12-03 14:16:18.238   468  7480 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-03 14:16:18.238   468  7480 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-03 14:16:18.238   468  7480 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 14:16:18.238   468  7480 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-03 14:16:18.238   468  7480 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 14:16:18.238   468  7480 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 14:16:18.238   468  7480 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-03 14:16:18.238   468  7480 D CCodecConfig: }
+12-03 14:16:18.240   468  7480 D MediaCodec: flushMediametrics
+12-03 14:16:18.240   468  7480 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-03 14:16:18.240   468  7480 D CCodecConfig: no c2 equivalents for durationUs
+12-03 14:16:18.240   468  7480 D CCodecConfig: no c2 equivalents for csd-1
+12-03 14:16:18.240   468  7480 D CCodecConfig: no c2 equivalents for csd-2
+12-03 14:16:18.240   468  7480 D CCodecConfig: no c2 equivalents for flags
+12-03 14:16:18.240   468  7480 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-03 14:16:18.241   468  7480 W Codec2Client: query -- param skipped: index = 1107298332.
+12-03 14:16:18.241   468  7480 D CCodec  : encoding statistics level = 0
+12-03 14:16:18.241   468  7480 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t bitrate = 6000
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t channel-count = 2
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t max-input-size = 5760
+12-03 14:16:18.241   468  7480 D CCodec  :   string mime = "audio/opus"
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:16:18.241   468  7480 D CCodec  : }
+12-03 14:16:18.241   468  7480 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t channel-count = 2
+12-03 14:16:18.241   468  7480 D CCodec  :   string mime = "audio/raw"
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t channel-mask = 3
+12-03 14:16:18.241   468  7480 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 14:16:18.241   468  7480 D CCodec  : }
+12-03 14:16:18.241   468  7480 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:16:18.242   468  7480 I MediaCodec: MediaCodec will operate in async mode
+12-03 14:16:18.242   468  7479 D MediaCodec: keep callback message for reclaim
+12-03 14:16:18.242   468  7480 W Codec2Client: query -- param skipped: index = 1342179345.
+12-03 14:16:18.242   468  7480 W Codec2Client: query -- param skipped: index = 2415921170.
+12-03 14:16:18.242   481  6819 D BufferPoolAccessor2.0: bufferpool2 0x795b343fcea8 : 0(0 size) total buffers - 0(0 size) used buffers - 216/221 (recycle/alloc) - 8/221 (fetch/transfer)
+12-03 14:16:18.243   481  6819 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x795b343fcea8 cached: 0/0M, 0/0% in use; allocs: 221, 98% recycled; transfers: 221, 96% unfetched
+12-03 14:16:18.243   481  6819 D BufferPoolAccessor2.0: bufferpool2 0x795b343fecb8 : 0(0 size) total buffers - 0(0 size) used buffers - 216/220 (recycle/alloc) - 4/220 (fetch/transfer)
+12-03 14:16:18.243   481  6819 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x795b343fecb8 cached: 0/0M, 0/0% in use; allocs: 220, 98% recycled; transfers: 220, 98% unfetched
+12-03 14:16:18.243   468  7480 D CCodecBufferChannel: [c2.android.opus.decoder#795] Created input block pool with allocatorID 16 => poolID 42 - OK (0)
+12-03 14:16:18.243   468  5966 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45f79d8 : 0(0 size) total buffers - 0(0 size) used buffers - 213/225 (recycle/alloc) - 16/448 (fetch/transfer)
+12-03 14:16:18.244   468  5966 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79f8e45f79d8 cached: 0/0M, 0/0% in use; allocs: 225, 95% recycled; transfers: 448, 96% unfetched
+12-03 14:16:18.244   468  7480 I CCodecBufferChannel: [c2.android.opus.decoder#795] Created output block pool with allocatorID 16 => poolID 51 - OK
+12-03 14:16:18.244   468  5973 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45f80c8 : 0(0 size) total buffers - 0(0 size) used buffers - 216/224 (recycle/alloc) - 8/446 (fetch/transfer)
+12-03 14:16:18.244   468  5973 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79f8e45f80c8 cached: 0/0M, 0/0% in use; allocs: 224, 96% recycled; transfers: 446, 98% unfetched
+12-03 14:16:18.244   468  7480 D CCodecBufferChannel: [c2.android.opus.decoder#795] Configured output block pool ids 51 => OK
+12-03 14:16:18.245   481  7481 D SimpleC2Component: Using output block pool with poolID 51 => got 51 - 0
+12-03 14:16:18.245   481  7481 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-03 14:16:18.248   398  4599 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-03 14:16:18.248   398  4599 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-03 14:16:18.249   398  4599 D AF::TrackHandle: OpPlayAudio: track:96 usage:1 not muted
+12-03 14:16:18.251   398  4599 D audioserver: FGS Logger Transaction failed
+12-03 14:16:18.251   398  4599 D audioserver: -129
+12-03 14:16:18.263   468  7478 D AudioTrack: getTimestamp_l(56): device stall time corrected using current time 356028818886
+12-03 14:16:18.268  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:18.274  4031  4111 D EGL_emulation: app_time_stats: avg=721.48ms min=691.58ms max=751.37ms count=2
+12-03 14:16:18.824   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:16:19.050  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:19.052  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623315, pluginId: ForNow, methodName: previaParar
+12-03 14:16:19.052  4031  4031 V Capacitor: callback: 68623315, pluginId: ForNow, methodName: previaParar, methodData: {}
+12-03 14:16:19.053  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:19.055  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623316, pluginId: ForNow, methodName: guiaStart
+12-03 14:16:19.059  4031  4031 V Capacitor: callback: 68623316, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mx7n18brhlye1","ini":1796307379047,"voz":true,"som":"midia\/musicas\/E01.ogg","volume":1,"fimFade":4000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"Hora de focar: 25 minutos.","s":1500,"a":"","v":300},{"t":"Pausa de 5 minutos. Levante, beba água, olhe para longe.","s":300,"a":"","v":300},{"t":"De volta ao foco: 25 minutos.","s":1500,"a":"","v":300},{"t":"Pausa de 5 minutos. Levante, beba água, olhe para longe.","s":300,"a":"","v":300},{"t":"De volta ao foco: 25 minutos.","s":1500,"a":"","v":300},{"t":"Pausa de 5 minutos. Levante, beba água, olhe para longe.","s":300,"a":"","v":300},{"t":"De volta ao foco: 25 minutos.","s":1500,"a":"","v":300},{"t":"Fim do estudo. Muito bem.","s":6,"a":"","v":300}],"sons":["midia\/musicas\/E01.ogg"],"volSom":0.6}
+12-03 14:16:19.059   468  4076 D NuPlayerDriver: stop(0x79f8445fcb50)
+12-03 14:16:19.059  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:19.060  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623317, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:19.061  4031  4031 V Capacitor: callback: 68623317, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:19.061  4031  4221 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-03 14:16:19.061  4031  4221 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-03 14:16:19.061   468   468 D NuPlayerDriver: reset(0x79f8445fcb50) at state 8
+12-03 14:16:19.061  4031  4031 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 14:16:19.066  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:19.085   468  7479 D MediaCodec: flushMediametrics
+12-03 14:16:19.085   468  7475 D NuPlayerDriver: notifyResetComplete(0x79f8445fcb50)
+12-03 14:16:19.086   481  6819 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:19.086   481  6819 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:19.087   468  7482 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:19.088   468  7479 W AMessage: failed to post message as target looper for handler 0 is gone.
+--------- beginning of system
+12-03 14:16:19.090   523   621 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:5; bindFromPackage:null: isBindService:false]
+12-03 14:16:19.096   523   850 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4031 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@786fa13com.wsqm1990.fornow.GuiaService@e02c102 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-03 14:16:19.097   523   850 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-03 14:16:19.100   468   468 D NuPlayerDriver: NuPlayerDriver(0x79f8445ee610) created, clientPid(4031)
+12-03 14:16:19.100   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-03 14:16:19.100   468   468 D MediaPlayerService: OMX service is not available
+12-03 14:16:19.102   468  7485 D GenericSource: FileSource remote
+12-03 14:16:19.107  4031  4031 I ForNow  : som midia/musicas/E01.ogg (1/1)
+12-03 14:16:19.108   468  7484 I GenericSource: start
+12-03 14:16:19.110   468  7489 D CCodec  : allocate(c2.android.opus.decoder)
+12-03 14:16:19.111   468  7489 I CCodec  : setting up 'default' as default (vendor) store
+12-03 14:16:19.112  4031  4031 I ForNow  : guia start id=mx7n18brhlye1 passos=8 som=midia/musicas/E01.ogg lista=1 camadas=1 voz=true total=6906000
+12-03 14:16:19.113   468  7489 I CCodec  : Created component [c2.android.opus.decoder]
+12-03 14:16:19.113   468  7489 D CCodecConfig: read media type: audio/opus
+12-03 14:16:19.114   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 14:16:19.115   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 14:16:19.116  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:19.116  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:19.116   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 14:16:19.117   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 14:16:19.117   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 14:16:19.117   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 14:16:19.118   468  7489 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 14:16:19.118   468  7489 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:16:19.119   468  7489 D CCodecConfig: c2 config diff is Dict {
+12-03 14:16:19.119   468  7489 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-03 14:16:19.119   468  7489 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-03 14:16:19.119   468  7489 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 14:16:19.119   468  7489 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-03 14:16:19.119   468  7489 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 14:16:19.119   468  7489 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 14:16:19.119   468  7489 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-03 14:16:19.119   468  7489 D CCodecConfig: }
+12-03 14:16:19.120   468  7489 D MediaCodec: flushMediametrics
+12-03 14:16:19.120  3331  4681 I GoogleTTSServiceImpl: Synthesis request for locale por-BRA and name pt-BR-language
+12-03 14:16:19.120   468  7489 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-03 14:16:19.120   468  7489 D CCodecConfig: no c2 equivalents for durationUs
+12-03 14:16:19.120   468  7489 D CCodecConfig: no c2 equivalents for csd-1
+12-03 14:16:19.120   468  7489 D CCodecConfig: no c2 equivalents for csd-2
+12-03 14:16:19.120   468  7489 D CCodecConfig: no c2 equivalents for flags
+12-03 14:16:19.120   468  7489 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-03 14:16:19.121  3331  4681 I GoogleTTSServiceImpl: TTS dispatch: pt-br-x-afs-lstm-embedded
+12-03 14:16:19.121   468  7489 W Codec2Client: query -- param skipped: index = 1107298332.
+12-03 14:16:19.121   468  7489 D CCodec  : encoding statistics level = 0
+12-03 14:16:19.121   468  7489 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t bitrate = 6000
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t channel-count = 2
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t max-input-size = 5760
+12-03 14:16:19.121   468  7489 D CCodec  :   string mime = "audio/opus"
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:16:19.121   468  7489 D CCodec  : }
+12-03 14:16:19.121   468  7489 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t channel-count = 2
+12-03 14:16:19.121   468  7489 D CCodec  :   string mime = "audio/raw"
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t channel-mask = 3
+12-03 14:16:19.121   468  7489 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 14:16:19.121   468  7489 D CCodec  : }
+12-03 14:16:19.121   468  7489 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:16:19.121   468  7489 I MediaCodec: MediaCodec will operate in async mode
+12-03 14:16:19.121   468  7488 D MediaCodec: keep callback message for reclaim
+12-03 14:16:19.122   468  7489 W Codec2Client: query -- param skipped: index = 1342179345.
+12-03 14:16:19.122   468  7489 W Codec2Client: query -- param skipped: index = 2415921170.
+12-03 14:16:19.122   468  7489 D CCodecBufferChannel: [c2.android.opus.decoder#392] Created input block pool with allocatorID 16 => poolID 43 - OK (0)
+12-03 14:16:19.123   468  7489 I CCodecBufferChannel: [c2.android.opus.decoder#392] Created output block pool with allocatorID 16 => poolID 52 - OK
+12-03 14:16:19.123   468  7489 D CCodecBufferChannel: [c2.android.opus.decoder#392] Configured output block pool ids 52 => OK
+12-03 14:16:19.124   481  7490 D SimpleC2Component: Using output block pool with poolID 52 => got 52 - 0
+12-03 14:16:19.124  4031  4031 I ForNow  : fala result=0 lang=pt-BR text=Hora de focar: 25 minutos.
+12-03 14:16:19.126   481  7490 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-03 14:16:19.128   398  4599 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-03 14:16:19.128   398  4599 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-03 14:16:19.128   398  4599 D AF::TrackHandle: OpPlayAudio: track:97 usage:1 not muted
+12-03 14:16:19.130   398  4599 D audioserver: FGS Logger Transaction failed
+12-03 14:16:19.130   398  4599 D audioserver: -129
+12-03 14:16:19.130   466  7049 D AudioAnalytics: gc(1700, 2000): log size:1700 item map size:36, item map items:1700
+12-03 14:16:19.146   468  7226 D AudioTrack: getTimestamp_l(57): device stall time corrected using current time 356911969948
+12-03 14:16:19.181   398   414 D AudioFlinger: Client defaulted notificationFrames to 2048 for frameCount 4096
+12-03 14:16:19.181   398   414 D AF::TrackHandle: OpPlayAudio: track:98 usage:1 not muted
+12-03 14:16:19.183   398   414 D audioserver: FGS Logger Transaction failed
+12-03 14:16:19.183   398   414 D audioserver: -129
+12-03 14:16:19.214   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:19.214   398   501 D audioserver: -129
+12-03 14:16:19.237   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:19.237   398   501 D audioserver: -129
+12-03 14:16:19.297   523   523 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-03 14:16:19.299  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:16:19.299  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:16:19.311   862   907 D EGL_emulation: app_time_stats: avg=1256.31ms min=18.77ms max=2493.85ms count=2
+12-03 14:16:19.314  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:16:19.314  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:16:19.361   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:16:19.364   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:16:19.556   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:16:19.558   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:16:20.190   862   862 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:16:21.872   481   859 D BufferPoolAccessor2.0: bufferpool2 0x795b343ffa98 : 0(0 size) total buffers - 0(0 size) used buffers - 682/686 (recycle/alloc) - 6/686 (fetch/transfer)
+12-03 14:16:21.872   481   859 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-03 14:16:21.873   468  5926 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45fc878 : 0(0 size) total buffers - 0(0 size) used buffers - 682/690 (recycle/alloc) - 8/1378 (fetch/transfer)
+12-03 14:16:21.873   468  5926 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+--------- beginning of kernel
+12-03 14:16:22.254     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7494 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 14:16:22.085  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:22.086  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623318, pluginId: ForNow, methodName: guiaState
+12-03 14:16:22.086  4031  4031 V Capacitor: callback: 68623318, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-03 14:16:22.088  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mx7n18brhlye1","ini":1796307379047,"pausa":0,"pausadoEm":0,"running":true,"faixa":0,"faixas":1,"ended":false}
+12-03 14:16:22.186  7499  7499 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 14:16:22.186  7499  7499 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 14:16:22.192   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 14:16:22.192  7499  7500 I Gralloc4: mapper 4.x is not supported
+12-03 14:16:22.365     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 14:16:22.279  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:22.281  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623319, pluginId: ForNow, methodName: guiaStop
+12-03 14:16:22.282  4031  4031 V Capacitor: callback: 68623319, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mx7n18brhlye1"}
+12-03 14:16:22.282  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:22.283  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623320, pluginId: ForNow, methodName: brilho
+12-03 14:16:22.283  4031  4031 V Capacitor: callback: 68623320, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-03 14:16:22.284  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:22.284  3331  3405 D AudioTrack: stop(58): called with 78080 frames delivered
+12-03 14:16:22.287   468   910 D NuPlayerDriver: stop(0x79f8445ee610)
+12-03 14:16:22.297  4031  4031 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-03 14:16:22.298  4031  4031 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-03 14:16:22.298   468  7226 D NuPlayerDriver: reset(0x79f8445ee610) at state 8
+12-03 14:16:22.299   468  7489 D CCodecBuffers: [c2.android.opus.decoder#392:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 0
+12-03 14:16:22.299   468  7489 D CCodecBuffers: [c2.android.opus.decoder#392:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 1
+12-03 14:16:22.299   468  7489 D CCodecBuffers: [c2.android.opus.decoder#392:1D-Output.Impl[N]] Client returned a buffer it does not own according to our record: 2
+12-03 14:16:22.299   468  7489 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:22.300   481  7095 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:22.300   481  7095 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:16:22.301   468  7484 D NuPlayerDriver: notifyResetComplete(0x79f8445ee610)
+12-03 14:16:22.301   468  7489 D MediaCodec: flushMediametrics
+12-03 14:16:22.302   468  7488 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-03 14:16:22.303  4031  4031 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-03 14:16:22.304  4031  4031 I ForNow  : guia finish complete=false by=app id=mx7n18brhlye1
+12-03 14:16:22.305   523   850 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4031 clientId=android.media.AudioManager@786fa13com.wsqm1990.fornow.GuiaService@e02c102
+12-03 14:16:22.307  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623321, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:22.308  4031  4031 V Capacitor: callback: 68623321, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:22.308  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:22.309  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mx7n18brhlye1","ini":1796307379047,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1796307382284,"complete":false}
+12-03 14:16:22.312  4031  4031 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 14:16:22.312  4031  4031 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 14:16:22.314  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:22.323  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:22.332   862   907 D EGL_emulation: app_time_stats: avg=503.46ms min=13.30ms max=2736.35ms count=6
+12-03 14:16:22.350  4031  4111 D EGL_emulation: app_time_stats: avg=2037.72ms min=818.11ms max=3257.33ms count=2
+12-03 14:16:22.410   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:22.410   398   501 D audioserver: -129
+12-03 14:16:22.423   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:22.423   398   501 D audioserver: -129
+12-03 14:16:22.433   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:22.433   398   501 D audioserver: -129
+12-03 14:16:22.445   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:16:22.445   398   501 D audioserver: -129
+12-03 14:16:23.115  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:23.116  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623322, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:23.117  4031  4031 V Capacitor: callback: 68623322, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:23.118  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:23.161   337  7503 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-03 14:16:23.162   337  7504 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:16:23.163   337  7504 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71116812f890
+12-03 14:16:23.163   337  7504 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-03 14:16:23.163   337  7505 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:16:23.163   337  7505 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x711178124110
+12-03 14:16:23.163   337  7505 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-03 14:16:23.522  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:23.524  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623323, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:23.524  4031  4031 V Capacitor: callback: 68623323, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:23.529  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:23.548  4031  4111 D EGL_emulation: app_time_stats: avg=599.04ms min=397.09ms max=800.98ms count=2
+12-03 14:16:23.873   481   859 D BufferPoolAccessor2.0: bufferpool2 0x795b343fecb8 : 0(0 size) total buffers - 0(0 size) used buffers - 63/67 (recycle/alloc) - 4/67 (fetch/transfer)
+12-03 14:16:23.873   468  5926 D BufferPoolAccessor2.0: bufferpool2 0x79f8e4602be8 : 0(0 size) total buffers - 0(0 size) used buffers - 66/74 (recycle/alloc) - 8/140 (fetch/transfer)
+12-03 14:16:23.873   468  5926 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 1
+12-03 14:16:23.873   481   859 D BufferPoolAccessor2.0: evictor expired: 3, evicted: 1
+12-03 14:16:23.930  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:23.932  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623324, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:23.932  4031  4031 V Capacitor: callback: 68623324, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:23.935  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:24.339  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.341  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623325, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:24.341  4031  4031 V Capacitor: callback: 68623325, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:24.342  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.344  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623326, pluginId: ForNow, methodName: vozStatus
+12-03 14:16:24.344  4031  4031 V Capacitor: callback: 68623326, pluginId: ForNow, methodName: vozStatus, methodData: {"lang":"pt-BR"}
+12-03 14:16:24.347  3331  3405 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 14:16:24.347  3331  3405 I GoogleTTSServiceImpl: currentLocale = pt-BR
+12-03 14:16:24.352  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:24.354  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"status":"ok","motor":"com.google.android.tts"}
+12-03 14:16:24.359  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.360  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623327, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:24.361  4031  4031 V Capacitor: callback: 68623327, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:24.370  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:24.954  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.956  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623328, pluginId: ForNow, methodName: setLabels
+12-03 14:16:24.957  4031  4031 V Capacitor: callback: 68623328, pluginId: ForNow, methodName: setLabels, methodData: {"tile":"It's hard","widget":"It's hard right now","pico":"It's hard right now","paz":"A little peace","cochilo":"Nap","madrugada":"Awake in the night","alarmTitle":"Time to wake up","alarmOff":"Turn off","alarmChannel":"Alarm","alarmTest":"Alarm test"}
+12-03 14:16:24.958  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.960  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623329, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:24.960  4031  4031 V Capacitor: callback: 68623329, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:24.962  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.963  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623330, pluginId: ForNow, methodName: vozStatus
+12-03 14:16:24.963  4031  4031 V Capacitor: callback: 68623330, pluginId: ForNow, methodName: vozStatus, methodData: {"lang":"en-US"}
+12-03 14:16:24.964   862   862 D TileServices: Couldn't find tile for ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.PicoTile}(0)
+12-03 14:16:24.968  3331  3405 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 14:16:24.971  3331  3405 I GoogleTTSServiceImpl: currentLocale = en-US
+12-03 14:16:24.980  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:24.981  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:24.983  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"status":"ok","motor":"com.google.android.tts"}
+12-03 14:16:24.986  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:24.988  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623331, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:24.988  4031  4031 V Capacitor: callback: 68623331, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:25.008  4031  4111 D EGL_emulation: app_time_stats: avg=363.02ms min=10.62ms max=616.13ms count=4
+12-03 14:16:25.009  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:25.300   343  1601 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 10839744
+12-03 14:16:25.569  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:25.570  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623332, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:25.571  4031  4031 V Capacitor: callback: 68623332, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:25.572  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.169  4031  4031 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "WebView" already registered. Cannot register plugins twice.
+12-03 14:16:26.169  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.170  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623333, pluginId: WebView, methodName: setServerBasePath
+12-03 14:16:26.171  4031  4031 V Capacitor: callback: 68623333, pluginId: WebView, methodName: setServerBasePath, methodData: {"path":"\/data\/user\/0\/com.wsqm1990.fornow\/files\/bundles\/100042"}
+12-03 14:16:26.178  4031  4159 D Capacitor: Handling local request: https://localhost/
+12-03 14:16:26.180  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.200  4031  4159 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-03 14:16:26.231  4031  4031 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+12-03 14:16:26.232  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.233  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324869, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:26.235  4031  4031 V Capacitor: callback: 111324869, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:26.235  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.237  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324870, pluginId: ForNow, methodName: addListener
+12-03 14:16:26.238  4031  4031 V Capacitor: callback: 111324870, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"guia"}
+12-03 14:16:26.238  4031  4159 D Capacitor: Handling local request: https://localhost/fonts/Lora-Variable.ttf
+12-03 14:16:26.238  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.239  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324871, pluginId: ForNow, methodName: addListener
+12-03 14:16:26.239  4031  4031 V Capacitor: callback: 111324871, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"alarme"}
+12-03 14:16:26.240  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.241  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324872, pluginId: ForNow, methodName: addListener
+12-03 14:16:26.241  4031  4031 V Capacitor: callback: 111324872, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"launch"}
+12-03 14:16:26.242  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.243  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324873, pluginId: App, methodName: addListener
+12-03 14:16:26.243  4031  4031 V Capacitor: callback: 111324873, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-03 14:16:26.244  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.244  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324874, pluginId: ForNow, methodName: guiaState
+12-03 14:16:26.245  4031  4031 V Capacitor: callback: 111324874, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-03 14:16:26.254  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.259  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mx7n18brhlye1","ini":1796307379047,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"ended":true,"complete":false,"endedAt":1796307382284}
+12-03 14:16:26.261  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.263  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324875, pluginId: ForNow, methodName: launchAction
+12-03 14:16:26.264  4031  4031 V Capacitor: callback: 111324875, pluginId: ForNow, methodName: launchAction, methodData: {}
+12-03 14:16:26.277  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"acao":""}
+12-03 14:16:26.280  4031  4111 D EGL_emulation: app_time_stats: avg=422.06ms min=11.17ms max=677.68ms count=3
+12-03 14:16:26.281  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.282  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324876, pluginId: ForNow, methodName: alarmeStatus
+12-03 14:16:26.282  4031  4031 V Capacitor: callback: 111324876, pluginId: ForNow, methodName: alarmeStatus, methodData: {}
+12-03 14:16:26.287  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"exato":true,"notif":true,"telaCheia":true,"bateria":false,"volumeAlarme":6,"volumeAlarmeMax":7,"naoPerturbe":1,"proximo":0,"cochilo":0,"teste":0,"tocando":false,"fabricante":"Google google"}
+12-03 14:16:26.293  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.294  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324877, pluginId: ForNow, methodName: keepBundle
+12-03 14:16:26.295  4031  4031 V Capacitor: callback: 111324877, pluginId: ForNow, methodName: keepBundle, methodData: {"path":"\/data\/user\/0\/com.wsqm1990.fornow\/files\/bundles\/100042"}
+12-03 14:16:26.296  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.296  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324878, pluginId: ForNow, methodName: cleanBundles
+12-03 14:16:26.297  4031  4031 V Capacitor: callback: 111324878, pluginId: ForNow, methodName: cleanBundles, methodData: {"keep":["100042","100042"]}
+12-03 14:16:26.297  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.298  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324879, pluginId: ForNow, methodName: setLabels
+12-03 14:16:26.299   523   850 D OomAdjuster: Not killing cached processes
+12-03 14:16:26.300  4031  4031 V Capacitor: callback: 111324879, pluginId: ForNow, methodName: setLabels, methodData: {"tile":"It's hard","widget":"It's hard right now","pico":"It's hard right now","paz":"A little peace","cochilo":"Nap","madrugada":"Awake in the night","alarmTitle":"Time to wake up","alarmOff":"Turn off","alarmChannel":"Alarm","alarmTest":"Alarm test"}
+12-03 14:16:26.301  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:26.309   523   850 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4031 clientId=android.media.AudioManager@786fa13com.wsqm1990.fornow.GuiaService@e02c102
+12-03 14:16:26.310   862   862 D TileServices: Couldn't find tile for ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.PicoTile}(0)
+12-03 14:16:26.315  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324880, pluginId: ForNow, methodName: info
+12-03 14:16:26.316  4031  4031 V Capacitor: callback: 111324880, pluginId: ForNow, methodName: info, methodData: {}
+12-03 14:16:26.317  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.317  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.320  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:26.326  4031  4062 W System  : A resource failed to call close. 
+12-03 14:16:26.326  4031  4062 W System  : A resource failed to call close. 
+12-03 14:16:26.334  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"versionName":"0.1.42","versionCode":42,"installer":"","shell":2,"shellId":"968bdb5dc509","midia":true,"sdk":34,"maker":"Google","model":"sdk_gphone64_x86_64","talkback":false}
+12-03 14:16:27.790  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:27.792  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324881, pluginId: ForNow, methodName: ouvintes
+12-03 14:16:27.792  4031  4031 V Capacitor: callback: 111324881, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-03 14:16:27.795  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-03 14:16:27.796  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:27.797  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324882, pluginId: ForNow, methodName: launchAction
+12-03 14:16:27.798  4031  4031 V Capacitor: callback: 111324882, pluginId: ForNow, methodName: launchAction, methodData: {}
+12-03 14:16:27.799  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"acao":""}
+12-03 14:16:27.799  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:27.800  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324883, pluginId: ForNow, methodName: alarmeStatus
+12-03 14:16:27.800  4031  4031 V Capacitor: callback: 111324883, pluginId: ForNow, methodName: alarmeStatus, methodData: {}
+12-03 14:16:27.804  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"exato":true,"notif":true,"telaCheia":true,"bateria":false,"volumeAlarme":6,"volumeAlarmeMax":7,"naoPerturbe":1,"proximo":0,"cochilo":0,"teste":0,"tocando":false,"fabricante":"Google google"}
+12-03 14:16:27.838   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:16:27.874   481   859 D BufferPoolAccessor2.0: bufferpool2 0x795b343fb9d8 : 0(0 size) total buffers - 0(0 size) used buffers - 175/179 (recycle/alloc) - 5/179 (fetch/transfer)
+12-03 14:16:27.874   481   859 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-03 14:16:27.874   468  5926 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45ff468 : 0(0 size) total buffers - 0(0 size) used buffers - 175/183 (recycle/alloc) - 8/364 (fetch/transfer)
+12-03 14:16:27.874   468  5926 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-03 14:16:30.190   862   862 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:16:31.290  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:31.293  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324884, pluginId: ForNow, methodName: ouvintes
+12-03 14:16:31.293  4031  4031 V Capacitor: callback: 111324884, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-03 14:16:31.296  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-03 14:16:31.298  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:31.298  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324885, pluginId: ForNow, methodName: launchAction
+12-03 14:16:31.299  4031  4031 V Capacitor: callback: 111324885, pluginId: ForNow, methodName: launchAction, methodData: {}
+12-03 14:16:31.300  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"acao":""}
+12-03 14:16:31.301  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:31.302  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 111324886, pluginId: ForNow, methodName: alarmeStatus
+12-03 14:16:31.302  4031  4031 V Capacitor: callback: 111324886, pluginId: ForNow, methodName: alarmeStatus, methodData: {}
+12-03 14:16:31.305  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"exato":true,"notif":true,"telaCheia":true,"bateria":false,"volumeAlarme":6,"volumeAlarmeMax":7,"naoPerturbe":1,"proximo":0,"cochilo":0,"teste":0,"tocando":false,"fabricante":"Google google"}
+12-03 14:16:32.805     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-03 14:16:35.342   523   850 I ActivityManager: Force stopping com.wsqm1990.fornow appid=10192 user=0: from pid 7522
+12-03 14:16:35.343   468  7226 I ResourceManagerMetrics: pushConcurrentUsageReport: No Video Codec Entry for Application[pid(4031): uid(10192)]
+12-03 14:16:35.343   468  7226 I ResourceManagerMetrics: pushConcurrentUsageReport: Concurrent Codec Usage Report for the Process[pid(4031): uid(10192)] is Peak { AudioDec[ SW: 2 ] } Peak Pixels: 0
+12-03 14:16:35.343   523   565 D DisplayManagerService: Drop pending events for gone uid 10192
+12-03 14:16:35.345   523   850 I ActivityManager: Killing 4031:com.wsqm1990.fornow/u0a192 (adj 0): stop com.wsqm1990.fornow due to from pid 7522
+12-03 14:16:35.346   523   850 D OomAdjuster: Not killing cached processes
+12-03 14:16:35.347  4157  4157 I cr_ChildProcessService: Destroying ChildProcessService pid=4157
+12-03 14:16:35.347   523   850 I ActivityManager: Killing 4157:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-03 14:16:35.348   523   850 W ActivityTaskManager: Force removing ActivityRecord{141ebba u0 com.wsqm1990.fornow/.MainActivity t8 f}}: app died, no saved state
+12-03 14:16:35.349   862   891 V WindowManagerShell: Transition requested: android.os.BinderProxy@265067a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.fornow/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} numActivities=0 lastActiveTime=177147 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9591e2b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 14:16:35.354   523   578 I libprocessgroup: Successfully killed process cgroup uid 99000 pid 4157 in 6ms
+12-03 14:16:35.364   523  1687 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-03 14:16:35.365  1129  2286 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=21, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@8474b35
+12-03 14:16:35.369  1075  1075 D CarrierSvcBindHelper: onHandleForceStop: [com.wsqm1990.fornow]
+12-03 14:16:35.370   523  2353 W ProcessStats: Tracking association SourceState{fca5b3a com.google.android.apps.nexuslauncher/10168 BTop #14125} whose proc state 2 is better than process ProcessState{44fc6b7 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 6 (0 skipped)
+12-03 14:16:35.370  1075  1075 D CarrierSvcBindHelper: No carrier app for: 0
+12-03 14:16:35.372   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-03 14:16:35.375   523   561 V ActivityManager: Got obituary of 4031:com.wsqm1990.fornow
+12-03 14:16:35.375   523   560 I WindowManager: WIN DEATH: Window{811801e u0 com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity}
+12-03 14:16:35.376   523   560 W InputManager-JNI: Input channel object '811801e com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity (client)' was disposed without first being removed with the input manager!
+12-03 14:16:35.382   523   937 D TextToSpeechManagerPerUserService: Unbinding TTS engine: com.google.android.tts. Reason: client process death is reported
+12-03 14:16:35.383   338   338 I Zygote  : Process 4031 exited due to signal 9 (Killed)
+12-03 14:16:35.383   523  2471 I ImeTracker: com.wsqm1990.fornow:85f3a098: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-03 14:16:35.383  1010  1010 I Zygote  : Process 4157 exited due to signal 9 (Killed)
+12-03 14:16:35.384   523  2471 I ImeTracker: com.wsqm1990.fornow:85f3a098: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 14:16:35.387   523   567 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-03 14:16:35.388  1660  1956 I AiAiEcho: Predicting[0]: 
+12-03 14:16:35.389   523  2639 W WindowManager: Failed to deliver inset control state change to w=Window{811801e u0 com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity EXITING}
+12-03 14:16:35.389   523  2639 W WindowManager: android.os.DeadObjectException
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.WindowManagerService.relayoutWindow(WindowManagerService.java:2410)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.Session.relayout(Session.java:249)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.view.IWindowSession$Stub.onTransact(IWindowSession.java:701)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at com.android.server.wm.Session.onTransact(Session.java:178)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-03 14:16:35.389   523  2639 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-03 14:16:35.396   523   565 D DisplayManagerService: Drop pending events for gone uid 99000
+12-03 14:16:35.403  1660  1956 I AiAiEcho: EchoTargets: 
+12-03 14:16:35.403  1660  1956 I AiAiEcho: Filtered by AiAi flag check: 
+12-03 14:16:35.403  1660  1956 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-03 14:16:35.404  1660  1956 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-03 14:16:35.414   523   523 W TextToSpeechManagerPerUserService: Disconnected from TTS engine
+12-03 14:16:35.415   523   523 I TextToSpeechManagerPerUserService: Failed running callback method: android.os.DeadObjectException
+12-03 14:16:35.415   523   523 W ServiceConnector.Impl: mayInterruptIfRunning not supported - ignoring
+12-03 14:16:35.436  1129  1129 W BcSmartspaceCard: No title view to update
+12-03 14:16:35.436  1129  1129 I BcSmartspaceCard: setFormattedContentDescription: text=null, iconDescription=null, contentDescription=null
+12-03 14:16:35.444  1854  1854 I A       : Constructor was called
+12-03 14:16:35.446  1854  1854 I A       : No savedInstanceState.
+12-03 14:16:35.446  1854  1854 I A       : makeRequest: subscribing to new source
+12-03 14:16:35.448  1854  1854 I A       : OnCreate Was Called
+12-03 14:16:35.448  1854  1854 I A       : getMinusOnePromotion
+12-03 14:16:35.460  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.460  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.460  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.460  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.478  1854  2478 I A       : #enqueuePeriodicJob: running = false
+12-03 14:16:35.478  1854  2478 I A       : #scheduledRefresh: enable_prod_refresh is true but we have no valid refresh schedule
+12-03 14:16:35.480   523   564 V WindowManager: Sent Transition #17 createdAt=12-03 14:16:35.348 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.fornow/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} numActivities=0 lastActiveTime=177147 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3c048be Task{ac03a6b #8 type=standard A=10192:com.wsqm1990.fornow}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 14:16:35.480   523   564 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 14:16:35.480   523   564 V WindowManager:     info={id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3c048be Task{ac03a6b #8 type=standard A=10192:com.wsqm1990.fornow}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x1acad41 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{db8386c Task{f9ab60f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5036627 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a61d300 token=android.os.Binder@cc0e583})/@0x80995d9 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:35.482   862   891 V WindowManagerShell: onTransitionReady android.os.BinderProxy@265067a: {id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6ddf34} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x2652288 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@102115d} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2c55421 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a61d300 token=android.os.Binder@cc0e583})/@0x2d1046 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:35.482   862   891 V WindowManagerShell: Playing animation for (#17)android.os.BinderProxy@265067a@0
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@de8fa9e
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc3097f
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@329ed4c
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@3ef6195
+12-03 14:16:35.482   862   891 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@ae622aa
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@c08be9b
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@ae9238
+12-03 14:16:35.482   862   891 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6ddf34} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x2652288 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@102115d} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2c55421 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a61d300 token=android.os.Binder@cc0e583})/@0x2d1046 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:35.482   862   891 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a19ead2, appThread = android.app.IApplicationThread$Stub$Proxy@30127a3, debugName = LauncherToDream }}
+12-03 14:16:35.482   862   891 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ca3baa0, appThread = android.app.IApplicationThread$Stub$Proxy@c536659, debugName = QuickstepLaunchHome }}
+12-03 14:16:35.482   862   891 V WindowManagerShell:  Delegate animation for #17 to null
+12-03 14:16:35.482   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@d9b2e4d
+12-03 14:16:35.482   862   891 V WindowManagerShell: start default transition animation, info = {id=17 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a6ddf34} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x2652288 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@102115d} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2c55421 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a61d300 token=android.os.Binder@cc0e583})/@0x2d1046 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:35.482   862   891 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@3f49aff animAttr=0x10 type=CLOSE isEntrance=true
+12-03 14:16:35.483   862   891 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@34c022a animAttr=0x11 type=CLOSE isEntrance=false
+12-03 14:16:35.483  1854  2492 I A       : loading data on surface MinusOne.
+12-03 14:16:35.497   862   891 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@d9b2e4d
+12-03 14:16:35.498  1854  1854 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-03 14:16:35.499  1854  1854 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=24, right=0, bottom=0}
+12-03 14:16:35.499  1854  1854 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=24, right=0, bottom=0}
+12-03 14:16:35.500  1051  1256 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-03 14:16:35.500  1051  1256 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-03 14:16:35.500  1051  1256 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-03 14:16:35.512  1854  1923 I earchbox:search: JIT allocated 64KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ala.e()
+12-03 14:16:35.515  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.516  1129  1129 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-03 14:16:35.518   862   891 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#17)android.os.BinderProxy@265067a@0
+12-03 14:16:35.519   523   564 V WindowManager: Finish Transition #17: created at 12-03 14:16:35.348 collect-started=0.024ms request-sent=0.069ms started=13.469ms ready=13.456ms sent=131.424ms finished=170.897ms
+12-03 14:16:35.522   523  2639 W WindowManager: Exception thrown during dispatchAppVisibility Window{811801e u0 com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity EXITING}
+12-03 14:16:35.522   523  2639 W WindowManager: android.os.DeadObjectException
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-03 14:16:35.522   523  2639 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-03 14:16:35.522   523  2639 I Process : Sending signal. PID: 4031 SIG: 9
+12-03 14:16:35.535  1854  2262 W A       : Didn't find the session (MAIN_FEED, true)
+12-03 14:16:35.549   523   929 I ImeTracker: com.google.android.apps.nexuslauncher:b851cb48: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 14:16:35.549   523   929 I ImeTracker: com.google.android.apps.nexuslauncher:b851cb48: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 14:16:35.550  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-03 14:16:35.551  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-03 14:16:35.551  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-03 14:16:35.551  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-03 14:16:35.551  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-03 14:16:35.552   523   567 W ActivityManager: setHasOverlayUi called on unknown pid: 4031
+12-03 14:16:35.552   862   907 D EGL_emulation: app_time_stats: avg=6609.84ms min=10.82ms max=13208.87ms count=2
+12-03 14:16:35.554   862   891 V WindowManagerShell: Track 0 became idle
+12-03 14:16:35.554   862   891 V WindowManagerShell: All active transition animations finished
+12-03 14:16:35.554   862   891 W Looper  : Slow dispatch took 36ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@1cceaf7 m=0
+12-03 14:16:35.555   401   401 E BpTransactionCompletedListener: Failed to transact (-32)
+12-03 14:16:35.567  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:35.568  1854  2492 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-03 14:16:35.570  1854  2262 W A       : Didn't find the session (MAIN_FEED, false)
+12-03 14:16:35.573  1854  2492 W A       : RenderableStreamDataSource#loadData - failed precheck
+12-03 14:16:35.573  1854  2492 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@16ab9ef)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invokeSuspend(PG:5)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ap.invoke(PG:1)
+12-03 14:16:35.573  1854  2492 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-03 14:16:35.573  1854  2492 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.f(PG:2)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.bb.d(PG:15)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.an.invokeSuspend(PG:1)
+12-03 14:16:35.573  1854  2492 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-03 14:16:35.573  1854  2492 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:16:35.573  1854  2492 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:16:35.573  1854  2492 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-03 14:16:35.573  1854  2492 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:16:35.573  1854  2492 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:16:35.587  1854  1854 I A       : StreamFragmentPeer#onPending
+12-03 14:16:35.588  1854  1854 I A       : #fetchAndStoreData() on surface MinusOne.
+12-03 14:16:35.591   523  2639 D ActivityManager: sync unfroze 5726 com.google.android.gms for 6
+12-03 14:16:35.594  1854  2492 W A       : Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-03 14:16:35.594  1854  2492 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@16ab9ef)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-03 14:16:35.594  1854  2492 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-03 14:16:35.594  1854  2492 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:16:35.594  1854  2492 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:16:35.594  1854  2492 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-03 14:16:35.594  1854  2492 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:16:35.594  1854  2492 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:16:35.596  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at dagger.a.e.b(PG:1)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:16:35.598  1854  2478 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:16:35.612  1854  1854 W A       : Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+12-03 14:16:35.612  1854  1854 W A       : com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@16ab9ef)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-03 14:16:35.612  1854  1854 W A       : 	at i.c.b.a.a.resumeWith(PG:4)
+12-03 14:16:35.612  1854  1854 W A       : 	at kotlinx.coroutines.bk.run(PG:14)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:16:35.612  1854  1854 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:16:35.612  1854  1854 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:16:35.612  1854  1854 W A       : Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@16ab9ef)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at kotlinx.coroutines.f.b.a(PG:1)
+12-03 14:16:35.612  1854  1854 W A       : 	at kotlinx.coroutines.m.a(PG:11)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-03 14:16:35.612  1854  1854 W A       : 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-03 14:16:35.612  1854  1854 W A       : 	... 13 more
+12-03 14:16:35.617  1854  2562 I MicroDetectionState: Should stop hotword detection immediately - true
+12-03 14:16:35.617  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:35.617  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:35.622  1854  2492 I A       : Creating in-process transport to InProcessServerAddress[com.google.android.googlequicksearchbox/OnDeviceServer[Hash:176500404]]
+12-03 14:16:35.624  1854  1854 W View    : requestLayout() improperly called by android.widget.FrameLayout{b46f761 V.E...... ......ID 0,0-320,200 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-03 14:16:35.631  5726  5767 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-03 14:16:35.643  1854  2478 I A       : group apa_head_suggest present without account in *
+12-03 14:16:35.644  1854  2478 I A       : incrementApaDataDownloadStoreStatus(latency = PT0.019S, appVersion = 13.17.16.23, status = OK, locale = *, fileGroupnames = apa_head_suggest, accountScoped = false, localGroupsAvailable = false, timeSinceSearchBoot = Optional[PT5M35.57S] (FIVE_TO_TEN_MINUTES), timeSinceDataDownloadInit = PT4M21.734S (ONE_TO_FIVE_MINUTES))
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil:  query= size=15
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIADAAMAMBIgACEQEDEQH/xAAaAAADAQADAAAAAAAAAAAAAAAEBQYHAAED/8QALRAAAQMCBAUEAgIDAAAAAAAAAQIDEQQFABIhMQYTIkFRFGGBoRVxJJEjMsH/xAAZAQADAQEBAAAAAAAAAAAAAAACAwQFAQD/xAAiEQACAgEDBAMAAAAAAAAAAAABAgARAwQSIVFxgeEFQWH/2gAMAwEAAhEDEQA/AMhZaU4qEicFJolgSrDjhumaYQ87VI1JAT3wweXQr2gHxid8xDUJu6X4lXwjI7UT9RHYLObzfaa3c3koWZddiciAJJjz2HuRjQa/hLg563Os0DdWxUt9IqlVBWVnyUnpj9AfGJKwPoZuVzUyoB1TSWmDkBMk66nYaH68YLtjVU3cKdJqKdxDgHOyqP8AhJVEFObQ7bjvtvgDkbf+VMfIgVmHQyIqmV01Q7TuRnaWpCo2kGNPbHmnBd4KTd64oBCfUOd51zGfucDhl7keo5TnIz5ObkOTNE5Z2mAdPbD7iZSW6pD6k07a+pSiZXslPk+wGuKA0nDz0Z7s+Wtm0NsxGmpKlHvvsMKbo1RWRNxpbesvPeoVTPPkQAgT0p/ZEk+wwsZB9MFDQqmIwkoN1y/NrsxpLHHT3G1ybtdmUr8W65UOLEuqdWFZDIgCABtJ77Ya8pz8BSV6QqnfcqHWHGXAc4IB64OuhkfuBhVwrZ27tcSmpcU0xTFDjihp2XpMGNvrFZdnl3TiFNNXq9M2hYCVqBJSlYSqY8wQMASDkryZETxchTwe7SVLXrahtVEtQShTCwHHFHZsBX+p7lRlIAJk7YO4soqldO2y25S09sptW/5CVBx0mMiQnUBI0BUAOlSiZVqTxAW2Luy42+F0TKv4iCZUNRLivKj5HjTQDErxAedcOcGkpecUpKg2iMygd4Hcz84MozMHuADOOVCW6RtnPLhKnHpMkqUdPoJ+ScMKVBWxRBIUc6RAA1MjTBjtgdqXyw2w5UO5spWzTJCc53SnUEkSBir4K4bep326i5sOo9C3lS1klRUE7gH96e5Hg4VkzoFsGFRJjCkoXbHam220JLq4ceUHEpknyVRppEDsAdNcJOIHfyTzlU2rl1L687jTgMGdRlMDTYf15w9uNQK+w3e42h51uoZpFLcYyo1T7mBoE5lRB7wdcZCzcqhDjjhdzKJkAnvpJ99h/WPaYEjdfedciqhNcKxdSplxtbZ8qECNpnxjq6POUaadNM5ALZTnygqgRsoiR8HBLVwZr6d1uvRn5R6XIEpBMA/Gn1hbeFgppUpUlWVCupOx6o/5iwgEcxc//9k=,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=maceo parker james brown saxophonist,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=maceo parker james brown saxophonist searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 178e90e3-85fe-4d2a-b155-f1679bf3244b
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=marvel iron man game trailer,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=marvel iron man game trailer searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 79b8c4ef-f7e7-40f9-a2d1-64c71557df10
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=bath and body works candle day 2026,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=bath and body works candle day 2026 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: dedab0d9-f132-493a-9c75-eadc6f9c8df6
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=jalen green dejounte murray trade,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=jalen green dejounte murray trade searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e99cb2c0-89a8-4060-b977-13537a922218
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=sucralose human dna damage study,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=sucralose human dna damage study searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 913217b1-3b5b-4d78-8b4f-ad78808c4940
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=living room seat height rule,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=living room seat height rule searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d7c7150c-692d-4e9e-8df1-4ba4ee04307a
+12-03 14:16:35.645  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ohio election results,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=ohio election results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: faa24f7d-051a-465b-849f-c8349119ea37
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=powerball jackpot,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=powerball jackpot searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 7a1ea35f-9702-444f-ba17-0173050b2acd
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyt connections hints,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=nyt connections hints searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d4f3d42c-2217-4b21-99db-fd437dd6a765
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=southern california flash flooding,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=southern california flash flooding searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1940839d-076c-46a3-836d-8b0999b38f6b
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=aaron rodgers pittsburgh steelers,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=aaron rodgers pittsburgh steelers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 30dd44c6-5e76-4348-bc3e-0924b0b597bb
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=vitamin b3 liver metabolism study,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=vitamin b3 liver metabolism study searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e994b182-355a-4569-918a-e83f83445bb3
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=the great lakes,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=The Great Lakes searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 0eefd54f-bbc8-411f-a2d0-22f177bd25b3
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=donald trump iran war,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=donald trump iran war searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 5c8152d4-b79c-41a4-b377-6778dc3b723e
+12-03 14:16:35.646  1129  1129 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=microsoft bethesda xbox game pass dlc,group_id=web338881,response_id=679b34c3-d074-4585-ab33-0bb01781670e,support_query_builder=false,} searchAction=microsoft bethesda xbox game pass dlc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: f3761215-418b-479c-a1bc-3ca563dcd175
+12-03 14:16:35.656  5726  5726 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-03 14:16:35.656  5726  5726 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-03 14:16:35.661  1854  1923 I earchbox:search: JIT allocated 65KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.ala.d()
+12-03 14:16:35.663  5726  5770 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-03 14:16:35.676  1854  1923 I earchbox:search: JIT allocated 50KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.mw.a()
+12-03 14:16:35.678  5726  5823 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-03 14:16:35.683  5726  5770 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-03 14:16:36.398   523  2353 W ActivityTaskManager: callingPackage for (uid=2000, pid=7536) has no WPC
+12-03 14:16:36.403   523  2353 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-03 14:16:36.405   523  2353 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wsqm1990.fornow/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-03 14:16:36.409   862   891 V WindowManagerShell: Transition requested: android.os.BinderProxy@9ff0ece TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.fornow/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} topActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} numActivities=1 lastActiveTime=374169 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@97041ef} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6bd14fc com.wsqm1990.fornow.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 14:16:36.410   862   901 D SplashScreenView: Build android.window.SplashScreenView{58149da V.E...... ......ID 0,0-0,0}
+12-03 14:16:36.410   862   901 D SplashScreenView: Icon: view: android.widget.ImageView{5290e0b V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@c4484e8 size: 160
+12-03 14:16:36.410   862   901 D SplashScreenView: Branding: view: android.view.View{d1b7701 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-03 14:16:36.412   523   567 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-03 14:16:36.412   523   567 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10192; state: DISABLED
+12-03 14:16:36.412   523   567 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10192; state: DISABLED
+12-03 14:16:36.412   523   567 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10192; state: ENABLED
+12-03 14:16:36.414   523   577 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-03 14:16:36.422   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-03 14:16:36.428   523  2353 D CoreBackPreview: Window{b0172b6 u0 Splash Screen com.wsqm1990.fornow}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9a19f24, mPriority=0, mIsAnimationCallback=false}
+12-03 14:16:36.441  7539  7539 I wsqm1990.fornow: Late-enabling -Xcheck:jni
+12-03 14:16:36.450   862   891 V WindowManagerShell: onTransitionReady android.os.BinderProxy@9ff0ece: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5edb52c} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x52f0539 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f71bbf5} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbb2c77e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:36.450   862   891 V WindowManagerShell: Playing animation for (#18)android.os.BinderProxy@9ff0ece@0
+12-03 14:16:36.450   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@de8fa9e
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@cc3097f
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@329ed4c
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@3ef6195
+12-03 14:16:36.451   862   891 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@ae622aa
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@c08be9b
+12-03 14:16:36.451   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@ae9238
+12-03 14:16:36.451   862   891 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5edb52c} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x52f0539 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f71bbf5} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbb2c77e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:36.452   862   891 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a19ead2, appThread = android.app.IApplicationThread$Stub$Proxy@30127a3, debugName = LauncherToDream }}
+12-03 14:16:36.452   862   891 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ca3baa0, appThread = android.app.IApplicationThread$Stub$Proxy@c536659, debugName = QuickstepLaunchHome }}
+12-03 14:16:36.452   862   891 V WindowManagerShell:  Delegate animation for #18 to null
+12-03 14:16:36.452   862   891 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@d9b2e4d
+12-03 14:16:36.452   862   891 V WindowManagerShell: start default transition animation, info = {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5edb52c} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x52f0539 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f71bbf5} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbb2c77e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:36.452   862   891 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@f9d8ffb animAttr=0x13 type=OPEN isEntrance=false
+12-03 14:16:36.454   862   891 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@42b30d7 animAttr=0x12 type=OPEN isEntrance=true
+12-03 14:16:36.454   523   564 V WindowManager: Sent Transition #18 createdAt=12-03 14:16:36.400 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.fornow/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} topActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity} numActivities=1 lastActiveTime=374169 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{bbc1c53 Task{d9b21ea #10 type=standard A=10192:com.wsqm1990.fornow}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{aeb8990 com.wsqm1990.fornow.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 14:16:36.454   523   564 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 14:16:36.454   523   564 V WindowManager:     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{bbc1c53 Task{d9b21ea #10 type=standard A=10192:com.wsqm1990.fornow}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x225ea8d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{db8386c Task{f9ab60f #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x5036627 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 14:16:36.455   862   891 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@d9b2e4d
+12-03 14:16:36.464   862   891 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@9ff0ece@0
+12-03 14:16:36.469  1129  1999 D EGL_emulation: app_time_stats: avg=84.54ms min=1.73ms max=809.64ms count=11
+12-03 14:16:36.471  7539  7539 I wsqm1990.fornow: Using CollectorTypeCC GC.
+12-03 14:16:36.472  7539  7539 W wsqm1990.fornow: Unexpected CPU variant for x86: x86_64.
+12-03 14:16:36.472  7539  7539 W wsqm1990.fornow: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 14:16:36.472   523   564 V WindowManager: Finish Transition #18: created at 12-03 14:16:36.400 collect-started=0.026ms request-sent=3.97ms started=9.791ms ready=47.506ms sent=49.39ms finished=71.367ms
+12-03 14:16:36.480   338   338 D Zygote  : Forked child process 7539
+12-03 14:16:36.480   523   577 W ActivityManager: Slow operation: 68ms so far, now at startProcess: returned from zygote!
+12-03 14:16:36.480   523   577 W ActivityManager: Slow operation: 68ms so far, now at startProcess: done updating battery stats
+12-03 14:16:36.480   523   577 W ActivityManager: Slow operation: 68ms so far, now at startProcess: building log message
+12-03 14:16:36.480   523   577 I ActivityManager: Start proc 7539:com.wsqm1990.fornow/u0a192 for next-top-activity {com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity}
+12-03 14:16:36.480   523   577 W ActivityManager: Slow operation: 69ms so far, now at startProcess: starting to update pids map
+12-03 14:16:36.481   523   577 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-03 14:16:36.481   862   891 V WindowManagerShell: Track 0 became idle
+12-03 14:16:36.481   862   891 V WindowManagerShell: All active transition animations finished
+12-03 14:16:36.509   411   425 I adbd    : jdwp connection from 7539
+12-03 14:16:36.521  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-03 14:16:36.521  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-03 14:16:36.525   523  2639 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-03 14:16:36.528  7539  7539 W ziparchive: Unable to open '/data/app/~~2gD3vKb0PU0OncVubDTb8g==/com.wsqm1990.fornow-NSN0vT6CSz3fKP17E3KHoQ==/base.dm': No such file or directory
+12-03 14:16:36.528  7539  7539 W ziparchive: Unable to open '/data/app/~~2gD3vKb0PU0OncVubDTb8g==/com.wsqm1990.fornow-NSN0vT6CSz3fKP17E3KHoQ==/base.dm': No such file or directory
+12-03 14:16:36.602  7539  7539 D nativeloader: Configuring clns-6 for other apk /data/app/~~2gD3vKb0PU0OncVubDTb8g==/com.wsqm1990.fornow-NSN0vT6CSz3fKP17E3KHoQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~2gD3vKb0PU0OncVubDTb8g==/com.wsqm1990.fornow-NSN0vT6CSz3fKP17E3KHoQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.wsqm1990.fornow
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment: Currently set values for:
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment: ANGLE GameManagerService for com.wsqm1990.fornow: false
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment: com.wsqm1990.fornow is not listed in per-application setting
+12-03 14:16:36.609  7539  7539 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-03 14:16:36.621   523  2639 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7539
+12-03 14:16:36.626  7539  7558 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-03 14:16:36.628  7539  7558 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-03 14:16:36.630  7539  7558 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-03 14:16:36.641  7539  7539 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-03 14:16:36.673  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-03 14:16:36.680  7539  7539 I WebViewFactory: Loading com.google.android.webview version 113.0.5672.136 (code 567263637)
+12-03 14:16:36.683  7539  7539 W ziparchive: Unable to open '/data/app/~~vpEW8GPcq-A7NLDX3TmLgA==/com.google.android.trichromelibrary_567263637-pn2K6UsO0scye8rLbORp9w==/TrichromeLibrary.dm': No such file or directory
+12-03 14:16:36.683  7539  7539 W ziparchive: Unable to open '/data/app/~~vpEW8GPcq-A7NLDX3TmLgA==/com.google.android.trichromelibrary_567263637-pn2K6UsO0scye8rLbORp9w==/TrichromeLibrary.dm': No such file or directory
+12-03 14:16:36.683  7539  7539 W wsqm1990.fornow: Entry not found
+12-03 14:16:36.685  7539  7539 D nativeloader: Configuring clns-7 for other apk /data/app/~~vpEW8GPcq-A7NLDX3TmLgA==/com.google.android.trichromelibrary_567263637-pn2K6UsO0scye8rLbORp9w==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~t7eDGJS8b0XzID03hBobxA==/com.google.android.webview-hpFSl_Iv5SAqNt8_edT5eg==/lib/x86_64:/data/app/~~t7eDGJS8b0XzID03hBobxA==/com.google.android.webview-hpFSl_Iv5SAqNt8_edT5eg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vpEW8GPcq-A7NLDX3TmLgA==/com.google.android.trichromelibrary_567263637-pn2K6UsO0scye8rLbORp9w==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f0d7299 com.android.cts.priv.ctsshim/10187} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{6d265b5 com.google.android.youtube/10139} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{cfa995e com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e22213f com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{c05eb32 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{fb99f55 com.google.android.onetimeinitializer/10126} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{152ed6a com.google.android.ext.shared/10101} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{ea1925b com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{2c53af8 com.android.virtualmachine.res/10170} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9c1dbd1 com.google.android.federatedcompute/10189} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d2a7636 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{edcf937 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f8f0ea4 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d37640d com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1fbfc2 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{bfdf1d3 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{7007110 com.android.htmlviewer/10115} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{33409 com.google.android.health.connect.backuprestore/10184} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{32e160e com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{22bd82f com.google.android.soundpicker/10137} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{be38e3c com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{3a207c5 com.google.android.configupdater/10129} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1b9851a com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{ea7c84b com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-03 14:16:36.687   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1795228 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{aa05b41 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{75ad8e6 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{7a89e27 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{c2568d4 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9d66a7d com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e6b9d72 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{5f6f5c3 com.google.android.hotspot2.osulogin/10175} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{da3e40 com.android.simappdialog/10111} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1643179 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{b521ebe com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{c492b1f com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d84de18 com.android.camera2/10146} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f44fe6c com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{96d6c35 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{77305f7 com.google.android.as/10124} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{3186b97 com.google.android.gm/10141} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{2b99558 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e9596b1 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{7814796 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9df5f17 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{5deaf04 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{a3beced com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{a024722 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{af0d5b3 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{519b770 com.android.printspooler/10102} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{2776ae9 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{8a1b36e com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{6991a0f com.android.dreams.basic/10104} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{bbada9c com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{dd2cca5 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9b9987a com.google.android.as.oss/10121} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{8d7482b com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{7e90488 com.google.android.devicelockcontroller/10180} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{6c88e21 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d38c246 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{4803c07 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{14de134 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{afeeb5d com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{12ebcd2 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{ada91a3 com.google.android.captiveportallogin/10114} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e81dca0 com.android.musicfx/10088} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{fd4d572 com.google.android.apps.maps/10153} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{243e059 com.google.android.modulemetadata/10147} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{317d41e com.google.android.markup/10135} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{faa4ff com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{53822cc com.google.android.rkpdapp/10181} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{43af8fe com.google.android.contacts/10152} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9492915 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9e9142a com.google.android.overlay.googleconfig/10055} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{ede921b com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{12a9fb8 com.google.android.apps.customization.pixel/10144} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{c204191 com.google.android.tag/10082} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{4dc48f6 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{44a34f7 com.google.android.partnersetup/10125} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{dc5ff64 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{c7665cd com.google.android.apps.nexuslauncher/10168} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{afbfe82 com.google.android.nearby.halfsheet/10186} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f632993 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e95add0 com.google.android.safetycenter.resources/10178} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f9091c9 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{76f80ce com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{10ccbef com.google.android.connectivity.resources/10185} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{26fd6fc com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{78185 com.google.android.feedback/10163} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e86dbda com.google.android.printservice.recommendation/10110} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{b04380b com.google.android.apps.photos/10140} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d6166e8 com.google.android.documentsui/10099} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f43b101 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{786dba6 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{3bc49e7 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{55a0994 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{2b95c3d com.google.mainline.telemetry/10151} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{7350c32 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-03 14:16:36.688   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{bf99d83 com.android.providers.partnerbookmarks/10100} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{d982b00 com.android.wallpaper.livepicker/10090} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{8e47f39 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{723b97e com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{22e8edf com.google.mainline.adservices/10136} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{cd4f72c com.android.imsserviceentitlement/10117} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{204d5f5 com.google.android.healthconnect.controller/10183} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{5bdef8a com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{f9739fb com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{a305a18 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{899dc71 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{b137a56 com.android.bookmarkprovider/10113} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{b157ad7 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{cdcffc4 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{59ecead com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e64e5e2 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{dcced73 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{a8c5430 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1f4409 com.google.android.settings.intelligence/10118} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{dcfd88f com.google.android.projection.gearhead/10123} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{86f7e2e com.google.android.uwb.resources/10191} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{6fd9324 com.android.cts.ctsshim/10188} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{57eedcf com.google.android.wifi.resources/10173} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{9a835c com.google.android.wifi.dialog/10174} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{af82665 com.google.android.apps.wallpaper/10161} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{e794f3a com.google.android.odad/10122} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{a697eb com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{3fa7948 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{ac6ced7 com.google.android.apps.youtube.music/10156} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{849c3e1 com.android.bluetoothmidiservice/10107} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{21d2506 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{54c7c7 com.google.android.cellbroadcastreceiver/10176} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{3e1e1f4 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{bdbd1d android.auto_generated_rro_product__/10069} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{1d68b92 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{bcc1963 com.google.android.inputmethod.latin/10143} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{b352960 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-03 14:16:36.689   523   929 I AppsFilter: interaction: PackageSetting{23d1954 com.wsqm1990.fornow/10192} -> PackageSetting{87e0e19 com.google.android.apps.restore/10120} BLOCKED
+12-03 14:16:36.689  7539  7539 D nativeloader: Configuring clns-8 for other apk /data/app/~~t7eDGJS8b0XzID03hBobxA==/com.google.android.webview-hpFSl_Iv5SAqNt8_edT5eg==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~t7eDGJS8b0XzID03hBobxA==/com.google.android.webview-hpFSl_Iv5SAqNt8_edT5eg==/lib/x86_64:/data/app/~~t7eDGJS8b0XzID03hBobxA==/com.google.android.webview-hpFSl_Iv5SAqNt8_edT5eg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~vpEW8GPcq-A7NLDX3TmLgA==/com.google.android.trichromelibrary_567263637-pn2K6UsO0scye8rLbORp9w==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-03 14:16:36.711  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-03 14:16:36.711  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-03 14:16:36.711  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-03 14:16:36.711  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-03 14:16:36.711  7539  7539 W wsqm1990.fornow: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-03 14:16:36.713  7539  7539 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-03 14:16:36.729  7539  7539 I cr_LibraryLoader: Successfully loaded native library
+12-03 14:16:36.729  7539  7539 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-03 14:16:36.730  7539  7539 I cr_VariationsUtils: Loaded seed with age 328s
+12-03 14:16:36.733   523  2639 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10192; state: ENABLED
+12-03 14:16:36.738   523  2639 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99001; state: DISABLED
+12-03 14:16:36.738   523   577 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-03 14:16:36.743  5726  5726 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-03 14:16:36.744  5726  5726 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.safetynet.service.START pkg=com.google.android.gms }
+12-03 14:16:36.744  1010  1010 D Zygote  : Forked child process 7567
+12-03 14:16:36.750  7567  7567 I ocessService0:0: Using CollectorTypeCC GC.
+12-03 14:16:36.750  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10192; state: ENABLED
+12-03 14:16:36.751  7567  7567 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-03 14:16:36.751  7567  7567 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 14:16:36.753  7567  7567 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-03 14:16:36.759   523   577 I ActivityManager: Start proc 7567:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.wsqm1990.fornow/org.chromium.content.app.SandboxedProcessService0:0}
+12-03 14:16:36.775  7567  7567 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99001; state: ENABLED
+12-03 14:16:36.776  7567  7567 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99001; state: ENABLED
+12-03 14:16:36.782  7567  7567 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-03 14:16:36.783  7567  7567 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-03 14:16:36.784   523  2623 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99001. pid: 7567
+12-03 14:16:36.785  7567  7567 W SystemServiceRegistry: No service published for: virtualdevice
+12-03 14:16:36.785  7567  7567 I cr_ChildProcessService: Creating new ChildProcessService pid=7567
+12-03 14:16:36.790  7539  7581 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-03 14:16:36.817   523  2623 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10134; state: ENABLED
+12-03 14:16:36.817   523  2623 D ActivityManager: sync unfroze 2649 com.google.android.webview:webview_service for 6
+12-03 14:16:36.829  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10192; state: ENABLED
+12-03 14:16:36.831  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10192; state: ENABLED
+12-03 14:16:36.843  7539  7539 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-03 14:16:36.846   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:16:36.850  7539  7539 D Capacitor: Starting BridgeActivity
+12-03 14:16:36.867  7539  7539 D Capacitor: Registering plugin instance: CapacitorCookies
+12-03 14:16:36.872  7539  7539 D Capacitor: Registering plugin instance: WebView
+12-03 14:16:36.873  7539  7539 D Capacitor: Registering plugin instance: CapacitorHttp
+12-03 14:16:36.875  7539  7539 D Capacitor: Registering plugin instance: SystemBars
+12-03 14:16:36.877  7539  7539 D Capacitor: Registering plugin instance: ForNow
+12-03 14:16:36.878  7539  7539 I ForNow  : plugin load f20a82e
+12-03 14:16:36.879  7539  7539 D Capacitor: Registering plugin instance: App
+12-03 14:16:36.908  7539  7539 W Capacitor: Unable to read file at path public/plugins
+12-03 14:16:36.911  7539  7539 D Capacitor: Loading app at https://localhost
+12-03 14:16:36.920  7539  7588 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-03 14:16:36.922  7539  7588 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-03 14:16:36.929  7567  7586 I cr_LibraryLoader: Successfully loaded native library
+12-03 14:16:36.930  7567  7586 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-03 14:16:36.933  7567  7586 W SystemServiceRegistry: No service published for: uimode
+12-03 14:16:36.953  7539  7539 I ForNow  : using kept bundle /data/user/0/com.wsqm1990.fornow/files/bundles/100042
+12-03 14:16:36.967  5668  5681 I FontLog : Received query name=Google Sans&weight=700&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-03 14:16:36.967  5668  5681 I FontLog : Query [name=Google Sans&weight=700&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:36.970  5668  5681 I FontLog : Fetch {Google Sans, wdth 100.0, wght 700, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-03 14:16:36.978  7539  7539 D Capacitor: App started
+12-03 14:16:36.979  7539  7539 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-03 14:16:36.979  7539  7539 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-03 14:16:36.980  7539  7539 D Capacitor/AppPlugin: Firing change: true
+12-03 14:16:36.980  7539  7539 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-03 14:16:36.980  7539  7539 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-03 14:16:36.980  5668  5681 I FontLog : Pulling font file for id = 3, cache size = 3 [CONTEXT service_id=132 ]
+12-03 14:16:36.980  7539  7539 D Capacitor: App resumed
+12-03 14:16:36.984  5668  5681 I FontLog : Received query name=Noto Color Emoji Compat&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-03 14:16:36.984  5668  5681 I FontLog : Query [name=Noto Color Emoji Compat&weight=400&besteffort=false] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:36.986  5668  5681 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-03 14:16:36.988  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-03 14:16:36.990  7539  7539 W OpenGLRenderer: Unknown dataspace 0
+12-03 14:16:36.999  7539  7580 D Capacitor: Handling local request: https://localhost/
+12-03 14:16:37.003  5668  5681 I FontLog : Pulling font file for id = 4, cache size = 4 [CONTEXT service_id=132 ]
+12-03 14:16:37.009  5668  5681 I FontLog : Received query name=Google Sans&weight=400&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-03 14:16:37.009  5668  5681 I FontLog : Query [name=Google Sans&weight=400&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:37.010  5668  5681 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:37.011  5668  5681 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-03 14:16:37.018  7539  7539 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10192; state: ENABLED
+12-03 14:16:37.024   523   929 D CoreBackPreview: Window{d72547b u0 com.wsqm1990.fornow/com.wsqm1990.fornow.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7fa4aae, mPriority=0, mIsAnimationCallback=false}
+12-03 14:16:37.037  5668  5681 I FontLog : Pulling font file for id = 5, cache size = 5 [CONTEXT service_id=132 ]
+12-03 14:16:37.051  7539  7556 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-03 14:16:37.066   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 14:16:37.066  7539  7556 I Gralloc4: mapper 4.x is not supported
+12-03 14:16:37.239     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 14:16:37.099  5668  5681 I FontLog : Received query name=Google Sans&weight=500&besteffort=false, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-03 14:16:37.099  5668  5681 I FontLog : Query [name=Google Sans&weight=500&besteffort=false] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:37.101  5668  5681 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:37.102  5668  5681 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-03 14:16:37.111  5668  5681 I FontLog : Pulling font file for id = 6, cache size = 6 [CONTEXT service_id=132 ]
+12-03 14:16:37.169   523   564 W ziparchive: Unable to open '/data/app/~~2gD3vKb0PU0OncVubDTb8g==/com.wsqm1990.fornow-NSN0vT6CSz3fKP17E3KHoQ==/base.dm': No such file or directory
+12-03 14:16:37.170   523   564 I ActivityTaskManager: Displayed com.wsqm1990.fornow/.MainActivity for user 0: +771ms
+12-03 14:16:37.184   862   900 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2510794
+12-03 14:16:37.185   523   929 D CoreBackPreview: Window{b0172b6 u0 Splash Screen com.wsqm1990.fornow EXITING}: Setting back callback null
+12-03 14:16:37.185   523   929 W InputManager-JNI: Input channel object 'b0172b6 Splash Screen com.wsqm1990.fornow (client)' was disposed without first being removed with the input manager!
+12-03 14:16:37.188  1129  2286 D OneSearchSuggestProvider: Shut down the binder channel
+12-03 14:16:37.192  1129  6744 I IPCThreadState: oneway function results for code 2 on binder at 0x7b6aa5e286d0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-03 14:16:37.193  1129  1180 I ImeTracker: com.google.android.apps.nexuslauncher:a526c654: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-03 14:16:37.196   523  2639 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-03 14:16:37.196   523  2639 I ImeTracker: com.wsqm1990.fornow:5430888e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 14:16:37.196   523  2639 I ImeTracker: com.wsqm1990.fornow:5430888e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 14:16:37.197   523  2353 W InputMethodManagerService: Ignoring hideSoftInput of uid 10168 : com.android.internal.inputmethod.IInputMethodClient$Stub$Proxy@aae9b3f
+12-03 14:16:37.197   523  2353 I ImeTracker: com.google.android.apps.nexuslauncher:a526c654: onCancelled at PHASE_SERVER_CLIENT_FOCUSED
+12-03 14:16:37.197  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-03 14:16:37.198  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-03 14:16:37.198  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wsqm1990.fornow fieldId=0 fieldName=null extras=null}, false)
+12-03 14:16:37.198  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-03 14:16:37.199  1502  1502 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-03 14:16:37.202  7539  7580 D Capacitor: Handling local request: https://localhost/
+12-03 14:16:37.203  1854  7278 I PBSessionCacheImpl: Deleted sessionId[8155774538650665] from persistence.
+12-03 14:16:37.216  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:37.220  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:37.220  1854  2562 W SearchServiceCore: Abort, client detached.
+12-03 14:16:37.221  1854  2562 I MicroDetectionState: Should stop hotword detection immediately - true
+12-03 14:16:37.221  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:37.221  1854  2562 I A       : Using proto config with mendel
+12-03 14:16:37.228  7539  7579 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-03 14:16:37.236   862   907 D EGL_emulation: app_time_stats: avg=420.79ms min=10.44ms max=895.79ms count=4
+12-03 14:16:37.271   523   929 W ActivityTaskManager: Request to remove task ignored for non-existent task 9
+12-03 14:16:37.308  7539  7579 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-03 14:16:37.339  7539  7539 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+12-03 14:16:37.342  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.344  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387594, pluginId: SystemBars, methodName: setStyle
+12-03 14:16:37.345  7539  7539 V Capacitor: callback: 133387594, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:16:37.347  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.348  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387595, pluginId: ForNow, methodName: addListener
+12-03 14:16:37.348  7539  7539 V Capacitor: callback: 133387595, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"guia"}
+12-03 14:16:37.349  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.350  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387596, pluginId: ForNow, methodName: addListener
+12-03 14:16:37.351  7539  7539 V Capacitor: callback: 133387596, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"alarme"}
+12-03 14:16:37.351  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.352  7539  7579 D Capacitor: Handling local request: https://localhost/fonts/Lora-Variable.ttf
+12-03 14:16:37.353  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387597, pluginId: ForNow, methodName: addListener
+12-03 14:16:37.353  7539  7539 V Capacitor: callback: 133387597, pluginId: ForNow, methodName: addListener, methodData: {"eventName":"launch"}
+12-03 14:16:37.354  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.354  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387598, pluginId: App, methodName: addListener
+12-03 14:16:37.354  7539  7539 V Capacitor: callback: 133387598, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-03 14:16:37.355  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.355  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387599, pluginId: ForNow, methodName: guiaState
+12-03 14:16:37.356  7539  7539 V Capacitor: callback: 133387599, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-03 14:16:37.362  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:37.368  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mx7n18brhlye1","ini":1796307379047,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"ended":true,"complete":false,"endedAt":1796307382284}
+12-03 14:16:37.368  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.369  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387600, pluginId: ForNow, methodName: launchAction
+12-03 14:16:37.369  7539  7539 V Capacitor: callback: 133387600, pluginId: ForNow, methodName: launchAction, methodData: {}
+12-03 14:16:37.380  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"acao":""}
+12-03 14:16:37.381  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:37.382  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387601, pluginId: ForNow, methodName: alarmeStatus
+12-03 14:16:37.382  7539  7539 V Capacitor: callback: 133387601, pluginId: ForNow, methodName: alarmeStatus, methodData: {}
+12-03 14:16:37.390  7539  7579 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-03 14:16:39.153  7539  7556 D EGL_emulation: app_time_stats: avg=659.88ms min=2.04ms max=1876.02ms count=3
+12-03 14:16:39.161  7539  7539 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+12-03 14:16:39.164  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"exato":true,"notif":true,"telaCheia":true,"bateria":false,"volumeAlarme":6,"volumeAlarmeMax":7,"naoPerturbe":1,"proximo":0,"cochilo":0,"teste":0,"tocando":false,"fabricante":"Google google"}
+12-03 14:16:39.164  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:39.165  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387602, pluginId: ForNow, methodName: setLabels
+12-03 14:16:39.166  7539  7539 V Capacitor: callback: 133387602, pluginId: ForNow, methodName: setLabels, methodData: {"tile":"It's hard","widget":"It's hard right now","pico":"It's hard right now","paz":"A little peace","cochilo":"Nap","madrugada":"Awake in the night","alarmTitle":"Time to wake up","alarmOff":"Turn off","alarmChannel":"Alarm","alarmTest":"Alarm test"}
+12-03 14:16:39.169  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:39.170  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387603, pluginId: ForNow, methodName: info
+12-03 14:16:39.170  5668  5681 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-03 14:16:39.170  7539  7539 V Capacitor: callback: 133387603, pluginId: ForNow, methodName: info, methodData: {}
+12-03 14:16:39.170  5668  5681 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-03 14:16:39.171  5668  5681 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-03 14:16:39.175  7539  7626 I OpenGLRenderer: Davey! duration=1783ms; Flags=0, FrameTimelineVsyncId=17537, IntendedVsync=375137519518, Vsync=375137519518, InputEventId=0, HandleInputStart=375137740274, AnimationStart=375137742764, PerformTraversalsStart=375138030524, DrawStart=375138557211, FrameDeadline=375154186184, FrameInterval=375137727147, FrameStartTime=16666666, SyncQueued=375139697254, SyncStart=375139717868, IssueDrawCommandsStart=375139748188, SwapBuffers=376871521858, FrameCompleted=376921004630, DequeueBufferDuration=4591, QueueBufferDuration=367926, GpuCompleted=376921004630, SwapBuffersCompleted=376919192438, DisplayPresentTime=0, CommandSubmissionCompleted=376871521858, 
+12-03 14:16:39.181  5668  5681 I FontLog : Pulling font file for id = 7, cache size = 7 [CONTEXT service_id=132 ]
+12-03 14:16:39.186  5668  5681 I FontLog : Pulling font file for id = 7, cache size = 7 [CONTEXT service_id=132 ]
+12-03 14:16:39.187   862   862 D TileServices: Couldn't find tile for ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.PicoTile}(0)
+12-03 14:16:39.193  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:16:39.204  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"versionName":"0.1.42","versionCode":42,"installer":"","shell":2,"shellId":"968bdb5dc509","midia":true,"sdk":34,"maker":"Google","model":"sdk_gphone64_x86_64","talkback":false}
+12-03 14:16:39.542   523  3280 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-03 14:16:40.191   862   862 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:16:40.207   862   907 D EGL_emulation: app_time_stats: avg=742.76ms min=10.23ms max=2929.89ms count=4
+12-03 14:16:40.663  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:40.664  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387604, pluginId: ForNow, methodName: ouvintes
+12-03 14:16:40.664  7539  7539 V Capacitor: callback: 133387604, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-03 14:16:40.666  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-03 14:16:40.666  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:40.667  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387605, pluginId: ForNow, methodName: launchAction
+12-03 14:16:40.667  7539  7539 V Capacitor: callback: 133387605, pluginId: ForNow, methodName: launchAction, methodData: {}
+12-03 14:16:40.668  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"acao":""}
+12-03 14:16:40.668  7539  7539 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:16:40.668  7539  7539 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 133387606, pluginId: ForNow, methodName: alarmeStatus
+12-03 14:16:40.668  7539  7539 V Capacitor: callback: 133387606, pluginId: ForNow, methodName: alarmeStatus, methodData: {}
+12-03 14:16:40.672  7539  7539 I Capacitor/Console: File:  - Line 333 - Msg: {"exato":true,"notif":true,"telaCheia":true,"bateria":false,"volumeAlarme":6,"volumeAlarmeMax":7,"naoPerturbe":1,"proximo":0,"cochilo":0,"teste":0,"tocando":false,"fabricante":"Google google"}
+12-03 14:16:41.714     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7638 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

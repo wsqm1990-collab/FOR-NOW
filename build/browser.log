@@ -1,0 +1,361 @@
+PASS home in English by default — "It's hard right now"
+PASS no sideways scroll
+PASS pico shows the first sentence at once — "Feel where your feet meet the floor."
+PASS pico hands the timeline to Android (English voice) — "en-US"
+PASS no permission or question before help
+PASS Switch from the surroundings goes to breathing — "respiracao"
+PASS Switch from breathing goes straight back to the surroundings — "That's okay. Come back to what's around you."
+PASS Android was told to stop the old timeline on each switch
+PASS pause reaches Android
+PASS screen shows Paused
+PASS after more than one technique, the end choices appear
+PASS history records the session with the answer and the switches — [["ambiente", true], ["respiracao", true], ["ambiente", null]]
+PASS after the opener, the choice screen appears
+PASS the sound technique plays the recorded rain — "midia/sons/N01.ogg"
+PASS the sound chip opens the list by category
+PASS choosing the sea changes the sound live
+PASS leaving records "left before the end" and no answer
+PASS 5-minute peace lasts 5 minutes, voice leaves early — 300
+PASS peace ends with one optional question
+PASS skipping is recorded as skipped, not as "no"
+PASS nap without exact-alarm permission says it is not guaranteed
+PASS Clock opens with the time filled in — {"hora": 14, "minuto": 24, "mensagem": "Nap · For Now"}
+PASS Clock alarm confirmed through Android
+PASS with permission, Start appears
+PASS the voice only says the alarm is set after Android confirmed it (recorded: without the time) — "Your alarm is set."
+PASS ringing shows the Turn off screen
+PASS after the nap, the question waits on the home screen
+PASS nap answer saved
+PASS night screen is dark and dim
+PASS night session ends with no question
+PASS CVV only opens the dialer with 188
+PASS Portuguese home
+PASS Portuguese voice and text
+PASS Spanish home
+PASS widget and shortcut labels follow the language
+PASS hidden breathing is skipped by Switch — "som"
+PASS a suggestion shows the real count and the mixed results — ["In “Spike”, you marked that “Listen to a sound” helped 3 of 3 times. Start with it?\n\nAlso: somewhat 0 · no 0 · no answer 2.\n\nStart with it\nNot now"]
+PASS opening from the widget starts the session
+PASS listeners dropped by Android are added back, once each — {"ForNow:guia": 1, "ForNow:alarme": 1, "ForNow:launch": 1, "App:backButton": 1}
+PASS nothing is added twice when the listeners are there
+PASS the widget poke starts the session (the page takes the action itself)
+PASS an action whose event was lost is taken when the app comes back — "madrugada"
+PASS a session ended from the notification while the page missed it ends on the page too — "inicio"
+PASS an alarm turned off while the page missed it leaves the alarm screen — "inicio"
+PASS breathing lists six exercises
+PASS custom times can be changed
+PASS box breathing: 4-second phases that vibrate, exact — [[11, 0], [1.5, 0], [4, 35], [4, 35], [4, 35], [4, 35], [4, 35], [4, 35]]
+PASS breathing plays its own background quietly (real sea waves) — ["midia/sons/N02.ogg", 0.4]
+PASS the voice guides only the first rounds — ["Breathe in through your nose.", "Hold the air.", "Let the air out slowly.", "Pause.", "Breathe in.", "Hold.", "Breathe out.", "Pause.", "", ""]
+PASS the circle is on screen
+PASS the circle shows the phase and the seconds left — ["Breathe in", "3"]
+PASS the circle grows while breathing in — "scale(1)"
+PASS breathing ends with Again / Finish
+PASS Again starts the same exercise
+PASS breathing sessions go to the history
+PASS music starts with four purposes to choose from
+PASS choosing "soothe" lists only what is made for it — ["Chopin: Nocturne Op. 9 No. 1", "Chopin: Nocturne Op. 62 No. 2", "Strings, adagio", "Sea", "Binaural theta, 6 Hz", "Binaural Schumann, 7.83 Hz", "396 Hz", "528 Hz"]
+PASS the chosen song plays first, then the others made for the same thing — [["midia/musicas/M03.ogg", "midia/musicas/R02.ogg", "midia/musicas/R05.ogg"], 1800]
+PASS the music screen shows the song and the time left
+PASS Next track asks Android for the next song
+PASS sleep now: dark screen, dim light, the sleep voice
+PASS after the music ends, sleep stays quiet
+PASS a 2-hour nap can be chosen
+PASS above 1 hour the steps are 15 minutes
+PASS the nap stops at 3 hours
+PASS the rain plays through the whole 2-hour nap, past the alarm time — [7320, 7199]
+PASS a song in the nap goes on with the other song of the same style — ["midia/musicas/M04.ogg", "midia/musicas/M07.ogg"]
+PASS the music screen has the 8D switch
+PASS turning 8D on plays a sample in 8D
+PASS with 8D on, every song goes to Android in 8D — ["midia/8d/musicas/R02.ogg", "midia/8d/musicas/R05.ogg"]
+PASS the screen still shows the song name
+PASS turning 8D off during the music switches back at once (a smooth crossfade of layers) — [{"sons": ["midia/musicas/R02.ogg", "midia/musicas/R05.ogg", "midia/musicas/M03.ogg"], "vol": 1}]
+PASS a nature sound goes in 8D too — "midia/8d/sons/N01.ogg"
+PASS the sound list has the 8D switch on top
+PASS every 8D file the app can ask for exists — []
+PASS the music screen asks what it is for: relax, focus, soothe, sleep — ["Relax", "Focus", "Soothe", "Sleep"]
+PASS each sound and song says why (real rain and Satie, under Sleep) — "‹ Back\nMusic and sleep\nSleep now\nA voice relaxes your body and the music slowly fades out\nCreate a mix with the assistant\nSay what you want; it picks, levels and explains\n›\n\nWhat do you need right now?\n\nRelax\nFocus\nSoothe\nSleep\n\nTo fall asleep: low, slow, barely changing.\n\nMusic\nC
+PASS inside a purpose, songs, real nature, tones and frequencies are apart — ["Music", "Nature, recorded live", "Noise and binaural tones", "Frequencies", "Music settings"]
+PASS the frequencies say what tradition uses them for, and that it is tradition — "ral, with headphones.\n\n174 Hz\nPure tone, the deepest. Traditionally: safety and relief\n285 Hz\nPure tone, low and warm. Traditionally: restoring the body\nCreate my mix\nA song with rain, noise or binaural underneath, each at its own volume\nMusic settings\nPlays for\n15 min\n30 min\n45 min\n60
+PASS Create my mix opens
+PASS the song starts playing at once (in layers, with its same-style list) — [{"sons": ["midia/musicas/R03.ogg", "midia/musicas/R04.ogg", "midia/musicas/R05.ogg", "midia/musicas/R06.ogg", "midia/musicas/R07.ogg", "midia/musicas/R08.ogg", "midia/musicas/R01.ogg", "midia/musicas/R02.ogg"], "vol": 0.85}]
+PASS adding sounds underneath changes it live, nothing restarts (a binaural goes as a tone recipe) — [{"sons": ["midia/musicas/R03.ogg", "midia/musicas/R04.ogg", "midia/musicas/R05.ogg", "midia/musicas/R06.ogg", "midia/musicas/R07.ogg", "midia/musicas/R08.ogg", "midia/musicas/R01.ogg", "midia/musicas/R02.ogg"], "vol": 0.85}, {"sons": ["midia/sons/N01.ogg"], "vol": 0.5}, {"sons": ["tom:149:151:0.043
+PASS the volume slider sets how loud the rain is underneath — [{"sons": ["midia/musicas/R03.ogg", "midia/musicas/R04.ogg", "midia/musicas/R05.ogg", "midia/musicas/R06.ogg", "midia/musicas/R07.ogg", "midia/musicas/R08.ogg", "midia/musicas/R01.ogg", "midia/musicas/R02.ogg"], "vol": 0.85}, {"sons": ["midia/sons/N01.ogg"], "vol": 0.25}, {"sons": ["tom:149:151:0.04
+PASS the app decides by itself what the mix is for, and says why (names as written) — "This mix is for: Sleep. It has more “Chopin: Nocturne Op. 27 No. 2” and “Binaural delta, 2 Hz”.\n\nThe app decides by itself. If you disagree, choose:\n\nAutomatic\nRelax\nFocus\nSoothe\nSleep"
+PASS one song at a time: a new song replaces the other, the sounds stay — ["midia/sons/N01.ogg", "midia/binaural/delta.ogg", "midia/musicas/R06.ogg"]
+PASS the category can be changed by hand
+PASS the mix is saved with its category — [{"id": "mmx7mmuvdv3v10", "nome": "Noturno com chuva", "camadas": [{"v": "midia/sons/N01.ogg", "vol": 0.25}, {"v": "midia/binaural/delta.ogg", "vol": 0.35}, {"v": "midia/musicas/R06.ogg", "vol": 0.85}], "uso": "acalmar", "cat": "acalmar"}]
+PASS leaving the mixer stops its sound
+PASS the saved mix shows up under its purpose — "Chopin: Nocturne Op. 9 No. 1\nReal piano, slow and soft, a little wistful\nChopin: Nocturne Op. 62 No. 2\nReal piano, serene and singing\nStrings, adagio\nLong, gentle strings with no big moments‹ Back\nMus"
+PASS playing the mix sends its layers — [{"sons": ["midia/sons/N01.ogg"], "vol": 0.25}, {"sons": ["tom:149:151:0.04311:0.1"], "vol": 0.35}, {"sons": ["midia/musicas/R06.ogg", "midia/musicas/R07.ogg", "midia/musicas/R08.ogg", "midia/musicas/R01.ogg", "midia/musicas/R02.ogg", "midia/musicas/R03.ogg", "midia/musicas/R04.ogg", "midia/musicas/
+PASS a mix works as the nap sound; 8D goes to sounds and songs, never to binaural — [{"sons": ["midia/8d/sons/N01.ogg"], "vol": 0.25}, {"sons": ["tom:149:151:0.04311:0.1"], "vol": 0.35}, {"sons": ["midia/8d/musicas/R06.ogg", "midia/8d/musicas/R07.ogg", "midia/8d/musicas/R08.ogg", "midia/8d/musicas/R01.ogg", "midia/8d/musicas/R02.ogg", "midia/8d/musicas/R03.ogg", "midia/8d/musicas/R
+PASS a saved mix can be edited (and plays while editing)
+PASS a mix can be deleted, and the nap goes back to silence
+PASS old mixes drop the removed instruments and get the new songs
+PASS the player offers a sound underneath
+PASS choosing rain puts it under the music, live — [{"sons": ["midia/musicas/R08.ogg", "midia/musicas/M08.ogg", "midia/musicas/R03.ogg", "midia/musicas/R06.ogg"], "vol": 1}, {"sons": ["midia/sons/N06.ogg"], "vol": 0.45}]
+PASS the slider sets how loud the rain is under the music — [{"sons": ["midia/musicas/R08.ogg", "midia/musicas/M08.ogg", "midia/musicas/R03.ogg", "midia/musicas/R06.ogg"], "vol": 1}, {"sons": ["midia/sons/N06.ogg"], "vol": 0.2}]
+PASS the next song starts with the same sound underneath, at the same volume — [{"sons": ["midia/musicas/R03.ogg", "midia/musicas/R06.ogg", "midia/musicas/R08.ogg", "midia/musicas/M08.ogg"], "vol": 1}, {"sons": ["midia/sons/N06.ogg"], "vol": 0.2}]
+PASS the sound-underneath sheet has the 12 frequencies, grouped by what they are for — ["417 Hz", "432 Hz", "639 Hz", "40 Hz", "741 Hz", "852 Hz", "963 Hz", "7.83 Hz", "396 Hz", "528 Hz", "174 Hz", "285 Hz"]
+PASS each group of frequencies says what it is for — ["To relax", "To focus", "To soothe", "To sleep"]
+PASS the sheet says a tone can sound out of tune under some songs — "Frequencies\n\nPure tones. What each one is for comes from tradition (the Solfeggio frequencies), not from studies: use the ones that feel good. 7.83 and 40 Hz are binaural, with headphones. Under some "
+PASS 528 Hz goes under the song as a steady tone made on the phone — [{"sons": ["midia/musicas/R08.ogg", "midia/musicas/M08.ogg", "midia/musicas/R03.ogg", "midia/musicas/R06.ogg"], "vol": 1}, {"sons": ["tom:528:528:0.03842:0"], "vol": 0.3}]
+PASS a frequency starts lower than other sounds underneath — [{"sons": ["midia/musicas/R08.ogg", "midia/musicas/M08.ogg", "midia/musicas/R03.ogg", "midia/musicas/R06.ogg"], "vol": 1}, {"sons": ["tom:528:528:0.03842:0"], "vol": 0.3}]
+PASS the player says what the frequency underneath is for — "Sounds underneath\n\n528 Hz\nPure tone, mid. Traditionally: the “love frequency”, transformation\n✕\nAdd another sound\n›"
+PASS the tone level is quiet and never clips (peak about -29 dBFS) — 0.03842
+PASS 174 Hz plays alone, as a tone recipe even with 8D on — "tom:174:174:0.08027:0"
+PASS the deep 174 Hz gets more level than 528 Hz, so both sound about as loud — [0.08027, 0.03842]
+PASS choosing 396 Hz plays a short sample of the tone
+PASS the mixer has the 12 frequencies too — 12
+PASS 7.83 Hz is a binaural beat: each ear its own tone, 7.83 Hz apart — [{"sons": ["tom:176.085:183.915:0.04311:0.1"], "vol": 0.35}]
+PASS a mix with just 7.83 Hz is for soothing — "This mix is for: Soothe. It has more “Binaural Schumann, 7.83 Hz”.\n\nThe app decides by itself. If you disagree, choose:\n\nAutomatic\nRelax\nFocus\nSoothe\nSleep"
+PASS Chopin with waves, a binaural beat and 528 Hz underneath: 4 layers at once — ["midia/musicas/R03.ogg", "midia/sons/N02.ogg", "tom:149:151:0.04311:0.1", "tom:528:528:0.03842:0"]
+PASS each layer starts at the volume of its kind — [1, 0.45, 0.3, 0.3]
+PASS the player shows each layer with its own slider
+PASS moving the waves slider changes only the waves — [1, 0.7, 0.3, 0.3]
+PASS a fourth sound underneath fits; then the add button gives way to a note
+PASS no fifth sound underneath — ["midia/musicas/R03.ogg", "midia/sons/N02.ogg", "tom:149:151:0.04311:0.1", "tom:528:528:0.03842:0", "midia/ruidos/rosa.ogg"]
+PASS the ✕ takes one layer out, live; the others keep playing — [{"sons": ["midia/musicas/R03.ogg", "midia/musicas/R06.ogg", "midia/musicas/R08.ogg", "midia/musicas/M08.ogg"], "vol": 1}, {"sons": ["midia/sons/N02.ogg"], "vol": 0.7}, {"sons": ["tom:528:528:0.03842:0"], "vol": 0.3}, {"sons": ["midia/ruidos/rosa.ogg"], "vol": 0.45}]
+PASS the next song starts with the same layers, at the same volumes — [{"sons": ["midia/musicas/R06.ogg", "midia/musicas/R08.ogg", "midia/musicas/M08.ogg", "midia/musicas/R03.ogg"], "vol": 1}, {"sons": ["midia/sons/N02.ogg"], "vol": 0.7}, {"sons": ["tom:528:528:0.03842:0"], "vol": 0.3}, {"sons": ["midia/ruidos/rosa.ogg"], "vol": 0.45}]
+PASS the Focus list has nootropic sounds, with an honest note — "‹ Back\nMusic and sleep\nSleep now\nA voice relaxes your body and the music slowly fades out\nCreate a mix with the assistant\nSay what you want; it picks, levels and explains\n›\n\nWhat do you need right now?\n\nRelax\nFocus\nSoothe\nSleep\n\nTo study or work: steady, no words.\n\nMusic\nBach: Gol
+PASS the binaural beta says first what it is for — "To focus and stay alert: 16 per second, the rhythm of active thinking (beta). Headphones."
+PASS the attention noise says what it is for, and for whom it may get in the way
+PASS the binaural delta says it is for falling asleep — "To fall asleep: a very slow pulse, 2 per second, the rhythm of deep sleep (delta). Headphones."
+PASS in the sheet, the binaural tones are grouped by what they are for — ["To relax", "To focus", "To soothe", "To sleep"]
+PASS the sheet has the 5 nootropic sounds, grouped by what they are for — [["To relax", "To focus"], ["Relax awake, 10 Hz", "Calm focus, 14 Hz", "Active focus, 18 Hz", "Memory, 40 Hz", "Attention noise, 16 Hz"]]
+PASS calm focus goes under the song as a pulsing tone made on the phone (220 Hz, 14 pulses a second) — {"sons": ["iso:220:14:0.09387"], "vol": 0.3}
+PASS the attention noise goes as pink noise pulsing 16 times a second, at the volume of a noise — {"sons": ["ruido:rosa:16:0.5:0.04269"], "vol": 0.45}
+PASS their levels are quiet and never clip — [0.09387, 0.04269]
+PASS the player says what each nootropic layer is for, in one sentence, with no headphones note — "Sounds underneath\n\nCalm focus, 14 Hz\nFor calm focus, like reading or studying: pulses 14 times a second (SMR, the rhythm of still, relaxed attention).\n✕\nAttention noise, 16 Hz\nFor attention, if you get distracted easily: pink noise pulsing 16 times a second.\n✕\nAdd another sound\n›"
+PASS the player says what the binaural layer is for, and asks for headphones — ", the rhythm of still, relaxed attention).\n✕\nAttention noise, 16 Hz\nFor attention, if you get distracted easily: pink noise pulsing 16 times a second.\n✕\nBinaural beta, 16 Hz\nTo focus and stay alert: 16 per second, the rhythm of active thinking (beta).\n✕\nAdd another sound\n›\n\nBinaural: use
+PASS Memory, 40 Hz plays alone, as a tone pulsing 40 times a second — "iso:329.63:40:0.07456"
+PASS choosing the attention noise plays a short sample of it
+PASS the mixer has the 5 nootropic sounds — 5
+PASS in a mix, a nootropic tone goes as a recipe, at a tone volume — [{"sons": ["iso:261.63:18:0.08366"], "vol": 0.3}]
+PASS a mix with active focus is for focusing — "This mix is for: Focus. It has more “Active focus, 18 Hz”.\n\nThe app decides by itself. If you disagree, choose:\n\nAutomatic\nRelax\nFocus\nSoothe\nSleep"
+PASS the home screen has Workout and Study, right after Nap — "Breathe Exercises with a circle that guides you A little peace 5 or 10 minutes, nothing to produce Music and sleep Piano, Celtic, chants and nature, with a sleep timer Nap With an alarm that gets checked Workout Focus and rhythm while you train Study Focus blocks with short breaks Awake in the nigh
+PASS the assistant asks what you want, with 4 examples and a headphones box
+PASS without a key it says the phone assistant understands words
+PASS the assistant saved a sleep mix with a name, a song and the rain — "Rain and Satie to sleep"
+PASS the rain sits below the song, with its highs softened for sleep — {"v": "midia/sons/N01.ogg", "vol": 0.38, "eq": [0, 0, -6]}
+PASS the result explains each layer and what research says, with how strong it is — "‹ Back\nMix assistant\n\nRain and Satie to sleep\n\nThis mix is for: Sleep\n\nTo sleep: calm music, summer rain underneath, highs softened.\n\nYou asked: “I'm anxious and want to sleep with rain”\n\nPlay this mix\nWhy each layer\n\nSatie: Gymnopédie No. 1: slow (Lent), soft, without big swells.\n\n
+PASS each research note links to its source
+PASS playing it sends every layer to Android, the rain with its EQ — [{"sons": ["midia/musicas/R08.ogg", "midia/musicas/R01.ogg", "midia/musicas/R02.ogg", "midia/musicas/R03.ogg", "midia/musicas/R04.ogg", "midia/musicas/R05.ogg", "midia/musicas/R06.ogg", "midia/musicas/R07.ogg"], "vol": 0.85, "eq": [0, 0, -3]}, {"sons": ["midia/sons/N01.ogg"], "vol": 0.38, "eq": [0, 
+PASS with headphones the binaural is tuned to the song (a 2 Hz beat around its key note) and that song plays alone — [{"v": "midia/binaural/delta.ogg", "vol": 0.38, "db": -12, "hz": 138.67}, "tom:137.67:139.67:0.04311:0.1"]
+PASS without headphones there is no binaural, and it says why — {"c": ["midia/musicas/R03.ogg", "midia/ruidos/rosa.ogg"], "a": ["That binaural beat needs headphones, so I left it out."]}
+PASS to study it picks a steady sound, no song, and not the harsh white noise — ["midia/ruidos/marrom.ogg"]
+PASS "without rain" leaves the rain out — ["midia/musicas/R03.ogg", "midia/ruidos/rosa.ogg"]
+PASS anxious and wanting to sleep makes a sleep mix (the activity decides)
+PASS a workout with metal picks the metal + electronic song and brings the research on heavy music — {"c": ["midia/musicas/T05.ogg"], "n": ["musicaTreino", "focoExterno", "musicaPesada"]}
+PASS a workout with acid rave picks one of the rave songs — ["midia/musicas/T03.ogg"]
+PASS asking for the Blade rave picks the acid rave — ["midia/musicas/T03.ogg", "midia/ruidos/marrom.ogg"]
+PASS with a Claude key the request goes to Anthropic, key in the header, with the catalog and a forced mix tool — "https://api.anthropic.com/v1/messages"
+PASS the app keeps only real sounds, and drops the binaural without headphones — ["midia/musicas/R08.ogg", "midia/sons/N06.ogg"]
+PASS levels and EQ asked by the AI are held to sensible limits — {"v": "midia/sons/N06.ogg", "vol": 0.13, "eq": [0, 0, -9]}
+PASS a line that promises is replaced by the app's own, with the measured level — ["Satie: Gymnopédie No. 1: slow (Lent), soft, without big swells. Slow and predictable.", "Rain on a tent, 18 dB below the music; highs 9 dB lower. Real rain on a tent, steady."]
+PASS it records that Claude made it, and keeps only known research notes — ["musicaSono", "natureza", "andamento", "constante", "agudos", "nivel", "volume"]
+PASS a key tied to no workspace: the app finds the Default one and asks again with it (as in Swordbell) — ["wrkspc_padrao", ["", "", "wrkspc_padrao"]]
+PASS when the AI refuses the key, the phone makes the mix and says to check the key — ["The online AI didn't accept the key, so I made it on the phone. Check the key in Settings."]
+PASS with no internet, the phone makes the mix — {"pedido": "focus with a stream", "resumo": "To focus: stream as the main sound.", "linhas": ["Stream, as the main sound. A real mountain stream, clear and continuous."], "notas": ["natureza", "mascara"], "avisos": ["The online AI didn't answer, so I made it on the phone."], "origem": "celular", "mo
+PASS with a Gemini key the request goes to Google, key in the header, asking for JSON — "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
+PASS and the mix is saved as made by Gemini — "Stream focus"
+PASS editing an assistant mix keeps its EQ and notes the explanation is from the original — {"eq": [[0, 0, -3], [0, 0, -6]], "aj": true}
+PASS assistant mixes have a "why" button in My mixes
+PASS Settings has the online AI, its privacy note and links to create a key — "‹ Back\nSettings\nLanguage\nEnglish\nPortuguês\nEspañol\nMain button\nIt's hard right now\nMy anxiety is peaking\nWhich voice\nFemale (recorded)\nMale (recorded)\nPhone's voice\n\nThe recorded voices speak English "
+PASS a wrong key is refused with a clear message
+PASS a Claude key is saved and shown only in part — "‹ Back\nSettings\nLanguage\nEnglish\nPortuguês\nEspañol\nMain button\nIt's hard right now\nMy anxiety is peaking\nWhich voice\nFemale (recorded)\nMale (recorded)\nPhone's voice\n\nThe recorded voices speak English and Portuguese; in Spanish the phone voice reads.\n\nVoice\nSpike\nOn\nText only\nPea
+PASS testing the key says it works — "It works (claude-haiku-5-5)."
+PASS the key can be deleted
+PASS Workout has duration, rest, sounds grouped by what they are for, and the research — "‹ Back\nWorkout\n\nMusic and sounds to keep your focus and rhythm, with a rest timer between sets.\n\nDuration\n30 min\n45 min\n60 min\n90 min\nRest between sets\n60 s\n90 s\n120 s\n180 s\nSound\n\nFor rhythm and energy\n\nWorkout: acid rave\nDark acid techno, about 136 beats a minute, no words: a 
+PASS Workout offers the acid rave, the industrial rave and metal + electronic, and no funk — "‹ Back\nWorkout\n\nMusic and sounds to keep your focus and rhythm, with a rest timer between sets.\n\nDuration\n30 min\n45 min\n60 min\n90 min\nRest between sets\n60 s\n90 s\n120 s\n180 s\nSound\n\nFor rhythm and energy\n\nWorkout: acid rave\nDark acid techno, about 136 beats a minute, no words: a 
+PASS someone who had picked the funk-pop sees the acid rave picked in its place
+PASS the workout starts with the acid rave in place of the funk-pop, then the other workout songs, and a spoken start — ["midia/musicas/T03.ogg", ["midia/musicas/T03.ogg", "midia/musicas/T04.ogg", "midia/musicas/T05.ogg", "midia/musicas/T01.ogg"], "Workout started. Focus on the movement."]
+PASS the rest asks Android to say "Next set" in 60 s, with a 10 s warning (works with the screen off) — {"em": 1796306797791, "texto": "Next set.", "antesEm": 1796306787791, "antes": "Ten seconds."}
+PASS the screen counts the rest down — "Rest: 1:00\n\nCancel rest"
+PASS cancelling the rest cancels the cue — {"em": 0}
+PASS study: focus, break, focus again and the end, with exact times and spoken cues — [["Time to focus: 25 minutes.", 1500], ["Break: 5 minutes. Stand up, drink some water, look far away.", 300], ["Back to focus: 25 minutes.", 1500], ["Study session done. Well done.", 6]]
+PASS study plays the chosen stream — "midia/sons/N04.ogg"
+PASS the screen says which block it is and how long is left — "Focus 1 of 2 · 25 min left"
+PASS the old single sound underneath becomes the first layer — "[{\"v\":\"midia/sons/N01.ogg\",\"vol\":0.4}]"
+PASS a phone in Portuguese is offered the app in Portuguese (asked in Portuguese) — "For Now\nSettings\nIt's hard right now\n\nSeu celular está em português. Usar o app em português, com as vozes gravadas?\n\nUsar português\nAgora não\nBreathe\nExercises"
+PASS "Not now" hides the offer for good, and the app stays in English
+PASS settings lists who recorded the real sounds and their free licence — "‹ Back\nSound credits\n\nReal recordings, free to use (CC0 or public domain). Voices and some songs were made with ElevenLabs.\n\nSummer rain\nSummer Rain on Terrace. BigSoundBank.com, CC0.\nRain on a tent\nR"
+PASS every English sentence has a recording in both voices — 82
+PASS English uses the recorded female voice — {"t": "Feel where your feet meet the floor.", "s": 8, "a": "midia/voz-en/feminina/cca09d761fa3.ogg", "v": 0}
+PASS English uses the recorded male voice when chosen — {"t": "Feel where your feet meet the floor.", "s": 8, "a": "midia/voz-en/masculina/cca09d761fa3.ogg", "v": 0}
+PASS with the phone's voice chosen, English has no clips — {"t": "Feel where your feet meet the floor.", "s": 8, "a": "", "v": 0}
+PASS every Portuguese sentence has a recording in both voices — 82
+PASS Portuguese uses the recorded female voice — {"t": "Sinta onde os pés encontram o chão.", "s": 8, "a": "midia/voz/feminina/1b4ccd8f41d7.ogg", "v": 0}
+PASS choosing the male voice plays a sample of it
+PASS and the sessions use it — {"t": "Sinta onde os pés encontram o chão.", "s": 8, "a": "midia/voz/masculina/1b4ccd8f41d7.ogg", "v": 0}
+PASS the phone's voice can still be chosen — {"t": "Sinta onde os pés encontram o chão.", "s": 8, "a": "", "v": 0}
+PASS back in English, the recorded English voice — {"t": "Feel where your feet meet the floor.", "s": 8, "a": "midia/voz-en/feminina/cca09d761fa3.ogg", "v": 0}
+PASS without recordings, the chosen sea falls back to the sea made in code — "ondas"
+PASS update not applied with a session running
+PASS an update for other native files asks for the APK instead — "apk"
+PASS home shows the install-the-new-version card
+PASS same native files: the page update is downloaded — "applied"
+PASS no page errors — []
+
+198/198 checks passed
+PASS en home
+PASS en spike
+PASS en spike-paused
+PASS en spike-end-choices
+PASS en peace-menu
+PASS en peace
+PASS en nap-not-guaranteed
+PASS en nap-ready
+PASS en nap-session
+PASS en alarm
+PASS en nap-question
+PASS en night
+PASS en night-awake
+PASS en breathe-menu
+PASS en breathe-session
+PASS en breathe-paused
+PASS en breathe-end
+PASS en music-menu
+PASS en music-sleep
+PASS en music-focus
+PASS en music-session
+PASS en music-rain-under
+PASS en music-under-sheet
+PASS en music-528-under
+PASS en sound-sheet
+PASS en sleep-session
+PASS en music-8d-on
+PASS en music-session-8d
+PASS en sound-sheet-8d
+PASS en mixer-empty
+PASS en mixer-full
+PASS en mixer-song
+PASS en music-with-mix
+PASS en sheet-with-mix
+PASS en workout
+PASS en workout-session
+PASS en workout-rest
+PASS en study
+PASS en study-session
+PASS en assistant-sheet
+PASS en assistant-result
+PASS en nap-2h
+PASS en apoio
+PASS en contato
+PASS en historico
+PASS en revisao
+PASS en ajustes
+PASS en tecnicas
+PASS en preparar
+PASS en diagnostico
+PASS en privacidade
+PASS en acesso
+PASS en creditos
+PASS pt home
+PASS pt spike
+PASS pt spike-paused
+PASS pt spike-end-choices
+PASS pt peace-menu
+PASS pt peace
+PASS pt nap-not-guaranteed
+PASS pt nap-ready
+PASS pt nap-session
+PASS pt alarm
+PASS pt nap-question
+PASS pt night
+PASS pt night-awake
+PASS pt breathe-menu
+PASS pt breathe-session
+PASS pt breathe-paused
+PASS pt breathe-end
+PASS pt music-menu
+PASS pt music-sleep
+PASS pt music-focus
+PASS pt music-session
+PASS pt music-rain-under
+PASS pt music-under-sheet
+PASS pt music-528-under
+PASS pt sound-sheet
+PASS pt sleep-session
+PASS pt music-8d-on
+PASS pt music-session-8d
+PASS pt sound-sheet-8d
+PASS pt mixer-empty
+PASS pt mixer-full
+PASS pt mixer-song
+PASS pt music-with-mix
+PASS pt sheet-with-mix
+PASS pt workout
+PASS pt workout-session
+PASS pt workout-rest
+PASS pt study
+PASS pt study-session
+PASS pt assistant-sheet
+PASS pt assistant-result
+PASS pt nap-2h
+PASS pt apoio
+PASS pt contato
+PASS pt historico
+PASS pt revisao
+PASS pt ajustes
+PASS pt tecnicas
+PASS pt preparar
+PASS pt diagnostico
+PASS pt privacidade
+PASS pt acesso
+PASS pt creditos
+PASS es home
+PASS es spike
+PASS es spike-paused
+PASS es spike-end-choices
+PASS es peace-menu
+PASS es peace
+PASS es nap-not-guaranteed
+PASS es nap-ready
+PASS es nap-session
+PASS es alarm
+PASS es nap-question
+PASS es night
+PASS es night-awake
+PASS es breathe-menu
+PASS es breathe-session
+PASS es breathe-paused
+PASS es breathe-end
+PASS es music-menu
+PASS es music-sleep
+PASS es music-focus
+PASS es music-session
+PASS es music-rain-under
+PASS es music-under-sheet
+PASS es music-528-under
+PASS es sound-sheet
+PASS es sleep-session
+PASS es music-8d-on
+PASS es music-session-8d
+PASS es sound-sheet-8d
+PASS es mixer-empty
+PASS es mixer-full
+PASS es mixer-song
+PASS es music-with-mix
+PASS es sheet-with-mix
+PASS es workout
+PASS es workout-session
+PASS es workout-rest
+PASS es study
+PASS es study-session
+PASS es assistant-sheet
+PASS es assistant-result
+PASS es nap-2h
+PASS es apoio
+PASS es contato
+PASS es historico
+PASS es revisao
+PASS es ajustes
+PASS es tecnicas
+PASS es preparar
+PASS es diagnostico
+PASS es privacidade
+PASS es acesso
+PASS es creditos
+
+narrow screen: 0 problem(s)

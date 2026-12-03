@@ -1,0 +1,542 @@
+--------- beginning of main
+12-03 14:13:25.754  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:25.757  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623191, pluginId: ForNow, methodName: guiaStart
+12-03 14:13:25.758  4031  4031 V Capacitor: callback: 68623191, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mx7mxim0corjf","ini":1796307205752,"voz":true,"som":"silencio","volume":1,"fimFade":3000,"rate":0.9,"lang":"en-US","labels":{"title":"For Now","text":"Session in progress","paused":"Paused","pause":"Pause","resume":"Resume","end":"End","channel":"Sessions"},"passos":[{"t":"Feel where your feet meet the floor.","s":8,"a":"midia\/voz-en\/feminina\/cca09d761fa3.ogg","v":0},{"t":"Pick one object in front of you.","s":5,"a":"midia\/voz-en\/feminina\/5d69fe29a56d.ogg","v":0},{"t":"Notice a color or a detail on it.","s":8,"a":"midia\/voz-en\/feminina\/15eac4832639.ogg","v":0},{"t":"Now notice a sound nearby.","s":8,"a":"midia\/voz-en\/feminina\/8afa965b6525.ogg","v":0},{"t":"You can just stay with that for a moment.","s":14,"a":"midia\/voz-en\/feminina\/3342f8fa9ea3.ogg","v":0}]}
+12-03 14:13:25.758  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:25.759  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623192, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:25.759  4031  4031 V Capacitor: callback: 68623192, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+--------- beginning of system
+12-03 14:13:25.761   523  2473 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<setPendingIntentAllowlistDuration,reason:NotificationManagerService,pendingintent:u0a169:com.wsqm1990.fornow/.AlarmeActivity,reasonCode:NOTIFICATION_SERVICE,duration:30000,callingUid:10169>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:1; bindFromPackage:null: isBindService:false]
+12-03 14:13:25.769   523   561 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4031 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@e54e3decom.wsqm1990.fornow.GuiaService@905719 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-03 14:13:25.769   523   561 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-03 14:13:25.774  4031  4031 I ForNow  : guia start id=mx7mxim0corjf passos=5 som=silencio lista=0 camadas=0 voz=true total=43000
+12-03 14:13:25.781  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:25.788   468  3302 D NuPlayerDriver: NuPlayerDriver(0x79f8445ebdd0) created, clientPid(4031)
+12-03 14:13:25.788   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-03 14:13:25.788   468  3302 D MediaPlayerService: OMX service is not available
+12-03 14:13:25.789  4031  4111 D EGL_emulation: app_time_stats: avg=634.40ms min=596.05ms max=672.74ms count=2
+12-03 14:13:25.791   468  6929 D GenericSource: FileSource remote
+12-03 14:13:25.795  4031  4031 I ForNow  : clip midia/voz-en/feminina/cca09d761fa3.ogg
+12-03 14:13:25.796  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:25.796   468  6928 I GenericSource: start
+12-03 14:13:25.798   468  6933 D CCodec  : allocate(c2.android.opus.decoder)
+12-03 14:13:25.799   468  6933 I CCodec  : setting up 'default' as default (vendor) store
+12-03 14:13:25.800   468  6933 I CCodec  : Created component [c2.android.opus.decoder]
+12-03 14:13:25.800   468  6933 D CCodecConfig: read media type: audio/opus
+12-03 14:13:25.800   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 14:13:25.801   468  6933 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 14:13:25.802   468  6933 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:13:25.802   468  6933 D CCodecConfig: c2 config diff is Dict {
+12-03 14:13:25.802   468  6933 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-03 14:13:25.802   468  6933 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-03 14:13:25.802   468  6933 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 14:13:25.802   468  6933 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-03 14:13:25.802   468  6933 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 14:13:25.802   468  6933 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 14:13:25.802   468  6933 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-03 14:13:25.802   468  6933 D CCodecConfig: }
+12-03 14:13:25.803   468  6933 D MediaCodec: flushMediametrics
+12-03 14:13:25.803   468  6933 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-03 14:13:25.803   468  6933 D CCodecConfig: no c2 equivalents for durationUs
+12-03 14:13:25.803   468  6933 D CCodecConfig: no c2 equivalents for csd-1
+12-03 14:13:25.803   468  6933 D CCodecConfig: no c2 equivalents for csd-2
+12-03 14:13:25.803   468  6933 D CCodecConfig: no c2 equivalents for flags
+12-03 14:13:25.803   468  6933 W Codec2Client: query -- param skipped: index = 1107298332.
+12-03 14:13:25.803   468  6933 D CCodec  : encoding statistics level = 0
+12-03 14:13:25.803   468  6933 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t bitrate = 6000
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t channel-count = 1
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t max-input-size = 5760
+12-03 14:13:25.803   468  6933 D CCodec  :   string mime = "audio/opus"
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:13:25.803   468  6933 D CCodec  : }
+12-03 14:13:25.803   468  6933 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t channel-count = 1
+12-03 14:13:25.803   468  6933 D CCodec  :   string mime = "audio/raw"
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t sample-rate = 48000
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t channel-mask = 1
+12-03 14:13:25.803   468  6933 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 14:13:25.803   468  6933 D CCodec  : }
+12-03 14:13:25.803   468  6933 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 14:13:25.803   468  6933 I MediaCodec: MediaCodec will operate in async mode
+12-03 14:13:25.803   468  6932 D MediaCodec: keep callback message for reclaim
+12-03 14:13:25.804   468  6933 W Codec2Client: query -- param skipped: index = 1342179345.
+12-03 14:13:25.804   468  6933 W Codec2Client: query -- param skipped: index = 2415921170.
+12-03 14:13:25.805   468  6933 D CCodecBufferChannel: [c2.android.opus.decoder#854] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-03 14:13:25.805   481   481 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x795b343f9728 cached: 0/0M, 0/0% in use; allocs: 356, 99% recycled; transfers: 349, 98% unfetched
+12-03 14:13:25.805   468  5915 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79f8e45f62b8 cached: 0/0M, 0/0% in use; allocs: 364, 98% recycled; transfers: 716, 99% unfetched
+12-03 14:13:25.806   468  6933 I CCodecBufferChannel: [c2.android.opus.decoder#854] Created output block pool with allocatorID 16 => poolID 28 - OK
+12-03 14:13:25.806   468  6933 D CCodecBufferChannel: [c2.android.opus.decoder#854] Configured output block pool ids 28 => OK
+12-03 14:13:25.806   481  6934 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
+12-03 14:13:25.807   481  6934 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 1 channels
+12-03 14:13:25.809   398  5591 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-03 14:13:25.810   398  5591 D AF::TrackHandle: OpPlayAudio: track:67 usage:1 not muted
+12-03 14:13:25.811   398  5591 D audioserver: FGS Logger Transaction failed
+12-03 14:13:25.811   398  5591 D audioserver: -129
+12-03 14:13:25.812   468  6931 D AudioTrack: getTimestamp_l(27): device stall time corrected using current time 183578120704
+12-03 14:13:25.904   398   501 D AudioFlinger: mixer(0x7b3bd80b7930) throttle end: throttle time(34)
+12-03 14:13:25.968   523   523 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-03 14:13:25.970  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:13:25.970  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:13:25.974  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:13:25.974  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:13:25.978   862   907 D EGL_emulation: app_time_stats: avg=725.49ms min=15.30ms max=1435.68ms count=2
+12-03 14:13:26.027   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:13:26.031   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:13:26.110  5726  5726 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.findmydevice.spot.service.management.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-03 14:13:26.223   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:13:26.226   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:13:26.554  2781  3887 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.555  2781  2781 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.556  2781  2781 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.556  2781  2781 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-03 14:13:26.556  2781  2781 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.557  2781  2781 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.557  2781  2781 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.557  2781  2781 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #2 for com.android.voicemail.impl.ActivationTask@db1380f queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.559  2781  2781 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@db1380f added [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.559  2781  2781 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4999 [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:26.559  2781  2781 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4999 millis [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:27.129  5726  5798 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-03 14:13:27.602   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:13:27.890  1854  2478 W NamedFutures: Timeout future task has been cancelled: 60000 milliseconds
+12-03 14:13:27.891  1854  6030 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task MDD_CELLULAR_CHARGING_TASK.
+12-03 14:13:27.892  1854  1854 E A       : Task 255 failed or timed out. Client 8155774538650550 disconnecting from SearchService!
+12-03 14:13:27.892  1854  1854 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-03 14:13:27.892  1854  1854 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-03 14:13:27.892  1854  1854 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-03 14:13:27.892  1854  1854 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 14:13:27.892  1854  1854 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-03 14:13:27.892  1854  1854 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-03 14:13:27.892  1854  1854 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-03 14:13:27.892  1854  1854 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-03 14:13:27.892  1854  2562 W SearchServiceCore: Abort, client detached.
+12-03 14:13:27.898  1854  2478 W NamedFutures: Timeout future task has been cancelled: 60000 milliseconds
+12-03 14:13:27.898  1854  1854 E A       : Task 255 failed or timed out. Client 8155774538650554 disconnecting from SearchService!
+12-03 14:13:27.898  1854  1854 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-03 14:13:27.898  1854  1854 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-03 14:13:27.898  1854  1854 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-03 14:13:27.898  1854  1854 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 14:13:27.898  1854  1854 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-03 14:13:27.898  1854  1854 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-03 14:13:27.898  1854  1854 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-03 14:13:27.898  1854  1854 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-03 14:13:27.899  1854  2562 W SearchServiceCore: Abort, client detached.
+12-03 14:13:27.900  1854  2227 I A       : Starting batch sync for corpora: [1015]
+12-03 14:13:27.902  1854  2326 W A       : Corpus: GDD_APA_LIGHTWEIGHT_TOKENS is disabled
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: PERIODIC background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:13:27.908  1854  6034 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:13:27.910  1854  2325 I A       : Starting batch sync for corpora: [1004]
+12-03 14:13:27.911  1854  2262 I A       : Starting batch sync for corpora: [1014]
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: PERIODIC background task MDD_WIFI_CHARGING_TASK was cancelled.
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 14:13:27.912  1854  6030 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:13:27.921  1854  2227 I A       : Setting isLegacySQLite mode to false.
+12-03 14:13:27.942   468  6933 D CCodecBufferChannel: [c2.android.opus.decoder#854] buffers after EOS ignored (0 us)
+12-03 14:13:27.942   468  6933 D CCodecBufferChannel: [c2.android.opus.decoder#854] buffers after EOS ignored (0 us)
+12-03 14:13:27.943   468  6931 D AudioTrack: stop(27): called with 127368 frames delivered
+12-03 14:13:27.967  1854  2591 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:27.970  1854  6034 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:27.971  1854  6030 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:27.988  1854  2591 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_HEAD_SUGGEST to true.
+12-03 14:13:27.988  1854  2492 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_HEAD_SUGGEST.
+12-03 14:13:27.989  1854  2492 I A       : There are 0 elements to delete from the server for corpus GDD_APA_HEAD_SUGGEST.
+12-03 14:13:27.989  1854  2591 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_BISTO to true.
+12-03 14:13:27.989  1854  2478 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_BISTO.
+12-03 14:13:27.989  1854  2478 I A       : There are 0 elements to delete from the server for corpus GDD_APA_BISTO.
+12-03 14:13:27.989  1854  6034 I A       : No previous syncToken for corpus GDD_APA_HEAD_SUGGEST found.
+12-03 14:13:27.989  1854  6030 I A       : No previous syncToken for corpus GDD_APA_BISTO found.
+12-03 14:13:27.990  1854  2591 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_SMART_ACTION_MODELS to true.
+12-03 14:13:27.990  1854  2492 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_SMART_ACTION_MODELS.
+12-03 14:13:27.990  1854  2492 I A       : There are 0 elements to delete from the server for corpus GDD_APA_SMART_ACTION_MODELS.
+12-03 14:13:27.991  1854  2591 I A       : No previous syncToken for corpus GDD_APA_SMART_ACTION_MODELS found.
+12-03 14:13:27.997   337  6940 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10132 0}
+12-03 14:13:27.997   337  6941 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10132 0}
+12-03 14:13:27.998   337  6943 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:13:27.998   337  6942 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10132 0}
+12-03 14:13:27.998   337  6945 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:13:27.998   337  6945 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-03 14:13:27.998   337  6944 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:13:27.998   337  6946 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:13:28.000   337  6946 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-03 14:13:28.000   337  6948 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:13:28.000   337  6948 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-03 14:13:28.001   337  6947 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:13:28.001   337  6947 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-03 14:13:28.003  6914  6915 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification artd has clients: 1
+--------- beginning of kernel
+12-03 14:13:28.177     0     0 I servicemanager: Notifying artd they do (previously: don't) have clients when we now have a record of a client
+12-03 14:13:28.011   337  6943 I resolv  : res_nsend: used send_dg 266 terrno: 0
+12-03 14:13:28.011   337  6943 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-03 14:13:28.011   337  6947 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71116812fa50
+12-03 14:13:28.011   337  6947 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-03 14:13:28.012   337  6945 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x71116812fa50
+12-03 14:13:28.012   337  6945 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-03 14:13:28.021   337  6944 I resolv  : res_nsend: used send_dg 170 terrno: 0
+12-03 14:13:28.021   337  6944 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-03 14:13:28.021   337  6946 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7111781252f0
+12-03 14:13:28.021   337  6946 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-03 14:13:28.021   337  6948 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7111781252f0
+12-03 14:13:28.021   337  6948 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-03 14:13:28.025  1854  6030 D TrafficStats: tagSocket(208) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.025  1854  6034 D TrafficStats: tagSocket(207) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.026  1854  2591 D TrafficStats: tagSocket(209) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.109  1854  2591 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_HEAD_SUGGEST
+12-03 14:13:28.109  1854  2591 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_HEAD_SUGGEST
+12-03 14:13:28.120  1854  2577 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_SMART_ACTION_MODELS
+12-03 14:13:28.120  1854  2577 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_SMART_ACTION_MODELS
+12-03 14:13:28.127  1854  6030 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_BISTO
+12-03 14:13:28.128  1854  6030 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_BISTO
+12-03 14:13:28.129  1854  2492 W A       : onTaskDone() callback not found; batchId=1
+12-03 14:13:28.130  1854  6030 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task MDD_CELLULAR_CHARGING_TASK.
+12-03 14:13:28.131  1854  2326 W A       : Corpus: GDD_APA_LIGHTWEIGHT_TOKENS is disabled
+12-03 14:13:28.132  1854  2325 I A       : Scheduling a pending sync for corpus: GDD_APA_BISTO
+12-03 14:13:28.132  1854  2492 I A       : Starting batch sync for corpora: [1004]
+12-03 14:13:28.134  1854  2227 I A       : Scheduling a pending sync for corpus: GDD_APA_HEAD_SUGGEST
+12-03 14:13:28.134  1854  2492 I A       : Starting batch sync for corpora: [1014]
+12-03 14:13:28.138  1854  2326 I A       : Scheduling a pending sync for corpus: GDD_APA_SMART_ACTION_MODELS
+12-03 14:13:28.139  1854  2478 I A       : Starting batch sync for corpora: [1015]
+12-03 14:13:28.149  1854  6030 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:28.156  1854  6034 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:28.156  1854  6030 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_BISTO to true.
+12-03 14:13:28.157  1854  2478 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_BISTO.
+12-03 14:13:28.157  1854  2478 I A       : There are 0 elements to delete from the server for corpus GDD_APA_BISTO.
+12-03 14:13:28.159  1854  2591 I A       : The syncToken for corpus GDD_APA_BISTO is Ei4Igfq46LW3mAPiPiIKIGJjZjkwNDk4ZTNlMjI3Mjc2NTdhYWE3ODQ1YzQ4MmIw.
+12-03 14:13:28.160  1854  2591 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_HEAD_SUGGEST to true.
+12-03 14:13:28.160  1854  6034 D TrafficStats: tagSocket(207) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.161  1854  2478 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_HEAD_SUGGEST.
+12-03 14:13:28.161  1854  2478 I A       : There are 0 elements to delete from the server for corpus GDD_APA_HEAD_SUGGEST.
+12-03 14:13:28.161  1854  2591 I A       : The syncToken for corpus GDD_APA_HEAD_SUGGEST is EgkIj+m46LW3mAM=.
+12-03 14:13:28.163  1854  2577 I DeviceCapHelper: Adding surface identity to the device capabilities for surface OPA_AGSA.
+12-03 14:13:28.166  1854  2591 D TrafficStats: tagSocket(208) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.167  1854  2577 I A       : The GellerConfig is not present, defaulting isUploadEnabled for corpus GDD_APA_SMART_ACTION_MODELS to true.
+12-03 14:13:28.168  1854  2492 I A       : There are 0 elements to be updated on the server for corpus GDD_APA_SMART_ACTION_MODELS.
+12-03 14:13:28.168  1854  2492 I A       : There are 0 elements to delete from the server for corpus GDD_APA_SMART_ACTION_MODELS.
+12-03 14:13:28.168  1854  6030 I A       : The syncToken for corpus GDD_APA_SMART_ACTION_MODELS is EgkI6/246LW3mAM=.
+12-03 14:13:28.171  1854  6030 D TrafficStats: tagSocket(211) with statsTag=0x0, statsUid=-1
+12-03 14:13:28.213  1854  2591 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_BISTO
+12-03 14:13:28.213  1854  2591 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_BISTO
+12-03 14:13:28.224  1854  2591 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_HEAD_SUGGEST
+12-03 14:13:28.225  1854  2591 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_HEAD_SUGGEST
+12-03 14:13:28.231  1854  2577 I A       : Writing metadata key: _sync_timestamp_micros, corpus: GDD_APA_SMART_ACTION_MODELS
+12-03 14:13:28.231  1854  2577 I A       : Writing metadata key: _sync_token, corpus: GDD_APA_SMART_ACTION_MODELS
+12-03 14:13:28.232  1854  2492 I A       : Batch succeeded; batchId=2 taskId=-1000008
+12-03 14:13:28.242   523   561 W JobScheduler: Job didn't exist in JobStore: 8b04740 #u0a132/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-03 14:13:28.263  1854  6034 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87
+12-03 14:13:28.263  1854  6034 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87)
+12-03 14:13:28.264  1854  2591 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60
+12-03 14:13:28.264  1854  2591 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60)
+12-03 14:13:28.293  1854  2591 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108337
+12-03 14:13:28.297  1854  6030 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/4a4841d2932d2e54913c9bdb2c19268dda35e6ed
+12-03 14:13:28.297  1854  6030 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-head-suggest/13542/4a4841d2932d2e54913c9bdb2c19268dda35e6ed)
+12-03 14:13:28.303  1854  6034 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108336
+12-03 14:13:28.305  1854  2591 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/093578cccafa7554c592b1756ecd6d0176942a9f
+12-03 14:13:28.305  1854  2591 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/093578cccafa7554c592b1756ecd6d0176942a9f)
+12-03 14:13:28.323  1854  6030 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108331
+12-03 14:13:28.347  1854  2591 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108332
+12-03 14:13:28.425  5668  5976 D TrafficStats: tagSocket(145) with statsTag=0x1065fff, statsUid=-1
+12-03 14:13:28.491   468  3377 D NuPlayerDriver: stop(0x79f8445ebdd0)
+12-03 14:13:28.491  4031  4031 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-03 14:13:28.491  4031  4031 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-03 14:13:28.492   468  3377 D NuPlayerDriver: reset(0x79f8445ebdd0) at state 8
+12-03 14:13:28.496   468  6932 D MediaCodec: flushMediametrics
+12-03 14:13:28.498   468  6928 D NuPlayerDriver: notifyResetComplete(0x79f8445ebdd0)
+12-03 14:13:28.498   468  3377 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-03 14:13:28.498   481   903 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:13:28.498   481   903 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:13:28.498  4031  4031 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 14:13:28.499   468  6953 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 14:13:28.523  1854  6034 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/7c880c786013ae8631e40f5d800ff15a868d2929
+12-03 14:13:28.523  1854  6034 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/7c880c786013ae8631e40f5d800ff15a868d2929)
+12-03 14:13:28.553  1854  2492 I A       : NGA Sync: MDD Task: MDD.CELLULAR.CHARGING.PERIODIC.TASK done.
+12-03 14:13:28.554  1854  2492 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-03 14:13:28.557   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:13:28.557   398   501 D audioserver: -129
+12-03 14:13:28.561  1854  2262 I A       : Refresh account policy.
+12-03 14:13:28.571   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:13:28.571   398   501 D audioserver: -129
+12-03 14:13:28.574  1854  6034 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108333
+12-03 14:13:28.671  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:28.678  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623193, pluginId: ForNow, methodName: ouvintes
+12-03 14:13:28.678  4031  4031 V Capacitor: callback: 68623193, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-03 14:13:28.688  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-03 14:13:29.125  1854  6030 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/265b5ad4cc2df325212297efbc5c8dd52681b24a
+12-03 14:13:29.125  1854  6030 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/265b5ad4cc2df325212297efbc5c8dd52681b24a)
+12-03 14:13:29.181  1854  6030 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108334
+12-03 14:13:29.251  1854  2591 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/262d6f61914ff6e28557d9adfcb3632975ddf9d2
+12-03 14:13:29.251  1854  2591 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-smart-action-models/1129/262d6f61914ff6e28557d9adfcb3632975ddf9d2)
+12-03 14:13:29.295  1854  2591 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1796307108335
+12-03 14:13:29.519   337   366 I netd    : tetherGetStats() -> {[]} <0.99ms>
+12-03 14:13:29.550   337   366 I netd    : bandwidthSetGlobalAlert(2097152) <0.19ms>
+12-03 14:13:29.553   337   366 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.79ms>
+12-03 14:13:29.554   337   366 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.46ms>
+12-03 14:13:29.560   337   366 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.41ms>
+12-03 14:13:29.560   337   366 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.43ms>
+12-03 14:13:29.566   523   860 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:523/1000(android) for DataUsageRequest [ requestId=8, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3444032 ] accessLevel:3
+12-03 14:13:29.566   523   784 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:523/1000(android) for DataUsageRequest [ requestId=9, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3441518 ] accessLevel:3
+12-03 14:13:29.584   337   366 I netd    : tetherGetStats() -> {[]} <0.35ms>
+12-03 14:13:29.584   523   561 D WifiNl80211Manager: Scan result ready event
+12-03 14:13:29.584   523   561 D WifiNative: Scan result ready event
+12-03 14:13:29.702  1854  2478 I A       : NGA Sync: MDD Task: MDD.WIFI.CHARGING.PERIODIC.TASK done.
+12-03 14:13:29.702  1854  2478 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-03 14:13:29.703  1854  2326 I A       : Refresh account policy.
+12-03 14:13:30.181   862   862 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:13:30.604   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:13:30.808   481   859 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-03 14:13:30.808   468  5926 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-03 14:13:31.054   523   641 D ActivityManager: freezing 3659 com.google.android.rkpdapp
+12-03 14:13:31.339  1648  1648 V ContactsProvider: Scheduled notifyChange started.
+12-03 14:13:31.341  1051  1051 D BluetoothPbapService:  onChange on contact uri 
+12-03 14:13:31.346  1051  6954 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-03 14:13:31.424   343  1601 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 2832064
+12-03 14:13:31.445   158  6863 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-03 14:13:31.563  2781  3887 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@db1380f [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.564  2781  2781 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-03 14:13:31.565  2781  3887 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.570  2781  3887 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-03 14:13:31.570  2781  3887 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-03 14:13:31.571  2781  3887 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-03 14:13:31.575  2781  3037 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-03 14:13:31.576  2781  3037 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-03 14:13:31.585  2781  3037 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-03 14:13:31.586  2781  3037 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-03 14:13:31.586  2781  3887 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.587  2781  3887 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.588  2781  3887 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.588  2781  3887 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-03 14:13:31.589  2781  3887 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-03 14:13:31.601  2781  3037 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-03 14:13:31.601  2781  3037 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-03 14:13:31.603  2781  3887 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:31.606  1075  1738 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-03 14:13:31.607  1075  1738 D SmsNumberUtils: destAddr is not formatted.
+12-03 14:13:31.607  1075  1738 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-03 14:13:31.611  2781  3887 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-03 14:13:31.815   523   641 D ActivityManager: freezing 3117 com.google.android.gms.unstable
+12-03 14:13:31.828  5668  5976 D TrafficStats: tagSocket(181) with statsTag=0x1065fff, statsUid=10141
+12-03 14:13:31.857  1648  1662 I d.process.acore: Compiler allocated 4139KB to compile android.database.Cursor com.android.providers.contacts.ContactsProvider2.queryLocal(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String, long, android.os.CancellationSignal)
+12-03 14:13:31.863   523  2473 D OomAdjuster: Not killing cached processes
+12-03 14:13:31.864   523  2473 W ProcessStats: Tracking association SourceState{a5bfa0c com.google.android.gms.persistent/10131 BFgs #13370} whose proc state 4 is better than process ProcessState{a4e030f com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (2863 skipped)
+12-03 14:13:31.911  5726  6808 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-03 14:13:31.922  5726  6808 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-03 14:13:31.927  5726  6808 I GmsDebugLogger: [73] 1801
+12-03 14:13:31.930  5726  6808 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-03 14:13:31.930  5726  6808 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-03 14:13:31.933  5726  6808 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-03 14:13:31.934  5726  6808 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-03 14:13:31.935  5726  5798 W Vision  : Request for optional module download of ocr failed. Request again.
+12-03 14:13:31.935  5726  5798 W Vision  : Would have logged:
+12-03 14:13:31.935  5726  5798 W Vision  : # dsae@37884fe7
+12-03 14:13:31.935  5726  5798 I Vision  : Schedule retrying download ocr at 189701 with backoff 20 seconds
+12-03 14:13:32.113  2781  2781 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-03 14:13:32.272  5668  5976 D TrafficStats: tagSocket(182) with statsTag=0x1065fff, statsUid=10130
+12-03 14:13:32.351   523  2205 W JobScheduler: Job didn't exist in JobStore: 1af14e8 #u0a152/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-03 14:13:32.806     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-03 14:13:32.957     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6959 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 14:13:32.791  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:32.792  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623194, pluginId: ForNow, methodName: guiaStop
+12-03 14:13:32.792  4031  4031 V Capacitor: callback: 68623194, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mx7mxim0corjf"}
+12-03 14:13:32.793  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:32.793  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623195, pluginId: ForNow, methodName: brilho
+12-03 14:13:32.794  4031  4031 V Capacitor: callback: 68623195, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-03 14:13:32.794  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:32.795  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623196, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:32.795  4031  4031 V Capacitor: callback: 68623196, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:32.797  4031  4031 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-03 14:13:32.798  4031  4031 I ForNow  : guia finish complete=false by=app id=mx7mxim0corjf
+12-03 14:13:32.798   523   561 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4031 clientId=android.media.AudioManager@e54e3decom.wsqm1990.fornow.GuiaService@905719
+12-03 14:13:32.800  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:32.800  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:32.803  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mx7mxim0corjf","ini":1796307205752,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1796307212795,"complete":false}
+12-03 14:13:32.805  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:32.812   862   907 D EGL_emulation: app_time_stats: avg=1138.98ms min=12.38ms max=6551.03ms count=6
+12-03 14:13:32.845  4031  4111 D EGL_emulation: app_time_stats: avg=7055.95ms min=7055.95ms max=7055.95ms count=1
+12-03 14:13:33.350   523  2205 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 14:13:33.350   523  2205 D PackageManager: Clear ephemeral installer activity
+12-03 14:13:33.355   523  2205 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 14:13:33.355   523  2205 D PackageManager: Clear ephemeral installer activity
+12-03 14:13:33.610  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:33.611  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623197, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:33.612  4031  4031 V Capacitor: callback: 68623197, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:33.612  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:33.613  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623198, pluginId: ForNow, methodName: vozStatus
+12-03 14:13:33.614  4031  4031 V Capacitor: callback: 68623198, pluginId: ForNow, methodName: vozStatus, methodData: {"lang":"en-US"}
+12-03 14:13:33.616  3331  3405 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 14:13:33.617  3331  3405 I GoogleTTSServiceImpl: currentLocale = en-US
+12-03 14:13:33.630  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:33.631  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"status":"ok","motor":"com.google.android.tts"}
+12-03 14:13:33.635  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:33.639  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623199, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:33.640  4031  4031 V Capacitor: callback: 68623199, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:33.645  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:33.793  5668  5733 W .gms.persistent: Long monitor contention with owner lowpool[11] (6115) at boolean com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.g(java.lang.String)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):184) waiters=0 in boolean com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.g(java.lang.String) for 12.596s
+12-03 14:13:33.794  5668  6115 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 12606 uptime_millis: 12606 exec_start_elapsed_seconds: 178 [CONTEXT service_id=218 ]
+12-03 14:13:33.809   481   859 D BufferPoolAccessor2.0: bufferpool2 0x795b343fded8 : 0(0 size) total buffers - 0(0 size) used buffers - 129/133 (recycle/alloc) - 4/133 (fetch/transfer)
+12-03 14:13:33.809   481   859 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-03 14:13:33.808   468  5926 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45fc188 : 0(0 size) total buffers - 0(0 size) used buffers - 132/140 (recycle/alloc) - 8/272 (fetch/transfer)
+12-03 14:13:33.809   468  5926 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-03 14:13:33.830  5668  6964 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 12712 uptime_millis: 12712 exec_start_elapsed_seconds: 178 [CONTEXT service_id=218 ]
+12-03 14:13:33.836  5668  5668 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.account.data.service.START pkg=com.google.android.gms }
+12-03 14:13:33.839  1854  1854 I A       : Received index update request from Icing
+12-03 14:13:33.843  5668  6964 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.851  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService finished executing. cause:5 result: 1 elapsed_millis: 31 uptime_millis: 31 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.857  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.858  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:5 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.872  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.873  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.886  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.892  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.893  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 14 uptime_millis: 14 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.895  5726  5861 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-03 14:13:33.896  5726  5861 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-03 14:13:33.898  5726  5726 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-03 14:13:33.898  5726  5726 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-03 14:13:33.899  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.902  5726  5861 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
+12-03 14:13:33.904  5726  5861 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
+12-03 14:13:33.904  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.904  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.905  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.905  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.905  5726  5861 I Pay     : [SeTosMigration] walletJpEligibility is not enabled [CONTEXT service_id=198 ]
+12-03 14:13:33.905  5726  5861 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-03 14:13:33.906  5726  5861 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-03 14:13:33.907  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.908  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 19 uptime_millis: 19 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.912  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.923   337  6966 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-03 14:13:33.924   337  6967 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:13:33.928   337  6968 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:13:33.930  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.930  5726  5861 I Pay     : Device does not support HCE. [CONTEXT service_id=198 ]
+12-03 14:13:33.936  5726  5852 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-03 14:13:33.937  5726  5852 W Pay     : No account found on the task or the device. Notification task will not be rescheduled. [CONTEXT service_id=198 ]
+12-03 14:13:33.937  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.942   337  6967 I resolv  : res_nsend: used send_dg 273 terrno: 0
+12-03 14:13:33.942   337  6967 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-03 14:13:33.943  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 16 uptime_millis: 16 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.947   337  6968 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-03 14:13:33.947   337  6968 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-03 14:13:33.948  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.968  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.977  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 21 uptime_millis: 21 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:33.981  5726  5852 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures: 
+12-03 14:13:33.981  5668  5733 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:34.000  5726  5852 I GmsDebugLogger: [73] 1801
+12-03 14:13:34.003  5726  5852 W ZappDownloader: No successful module downloads for requested features [].
+12-03 14:13:34.003  5726  5852 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MapsCoreDynamite.integ:231112103100800],[MlkitBarcodeUi.optional:231818100000]
+12-03 14:13:34.003  5668  6964 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService started execution. cause:5 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:34.005  5726  5852 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43201] seconds from now (1796307214005) [CONTEXT service_id=264 ]
+12-03 14:13:34.011  5726  5852 I ChimeraConfigService: Scheduling checkin every 43201 seconds, with flex of 21600 seconds [CONTEXT service_id=264 ]
+12-03 14:13:34.016  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 43 uptime_millis: 43 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:34.021  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService finished executing. cause:5 result: 1 elapsed_millis: 23 uptime_millis: 23 exec_start_elapsed_seconds: 191 [CONTEXT service_id=218 ]
+12-03 14:13:34.221  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:34.223  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623200, pluginId: ForNow, methodName: setLabels
+12-03 14:13:34.224  4031  4031 V Capacitor: callback: 68623200, pluginId: ForNow, methodName: setLabels, methodData: {"tile":"Está difícil","widget":"Está difícil agora","pico":"Está difícil agora","paz":"Um pouco de paz","cochilo":"Cochilo","madrugada":"Acordei de madrugada","alarmTitle":"Hora de acordar","alarmOff":"Desligar","alarmChannel":"Despertador","alarmTest":"Teste de alarme"}
+12-03 14:13:34.224  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:34.225  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623201, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:34.226  4031  4031 V Capacitor: callback: 68623201, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:34.227  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:34.228  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623202, pluginId: ForNow, methodName: vozStatus
+12-03 14:13:34.228  4031  4031 V Capacitor: callback: 68623202, pluginId: ForNow, methodName: vozStatus, methodData: {"lang":"pt-BR"}
+12-03 14:13:34.230   862   862 D TileServices: Couldn't find tile for ComponentInfo{com.wsqm1990.fornow/com.wsqm1990.fornow.PicoTile}(0)
+12-03 14:13:34.233  3331  3405 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 14:13:34.233  3331  3405 I GoogleTTSServiceImpl: currentLocale = pt-BR
+12-03 14:13:34.245  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:34.246  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:34.247  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"status":"ok","motor":"com.google.android.tts"}
+12-03 14:13:34.252  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:34.254  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623203, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:34.255  4031  4031 V Capacitor: callback: 68623203, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:34.267  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:34.274  4031  4111 D EGL_emulation: app_time_stats: avg=476.14ms min=14.50ms max=806.44ms count=3
+12-03 14:13:34.352   523   599 I AppsFilter: interaction: PackageSetting{e7ce10d com.wsqm1990.fornow/10192} -> PackageSetting{43af8fe com.google.android.contacts/10152} BLOCKED
+12-03 14:13:34.358   863   892 I PermissionControllerServiceImpl: Updating user sensitive for uid 10152
+12-03 14:13:34.360   523   654 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-03 14:13:34.363  1075  1075 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-03 14:13:34.363  1075  1075 D CarrierSvcBindHelper: No carrier app for: 0
+12-03 14:13:34.365   862   906 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-03 14:13:34.366   862   906 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-03 14:13:34.368  1051  1051 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 14:13:34.369  1051  1051 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 14:13:34.371   862   906 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-03 14:13:34.372   862   906 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-03 14:13:34.372   862   906 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-03 14:13:34.373   862   906 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-03 14:13:34.373   862   862 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-03 14:13:34.374   862   906 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-03 14:13:34.375   862   906 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-03 14:13:34.375   862   906 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-03 14:13:34.376   862   906 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-03 14:13:34.377   862   906 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-03 14:13:34.378   523   575 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-03 14:13:34.378   523   575 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-03 14:13:34.383  1075  1385 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-03 14:13:34.386  1660  1660 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-03 14:13:34.387  1660  2809 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-03 14:13:34.387  1660  2809 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-03 14:13:34.833  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:13:34.835  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623204, pluginId: SystemBars, methodName: setStyle
+12-03 14:13:34.835  4031  4031 V Capacitor: callback: 68623204, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:13:34.837  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:13:34.855  4348  4469 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@d54419f
+12-03 14:13:34.886  5726  5767 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-03 14:13:34.887  5668  6974 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-03 14:13:34.897  5668  6089 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-03 14:13:34.898  5668  6089 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-03 14:13:34.899  5668  6974 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 14:13:34.902  5726  5767 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-03 14:13:34.903  5726  5770 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-03 14:13:34.910  5726  5770 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-03 14:13:34.910  5726  5770 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-03 14:13:34.913  5726  5770 I Icing   : Indexing done com.google.android.gms-apps
+12-03 14:13:35.326  6980  6980 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 14:13:35.327  6980  6980 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 14:13:35.332   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 14:13:35.333  6980  6981 I Gralloc4: mapper 4.x is not supported
+12-03 14:13:35.505     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 14:13:35.591     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6982 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

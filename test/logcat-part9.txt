@@ -1,0 +1,192 @@
+--------- beginning of main
+12-03 14:14:14.499  4031  4111 D EGL_emulation: app_time_stats: avg=1971.65ms min=910.97ms max=3032.32ms count=2
+12-03 14:14:15.277  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:15.279  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623238, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:14:15.280  4031  4031 V Capacitor: callback: 68623238, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7myf4sxkad8","som":"midia\/musicas\/R08.ogg","camadas":[{"sons":["midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg"],"vol":1},{"sons":["midia\/sons\/N06.ogg"],"vol":0.45},{"sons":["tom:528:528:0.03842:0"],"vol":0.3}]}
+12-03 14:14:15.281  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:15.281  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623239, pluginId: SystemBars, methodName: setStyle
+12-03 14:14:15.282  4031  4031 V Capacitor: callback: 68623239, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:14:15.285   398  5591 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-03 14:14:15.286   398  5591 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-03 14:14:15.286   398  5591 D AF::TrackHandle: OpPlayAudio: track:76 usage:1 not muted
+12-03 14:14:15.295   398  1856 D audioserver: FGS Logger Transaction failed
+12-03 14:14:15.295   398  1856 D audioserver: -129
+12-03 14:14:15.295  4031  4031 I ForNow  : som tom:528:528:0.03842:0 (1/1)
+12-03 14:14:15.295  4031  4031 I ForNow  : mix 3 camadas
+12-03 14:14:15.300  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:15.324  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:15.501  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:14:15.501  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:14:15.511   862   907 D EGL_emulation: app_time_stats: avg=1338.97ms min=47.55ms max=3766.17ms count=3
+12-03 14:14:15.660   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:14:15.723   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:14:15.724   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:14:16.614   468  7125 D BufferPoolAccessor2.0: bufferpool2 0x79f8e46049f8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 283/291 (recycle/alloc) - 8/578 (fetch/transfer)
+12-03 14:14:16.614   481  7126 D BufferPoolAccessor2.0: bufferpool2 0x795b343fef08 : 4(368640 size) total buffers - 1(92160 size) used buffers - 283/287 (recycle/alloc) - 4/286 (fetch/transfer)
+12-03 14:14:16.851   468  5926 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-03 14:14:16.852   481   859 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-03 14:14:18.290  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:18.292  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623240, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:14:18.292  4031  4031 V Capacitor: callback: 68623240, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7myf4sxkad8","pausadoEm":1796307258288}
+12-03 14:14:18.292  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:18.293  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623241, pluginId: SystemBars, methodName: setStyle
+12-03 14:14:18.293  4031  4031 V Capacitor: callback: 68623241, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:14:18.294   468  4076 D NuPlayerDriver: pause(0x79f8445ef410)
+12-03 14:14:18.295   468  4076 D NuPlayerDriver: pause(0x79f8445ee0d0)
+12-03 14:14:18.299  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:18.301  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:18.330   468  7112 D BufferPoolAccessor2.0: bufferpool2 0x79f8e45f80c8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 530/542 (recycle/alloc) - 16/1080 (fetch/transfer)
+12-03 14:14:18.331   481  7113 D BufferPoolAccessor2.0: bufferpool2 0x795b343fea68 : 4(368640 size) total buffers - 1(92160 size) used buffers - 533/538 (recycle/alloc) - 5/537 (fetch/transfer)
+12-03 14:14:18.338  4031  4111 D EGL_emulation: app_time_stats: avg=1919.19ms min=837.85ms max=3000.53ms count=2
+12-03 14:14:18.442   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:14:18.442   398   501 D audioserver: -129
+12-03 14:14:18.443   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:14:18.443   398   501 D audioserver: -129
+12-03 14:14:18.443   398   501 D audioserver: FGS Logger Transaction failed
+12-03 14:14:18.443   398   501 D audioserver: -129
+12-03 14:14:18.471   468  7123 D AudioTrack: getTimestamp_l(35): device stall time corrected using current time 236236892870
+12-03 14:14:18.501  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:14:18.501  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:14:18.511   862   907 D EGL_emulation: app_time_stats: avg=999.82ms min=49.62ms max=2749.01ms count=3
+12-03 14:14:18.723   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:14:18.726   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+--------- beginning of system
+12-03 14:14:18.968   523   576 D ActivityManager: sync unfroze 2937 com.android.chrome for 3
+12-03 14:14:19.804  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:19.805  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623242, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:14:19.805  4031  4031 V Capacitor: callback: 68623242, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7myf4sxkad8","pausa":1512,"pausadoEm":0,"refalar":true}
+12-03 14:14:19.806  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:19.806  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623243, pluginId: SystemBars, methodName: setStyle
+12-03 14:14:19.806  4031  4031 V Capacitor: callback: 68623243, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:14:19.808   523  1751 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4031 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@e54e3decom.wsqm1990.fornow.GuiaService@905719 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-03 14:14:19.809   398  1856 D audioserver: FGS Logger Transaction failed
+12-03 14:14:19.809   398  1856 D audioserver: -129
+12-03 14:14:19.811   398  5591 D audioserver: FGS Logger Transaction failed
+12-03 14:14:19.811   398  5591 D audioserver: -129
+12-03 14:14:19.811   398  1856 D audioserver: FGS Logger Transaction failed
+12-03 14:14:19.811   398  1856 D audioserver: -129
+12-03 14:14:19.815  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:19.822  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:14:19.842  4031  4111 D EGL_emulation: app_time_stats: avg=1504.34ms min=1504.34ms max=1504.34ms count=1
+12-03 14:14:20.022  1660  2085 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:14:20.022  1660  2085 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:14:20.027   862   907 D EGL_emulation: app_time_stats: avg=505.45ms min=49.27ms max=1265.29ms count=3
+12-03 14:14:20.183   862   862 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:14:20.257   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:14:20.258   862   906 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:14:21.528   523  2473 D OomAdjuster: Not killing cached processes
+12-03 14:14:21.545  5668  7114 V NFC     : this device does not have NFC support
+12-03 14:14:21.546  5668  7114 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-03 14:14:21.546  5668  7114 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.546  5668  7114 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:14:21.549  5668  7144 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:7 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.550   523  2473 W ProcessStats: Tracking association SourceState{136e730 com.google.android.gms.persistent/10131 ImpBg #13669} whose proc state 6 is better than process ProcessState{a4e030f com.google.android.gms/10131 pkg=com.google.android.gms} proc state 9 (96 skipped)
+12-03 14:14:21.552  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:7 result: 3 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.556  5668  6965 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.droidguard.DroidGuardGcmTaskService started execution. cause:7 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.563   523  2638 D ActivityManager: sync unfroze 3117 com.google.android.gms.unstable for 6
+12-03 14:14:21.578  5668  7144 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.droidguard.DroidGuardGcmTaskService finished executing. cause:7 result: 1 elapsed_millis: 30 uptime_millis: 30 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.579  3117  3579 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-03 14:14:21.584  5668  7144 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.591   337  7148 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-03 14:14:21.591   337  7149 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:14:21.591   337  7149 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x711168130850
+12-03 14:14:21.591   337  7149 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-03 14:14:21.592   337  7150 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:14:21.592   337  7150 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x711178124270
+12-03 14:14:21.592   337  7150 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-03 14:14:21.593  3117  3471 D TrafficStats: tagSocket(112) with statsTag=0x1803, statsUid=10131
+12-03 14:14:21.615  3117  7145 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-03 14:14:21.615  3117  7145 W libc    : Access denied finding property "service.adb.tls.port"
+12-03 14:14:21.610  3117  3117 W binder:3117_A: type=1400 audit(0.0:49): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 14:14:21.617   337  7151 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-03 14:14:21.618  3117  7145 D TrafficStats: tagSocket(116) with statsTag=0x1809, statsUid=-1
+12-03 14:14:21.614  3117  3117 W binder:3117_A: type=1400 audit(0.0:50): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 14:14:21.624  5668  6089 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-03 14:14:21.626   337  7152 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-03 14:14:21.626   337  7153 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 14:14:21.626   337  7154 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 14:14:21.626   337  7154 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x711178123610
+12-03 14:14:21.626   337  7154 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-03 14:14:21.626   337  7153 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x711168132b50
+12-03 14:14:21.627   337  7153 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-03 14:14:21.628  5668  5976 D TrafficStats: tagSocket(182) with statsTag=0x401, statsUid=10131
+12-03 14:14:21.663   523  2638 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-03 14:14:21.668   862   862 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-03 14:14:21.674   468  7125 D BufferPoolAccessor2.0: bufferpool2 0x79f8e46049f8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 462/470 (recycle/alloc) - 15/936 (fetch/transfer)
+12-03 14:14:21.674   481  7126 D BufferPoolAccessor2.0: bufferpool2 0x795b343fef08 : 4(368640 size) total buffers - 1(92160 size) used buffers - 462/466 (recycle/alloc) - 5/465 (fetch/transfer)
+12-03 14:14:21.677  5668  6089 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-03 14:14:21.677  5668  6089 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-03 14:14:21.677  5668  6089 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	... 6 more
+12-03 14:14:21.677  5668  6089 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 14:14:21.677  5668  6089 W GLSUser : 	... 9 more
+12-03 14:14:21.682  5668  7144 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 108 uptime_millis: 108 exec_start_elapsed_seconds: 239 [CONTEXT service_id=218 ]
+12-03 14:14:21.707   523  2638 D ActivityManager: sync unfroze 3659 com.google.android.rkpdapp for 6
+12-03 14:14:21.710   523   523 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+--------- beginning of kernel
+12-03 14:14:21.886     0     0 I servicemanager: Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-03 14:14:21.715   523  2473 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-03 14:14:21.716   523  2638 I RemoteProvisionSysSvc: Fetching key 10131 for client 105158591
+12-03 14:14:21.717   523  2638 I RegistrationProxy: getKeyAsync operation started with callback 237698700
+12-03 14:14:21.717  3659  3802 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10131, callback: 237985322
+12-03 14:14:21.717  3659  3802 I RkpdRegistrationBinder: Key successfully assigned to client
+12-03 14:14:21.718   523   523 I RemoteProvisionSysSvc: Successfully fetched key for client 105158591
+12-03 14:14:21.726   523  2473 D BiometricService: Sensor ID(4), oemStrength: 15, updatedStrength: 15, modality 8, state: 0, cookie: 0, sensorId 4, hasEnrollments: false cannot participate in Keystore operations
+12-03 14:14:21.726   523  2473 D BiometricService: Sensor ID(0), oemStrength: 15, updatedStrength: 15, modality 2, state: 0, cookie: 0, sensorId 0, hasEnrollments: false cannot participate in Keystore operations
+12-03 14:14:21.730  3117  3117 W IntentService[D: type=1400 audit(0.0:51): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 14:14:21.737  3117  7146 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-03 14:14:21.737  3117  7146 W libc    : Access denied finding property "service.adb.tls.port"
+12-03 14:14:21.734  3117  3117 W IntentService[D: type=1400 audit(0.0:52): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 14:14:21.880  3117  7146 W SystemServiceRegistry: No service published for: persistent_data_block
+12-03 14:14:21.889  3117  7146 D TrafficStats: tagSocket(116) with statsTag=0x1809, statsUid=-1
+12-03 14:14:21.890  3117  7146 D TrafficStats: tagSocket(116) with statsTag=0x1809, statsUid=-1
+12-03 14:14:21.891  3117  7146 D TrafficStats: tagSocket(116) with statsTag=0x1809, statsUid=-1
+12-03 14:14:22.500     0     0 I logd    : logdr: UID=2000 GID=2000 PID=7159 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 14:14:22.331  4031  4031 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:14:22.334  4031  4031 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 68623244, pluginId: ForNow, methodName: guiaState
+12-03 14:14:22.334  4031  4031 V Capacitor: callback: 68623244, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-03 14:14:22.336  4031  4031 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mx7myf4sxkad8","ini":1796307247900,"pausa":1512,"pausadoEm":0,"running":true,"faixa":0,"faixas":4,"ended":false}
+12-03 14:14:22.429  7164  7164 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 14:14:22.429  7164  7164 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 14:14:22.437   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 14:14:22.438  7164  7165 I Gralloc4: mapper 4.x is not supported
+12-03 14:14:22.610     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
