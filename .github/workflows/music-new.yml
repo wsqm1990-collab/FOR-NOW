@@ -33,6 +33,7 @@ jobs:
         run: |
           git add native/midia/musicas native/midia/8d/musicas
           if ! git diff --cached --quiet; then
-            git -c user.name="For Now build" -c user.email="build@users.noreply.github.com" commit -qm "New songs: workout and study"
+            ids=$(python3 -c "import json; print(', '.join(f['id'] + ' (' + f['nome'] + ')' for f in json.load(open('audio/musicas-novas.json', encoding='utf-8'))['faixas']))")
+            git -c user.name="For Now build" -c user.email="build@users.noreply.github.com" commit -qm "New songs: $ids"
             git push -q origin HEAD:proxima-versao
           fi
