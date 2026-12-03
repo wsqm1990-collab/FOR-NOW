@@ -92,11 +92,16 @@ function entender(texto) {
   /* um ruído com cor já é o ruído */
   if (it.quer.some(v => v.startsWith('midia/ruidos/'))) it.tipos = it.tipos.filter(v => v !== 'ruido');
   cada(/\b(174|285|396|417|432|528|639|741|852|963)\s?hz\b|\b(174|285|396|417|432|528|639|741|852|963)\b/, m => { const n = m[1] || m[2]; if (!it.freq.includes(n)) it.freq.push(n); });
+  /* cada palavra que aponta para uma música conta: "rave" serve às duas raves, "Blade" só à ácida */
+  it.vezesMusica = {};
   for (const [re, ids] of PALAVRAS_MUSICA) {
+    let pegou = false;
     cada(re, (m, i) => {
-      const alvo = negado(i) ? it.evitaMusicas : it.musicas;
+      const neg = negado(i), alvo = neg ? it.evitaMusicas : it.musicas;
       for (const id of ids) if (!alvo.includes(id)) alvo.push(id);
+      if (!neg) pegou = true;
     });
+    if (pegou) for (const id of ids) it.vezesMusica[id] = (it.vezesMusica[id] || 0) + 1;
   }
   it.musicas = it.musicas.filter(id => !it.evitaMusicas.includes(id));
   if (QUER_MUSICA.test(s) && !it.semMusica) it.querMusica = true;
@@ -172,7 +177,7 @@ function pontuarMusica(id, obj, it, modo) {
   if (obj === 'relaxar') s += -0.03 * Math.max(0, lra - 13);
   if (obj === 'focar') s += -0.08 * Math.max(0, lra - 8) + (bpm >= 60 && bpm <= 80 ? 0.2 : 0);
   if (modo === 'treino') s += (bpm >= 100 ? 2 : 0) + (f.batida || 0);
-  if (it.musicas.includes(id)) s += 5;
+  if (it.musicas.includes(id)) s += 5 + 2 * Math.max(0, ((it.vezesMusica || {})[id] || 1) - 1);   /* mais palavras para a mesma música, mais certeza */
   if (it.evitaMusicas.includes(id)) s -= 50;
   return s + Math.random() * 0.25;     /* um pouco de variação: o mesmo pedido não dá sempre o mesmo mix */
 }
