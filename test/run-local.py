@@ -632,6 +632,12 @@ async def main():
         p_ = await page.evaluate("() => montarMix('quero dormir sem chuva', {}).camadas.map(c => c.v)")
         check('"without rain" leaves the rain out', p_ and not any(v in ('midia/sons/N01.ogg', 'midia/sons/N06.ogg') for v in p_), p_)
         check('anxious and wanting to sleep makes a sleep mix (the activity decides)', await page.evaluate("montarMix('estou ansioso e quero dormir', {}).obj") == 'dormir')
+        p_ = await page.evaluate("() => { const p = montarMix('quero malhar ouvindo metal', {}); return { c: p.camadas.map(c => c.v), n: notasDo(p) }; }")
+        check('a workout with metal picks the metal + electronic song and brings the research on heavy music', 'midia/musicas/T05.ogg' in p_['c'] and 'musicaPesada' in p_['n'], p_)
+        p_ = await page.evaluate("() => montarMix('treino com rave ácida', {}).camadas.map(c => c.v)")
+        check('a workout with acid rave picks one of the rave songs', any(v in ('midia/musicas/T03.ogg', 'midia/musicas/T04.ogg') for v in p_), p_)
+        p_ = await page.evaluate("() => montarMix('music like the Blade blood rave to train', {}).camadas.map(c => c.v)")
+        check('asking for the Blade rave picks the acid rave', 'midia/musicas/T03.ogg' in p_, p_)
         # the online AI, faked: Claude
         r = await page.evaluate("""async () => {
           LS.set('ia.chave', 'sk-ant-api03-TESTE'); LS.del('ia.modelo');
@@ -704,14 +710,16 @@ async def main():
         await tap(A('iaApagar'), 300)
         check('the key can be deleted', await page.evaluate("IA.chave()") == '')
         # Workout
-        await page.evaluate("(() => { window.__mock.ia = null; S.tela = 'treino'; render(); })()")
+        await page.evaluate("(() => { window.__mock.ia = null; setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()")
         tr_ = await page.locator('section.tela').inner_text()
         check('Workout has duration, rest, sounds grouped by what they are for, and the research', all(x in tr_ for x in ['Duration', 'Rest between sets', 'To focus on the movement', 'To cover gym noise', 'What research says']), tr_[:300])
+        check('Workout offers the acid rave, the industrial rave and metal + electronic, and no funk', all(x in tr_ for x in ['acid rave', 'industrial rave', 'metal + electronic']) and 'funk' not in tr_.lower(), tr_[:700])
+        check('someone who had picked the funk-pop sees the acid rave picked in its place', await page.locator(A('treinoSom', '[data-v="midia/musicas/T03.ogg"]') + '[aria-pressed="true"]').count() == 1)
         await page.screenshot(path=OUT + '/45-treino.png', full_page=True)
         await tap(A('treinoDesc', '[data-v="60"]'), 200)
         await tap(A('treinoComecar'), 500)
         g = achar(await calls(), 'guiaStart')[-1][2]
-        check('the workout starts with the chosen sound and a spoken start', g['passos'][0]['t'].startswith('Workout started') and (g['som'].startswith('iso:') or g['som'].startswith('midia/')), [g['som'], g['passos'][0]['t']])
+        check('the workout starts with the acid rave in place of the funk-pop, then the other workout songs, and a spoken start', g['passos'][0]['t'].startswith('Workout started') and g['som'] == 'midia/musicas/T03.ogg', [g['som'], g.get('sons'), g['passos'][0]['t']])
         await tap(A('treinoDescanso'), 300)
         u = achar(await calls(), 'guiaUpdate', lambda o: 'aviso' in o)[-1][2]['aviso']
         ag = await page.evaluate('Date.now()')

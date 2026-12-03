@@ -31,6 +31,7 @@ const CIENCIA = {
   afinado: ['som', ["Tones tuned to the song's key note blend in instead of sounding out of tune.", 'Tons afinados na nota da música se misturam a ela em vez de soar desafinados.', 'Los tonos afinados en la nota de la música se mezclan con ella en vez de sonar desafinados.'], null],
   musicaTreino: ['boa', ['Music during exercise improved mood and performance and made effort feel lighter, in a review of 139 studies.', 'Música durante o exercício melhorou o ânimo e o desempenho e deixou o esforço mais leve, numa revisão de 139 estudos.', 'La música durante el ejercicio mejoró el ánimo y el rendimiento e hizo el esfuerzo más ligero, en una revisión de 139 estudios.'], 'musicaTreino'],
   focoExterno: ['boa', ['Paying attention to the effect of the movement (the bar going up, the foot pushing the floor), not to your body, improved performance across dozens of studies.', 'Prestar atenção no efeito do movimento (a barra subindo, o pé empurrando o chão), e não no corpo, melhorou o desempenho em dezenas de estudos.', 'Prestar atención al efecto del movimiento (la barra subiendo, el pie empujando el suelo), y no al cuerpo, mejoró el rendimiento en decenas de estudios.'], 'focoExterno'],
+  musicaPesada: ['pouca', ['In people who like heavy music, listening to it after getting angry did not make them angrier: stress fell as much as in silence, and they felt more active and inspired. One small study.', 'Em quem gosta de música pesada, ouvir essa música depois de ficar com raiva não aumentou a raiva: o estresse caiu tanto quanto no silêncio, e a pessoa se sentiu mais ativa e inspirada. Um estudo pequeno.', 'En quienes disfrutan la música pesada, escucharla después de enojarse no aumentó el enojo: el estrés bajó tanto como en silencio, y se sintieron más activos e inspirados. Un estudio pequeño.'], 'musicaPesada'],
   pausas: ['pouca', ['Planned short breaks improved mood in a study with students; another found more tiredness. Adjust the times to your pace.', 'Pausas curtas marcadas melhoraram o ânimo num estudo com estudantes; outro achou mais cansaço. Ajuste os tempos ao seu ritmo.', 'Las pausas cortas planeadas mejoraron el ánimo en un estudio con estudiantes; otro encontró más cansancio. Ajusta los tiempos a tu ritmo.'], 'pausas'],
 };
 /* o que todo mix do assistente diz no fim: som ajuda, não garante */
@@ -48,7 +49,7 @@ const NOME_CURTO = {
   'midia/musicas/R07.ogg': ['Bach', 'Bach', 'Bach'], 'midia/musicas/R08.ogg': ['Satie', 'Satie', 'Satie'],
   'midia/musicas/M03.ogg': ['strings', 'cordas', 'cuerdas'], 'midia/musicas/M04.ogg': ['harp', 'harpa', 'arpa'], 'midia/musicas/M07.ogg': ['Celtic flute', 'flauta celta', 'flauta celta'],
   'midia/musicas/M08.ogg': ['choir', 'coral', 'coro'], 'midia/musicas/M10.ogg': ['guitar', 'violão', 'guitarra'], 'midia/musicas/M11.ogg': ['morning', 'manhã', 'mañana'],
-  'midia/musicas/T01.ogg': ['electronic', 'eletrônica', 'electrónica'], 'midia/musicas/T02.ogg': ['funk-pop', 'funk-pop', 'funk-pop'], 'midia/musicas/E01.ogg': ['lo-fi', 'lo-fi', 'lo-fi'],
+  'midia/musicas/T01.ogg': ['electronic', 'eletrônica', 'electrónica'], 'midia/musicas/T03.ogg': ['acid rave', 'rave ácida', 'rave ácida'], 'midia/musicas/T04.ogg': ['industrial rave', 'rave industrial', 'rave industrial'], 'midia/musicas/T05.ogg': ['metal + electronic', 'metal + eletrônica', 'metal + electrónica'], 'midia/musicas/E01.ogg': ['lo-fi', 'lo-fi', 'lo-fi'],
 };
 const OBJ_PARA = {
   relaxar: ['to relax', 'para relaxar', 'para relajarte'], focar: ['to focus', 'para focar', 'para concentrarte'], acalmar: ['to soothe', 'para acalmar', 'para calmarte'],
@@ -58,7 +59,7 @@ const NOTAS_MUSICAIS = { C: ['C', 'Dó', 'Do'], 'C#': ['D♭', 'Ré bemol', 'Re 
 
 /* as seções Treino e Estudo: os sons de cada uma, em grupos que dizem para que servem */
 const TREINO_SONS = [
-  ['treino_g_energia', ['midia/musicas/T01.ogg', 'midia/musicas/T02.ogg', 'midia/musicas/M11.ogg']],
+  ['treino_g_energia', ['midia/musicas/T03.ogg', 'midia/musicas/T04.ogg', 'midia/musicas/T05.ogg', 'midia/musicas/T01.ogg', 'midia/musicas/M11.ogg']],
   ['treino_g_foco', ['midia/nootropicos/beta18.ogg', 'midia/nootropicos/ruido16.ogg', 'midia/binaural/beta.ogg']],
   ['treino_g_abafar', ['midia/ruidos/marrom.ogg', 'midia/ruidos/rosa.ogg']],
 ];

@@ -26,6 +26,7 @@ const FONTES = {
   binaural: { nome: ['Ingendoh et al., PLOS ONE, 2023 — binaural beats, a systematic review', 'Ingendoh e colaboradores, PLOS ONE, 2023 — batidas binaurais, revisão sistemática', 'Ingendoh y colaboradores, PLOS ONE, 2023 — pulsos binaurales, revisión sistemática'], url: 'https://pubmed.ncbi.nlm.nih.gov/37205669/' },
   musicaTreino: { nome: ['Terry et al., Psychological Bulletin, 2020 — music in exercise and sport (139 studies)', 'Terry e colaboradores, Psychological Bulletin, 2020 — música no exercício e no esporte (139 estudos)', 'Terry y colaboradores, Psychological Bulletin, 2020 — música en el ejercicio y el deporte (139 estudios)'], url: 'https://doi.org/10.1037/bul0000216' },
   focoExterno: { nome: ['Chua et al., Psychological Bulletin, 2021 — where to put your attention when you move', 'Chua e colaboradores, Psychological Bulletin, 2021 — onde pôr a atenção ao se mexer', 'Chua y colaboradores, Psychological Bulletin, 2021 — dónde poner la atención al moverse'], url: 'https://doi.org/10.1037/bul0000335' },
+  musicaPesada: { nome: ['Sharman & Dingle, Frontiers in Human Neuroscience, 2015 — heavy music and anger (39 listeners)', 'Sharman e Dingle, Frontiers in Human Neuroscience, 2015 — música pesada e raiva (39 ouvintes)', 'Sharman y Dingle, Frontiers in Human Neuroscience, 2015 — música pesada e ira (39 oyentes)'], url: 'https://doi.org/10.3389/fnhum.2015.00272' },
   pausas: { nome: ['Biwer et al., British Journal of Educational Psychology, 2023 — Pomodoro breaks', 'Biwer e colaboradores, British Journal of Educational Psychology, 2023 — pausas no estilo Pomodoro', 'Biwer y colaboradores, British Journal of Educational Psychology, 2023 — pausas al estilo Pomodoro'], url: 'https://pubmed.ncbi.nlm.nih.gov/36859717/' },
   ubs: { nome: ['Brazilian Ministry of Health — Anxiety in primary care', 'Ministério da Saúde — Ansiedade na atenção primária', 'Ministerio de Salud de Brasil — Ansiedad en atención primaria'], url: 'https://linhasdecuidado.saude.gov.br/portal/ansiedade/unidade-de-atencao-primaria/' },
 };
@@ -92,7 +93,9 @@ const MUSICAS = [
   ['M11', ['Gentle morning', 'Manhã suave', 'Mañana suave'], 'manha'],
   /* feitas com ElevenLabs para as seções Treino e Estudo */
   ['T01', ['Workout: electronic', 'Treino: eletrônica', 'Entrenamiento: electrónica'], 'treino'],
-  ['T02', ['Workout: funk-pop', 'Treino: funk-pop', 'Entrenamiento: funk-pop'], 'treino'],
+  ['T03', ['Workout: acid rave', 'Treino: rave ácida', 'Entrenamiento: rave ácida'], 'treino'],
+  ['T04', ['Workout: industrial rave', 'Treino: rave industrial', 'Entrenamiento: rave industrial'], 'treino'],
+  ['T05', ['Workout: metal + electronic', 'Treino: metal + eletrônica', 'Entrenamiento: metal + electrónica'], 'treino'],
   ['E01', ['Lo-fi to study', 'Lo-fi para estudar', 'Lo-fi para estudiar'], 'estudo'],
 ];
 const CATEGORIAS = [
@@ -156,8 +159,9 @@ const SUBSTITUI = {
   'midia/musicas/M01.ogg': 'midia/musicas/R01.ogg', 'midia/musicas/M02.ogg': 'midia/musicas/R03.ogg',
   'midia/musicas/M05.ogg': 'midia/musicas/M08.ogg', 'midia/musicas/M06.ogg': 'midia/musicas/R08.ogg',
   'midia/musicas/M09.ogg': 'midia/musicas/R05.ogg',
+  'midia/musicas/T02.ogg': 'midia/musicas/T03.ogg',   /* a funk-pop do Treino saiu (3 Dez 2026) */
 };
-const ID_SUBSTITUI = { M01: 'R01', M02: 'R03', M05: 'M08', M06: 'R08', M09: 'R05' };
+const ID_SUBSTITUI = { M01: 'R01', M02: 'R03', M05: 'M08', M06: 'R08', M09: 'R05', T02: 'T03' };
 const caminhoMusica = id => `midia/musicas/${id}.ogg`;
 /* tudo o que pode tocar ao fundo, com o nome e a categoria */
 const FUNDOS = [...SONS.map(([v, n, c]) => ({ v, n, c })), ...MUSICAS.map(([id, n, c]) => ({ v: caminhoMusica(id), n, c, musica: id }))];
@@ -230,7 +234,9 @@ const PERFIL = {
   'midia/musicas/M10.ogg': [[0.30, 0.55, 0.10, 0.05], ['Gentle guitar, no words, steady pace', 'Violão dedilhado, sem palavras, ritmo constante', 'Guitarra punteada, sin palabras, ritmo constante']],
   'midia/musicas/M11.ogg': [[0.25, 0.65, 0.05, 0.05], ['Light and bright, to start or keep going', 'Leve e clara, para começar ou seguir em frente', 'Ligera y clara, para empezar o seguir adelante']],
   'midia/musicas/T01.ogg': [[0.05, 0.85, 0.05, 0.05], ['Upbeat electronic, about 128 beats a minute, no words: rhythm and energy for a workout.', 'Eletrônica animada, cerca de 128 batidas por minuto, sem letra: ritmo e energia para o treino.', 'Electrónica animada, unos 128 pulsos por minuto, sin letra: ritmo y energía para entrenar.']],
-  'midia/musicas/T02.ogg': [[0.10, 0.80, 0.05, 0.05], ['Cheerful funk-pop, about 115 beats a minute, no words: a steady groove for lifting.', 'Funk-pop alegre, cerca de 115 batidas por minuto, sem letra: um balanço firme para levantar peso.', 'Funk-pop alegre, unos 115 pulsos por minuto, sin letra: un ritmo firme para levantar pesas.']],
+  'midia/musicas/T03.ogg': [[0.05, 0.85, 0.05, 0.05], ['Dark acid techno, about 136 beats a minute, no words: a fast, steady beat for cardio and heavy sets.', 'Techno ácido sombrio, cerca de 136 batidas por minuto, sem letra: batida rápida e firme para cardio e séries pesadas.', 'Techno ácido oscuro, unos 136 pulsos por minuto, sin letra: un ritmo rápido y firme para cardio y series pesadas.']],
+  'midia/musicas/T04.ogg': [[0.05, 0.85, 0.05, 0.05], ['Hard industrial techno, about 140 beats a minute, no words: a hammering beat for intense training.', 'Techno industrial pesado, cerca de 140 batidas por minuto, sem letra: batida martelando para treino intenso.', 'Techno industrial duro, unos 140 pulsos por minuto, sin letra: un ritmo que martillea para entrenar fuerte.']],
+  'midia/musicas/T05.ogg': [[0.05, 0.85, 0.05, 0.05], ['Heavy guitars over an electronic beat, about 125 beats a minute, no words: drive for lifting.', 'Guitarras pesadas sobre batida eletrônica, cerca de 125 batidas por minuto, sem letra: pegada para levantar peso.', 'Guitarras pesadas sobre un ritmo electrónico, unos 125 pulsos por minuto, sin letra: empuje para levantar pesas.']],
   'midia/musicas/E01.ogg': [[0.25, 0.65, 0.05, 0.05], ['Calm lo-fi, about 75 beats a minute, no words: a steady background for studying.', 'Lo-fi calmo, cerca de 75 batidas por minuto, sem letra: um fundo constante para estudar.', 'Lo-fi tranquilo, unos 75 pulsos por minuto, sin letra: un fondo constante para estudiar.']],
 };
 const usoDe = v => {

@@ -125,9 +125,9 @@ CONHECIDO = {
     'R04': ('Eb', 'maior', 'Lento sostenuto'), 'R05': ('E', 'maior', 'Lento'), 'R06': ('E', 'menor', 'Andante'),
     'R07': ('G', 'maior', 'Aria'), 'R08': ('D', 'maior', 'Lent'),
 }
-LENTO = {'M03': 'lento', 'M04': 'lento', 'M07': 'lento', 'M08': 'lento', 'M10': 'lento', 'M11': 'calmo', 'E01': 'calmo', 'T01': 'animado', 'T02': 'animado'}
+LENTO = {'M03': 'lento', 'M04': 'lento', 'M07': 'lento', 'M08': 'lento', 'M10': 'lento', 'M11': 'calmo', 'E01': 'calmo', 'T01': 'animado', 'T03': 'animado', 'T04': 'animado', 'T05': 'animado'}
 # songs made to a tempo: the asked tempo is kept when the measure agrees with it (or with its double or half)
-PEDIDO_BPM = {'T01': 128, 'T02': 115, 'E01': 75}
+PEDIDO_BPM = {'T01': 128, 'T03': 136, 'T04': 140, 'T05': 125, 'E01': 75}
 
 
 def tonica_hz(nota, cents):

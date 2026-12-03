@@ -55,6 +55,7 @@ const Mus = {
   dormir() { this.tocar(prefs().musica.ultima || 'R03', true); },
   /* Treino e Estudo: o mesmo tocador, com passos que falam (foco, pausa…) no tempo exato e o próprio título */
   sessao(v, cfg) {
+    v = SUBSTITUI[v] || v;   /* uma música que saiu do app vira a que ficou no lugar */
     if (v !== 'silencio' && !v.startsWith('mix:') && !disponivel(v)) v = 'silencio';
     const ehMix = v.startsWith('mix:');
     const sons = ehMix || v === 'silencio' ? null : listaDoEstilo(v) || [v];

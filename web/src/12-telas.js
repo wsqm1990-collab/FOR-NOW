@@ -769,10 +769,10 @@ function viewTreino() {
     <p class="sub">${esc(t('workout_intro'))}</p>
     <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('treinoMin', String(p.min), [30, 45, 60, 90].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rest_between'))}</h2>${chips('treinoDesc', String(p.descanso), [60, 90, 120, 180].map(n => [String(n), `${n} s`]))}</div>
-    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', p.som)}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', SUBSTITUI[p.som] || p.som)}</div>
     ${botao('treinoComecar', t('workout_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('workout_assist'), 'discreto', `data-v="${esc(t('workout_ask'))}"`) : ''}
-    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['musicaTreino', 'focoExterno'])}</div>
+    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['musicaTreino', 'focoExterno', 'musicaPesada'])}</div>
   </section>`;
 }
 function viewEstudo() {
@@ -782,7 +782,7 @@ function viewEstudo() {
     <div class="secao"><h2>${esc(t('focus_block'))}</h2>${chips('estudoFoco', String(p.foco), [25, 50].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('break_block'))}</h2>${chips('estudoPausa', String(p.pausa), [5, 10].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rounds'))}</h2>${chips('estudoRodadas', String(p.rodadas), [1, 2, 3, 4].map(n => [String(n), String(n)]))}</div>
-    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', p.som)}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', SUBSTITUI[p.som] || p.som)}</div>
     ${botao('estudoComecar', t('study_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('study_assist'), 'discreto', `data-v="${esc(t('study_ask'))}"`) : ''}
     <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['mascara', 'ruidoFoco', 'pausas'])}</div>

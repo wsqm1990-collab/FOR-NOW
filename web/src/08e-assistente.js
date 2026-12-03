@@ -55,8 +55,11 @@ const PALAVRAS_MUSICA = [
   [/\b(violao|guitar\w*|guitarra|acoustic)\b/, ['M10']],
   [/\b(manha|morning|amanhecer|despertar|acordar|wake\w*|manana)\b/, ['M11']],
   [/\b(lo-?fi)\b/, ['E01']],
-  [/\b(eletronic\w*|electronic\w*|edm|house|techno|dance)\b/, ['T01']],
-  [/\b(funk|groove|pop)\b/, ['T02']],
+  [/\b(eletronic\w*|electronic\w*|eletro|electro|edm|house|techno|tecno|dance|synth\w*|sintetizador\w*)\b/, ['T01', 'T03', 'T04', 'T05']],
+  [/\b(raves?)\b/, ['T03', 'T04']],
+  [/\b(acid|acid[ao]s?|303|blade)\b/, ['T03']],
+  [/\b(industrial)\b/, ['T04', 'T05']],
+  [/\b(metal|metaleir\w*|rock|headbang\w*|guitarras? pesadas?|heavy guitars?)\b/, ['T05']],
 ];
 const SEM_MUSICA = /\b(sem musica|no music|without music|sin musica|nada de musica|so (sons|natureza|ruido|chuva|o mar)|only (nature|noise|sounds|rain)|solo (naturaleza|ruido|sonidos|lluvia))\b/;
 const QUER_MUSICA = /\b(musicas?|music|songs?|cancion\w*|melodi\w*)\b/;
@@ -315,6 +318,7 @@ function notasDo(plano) {
     const v = c.v;
     if (ehMusicaV(v)) {
       if (modo === 'treino') { add('musicaTreino'); add('focoExterno'); }
+      if (v === 'midia/musicas/T05.ogg') add('musicaPesada');
       else if (obj === 'dormir') { add('musicaSono'); add('andamento'); }
       else if (obj === 'acalmar' || obj === 'relaxar') { add('musicaEstresse'); add('andamento'); }
     } else if (v === 'midia/nootropicos/ruido16.ogg') { add('pulso16'); add('ruidoFoco'); }

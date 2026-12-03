@@ -404,14 +404,14 @@ async function main() {
   await click(A('sSair'), 800);
 
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
-  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); S.tela = 'treino'; render(); })()`); await sleep(600);
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()`); await sleep(600);
   await cabe('workout');
   screen('21-workout');
   limparLog();
   await click(A('treinoComecar'), 3000);
   await click(A('treinoDescanso'), 10000);
   const lcw = logcat();
-  check('workout: the new song plays, and "next set" sounds when the rest ends', /som midia\/musicas\/T01\.ogg/.test(lcw) && /aviso em \d+ s/.test(lcw) && /aviso tocou/.test(lcw), (lcw.match(/(som|aviso) [^\n]+/g) || []).slice(0, 8));
+  check('workout: the funk-pop choice now plays the acid rave, then the other workout songs, and "next set" sounds when the rest ends', /som midia\/musicas\/T03\.ogg \(1\/4\)/.test(lcw) && /aviso em \d+ s/.test(lcw) && /aviso tocou/.test(lcw), (lcw.match(/(som|aviso) [^\n]+/g) || []).slice(0, 8));
   screen('22-workout-session');
   await click(A('sSair'), 800);
   // ---- Study: focus blocks with spoken cues, here with the new lo-fi
