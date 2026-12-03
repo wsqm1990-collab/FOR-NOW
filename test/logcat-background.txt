@@ -1,0 +1,5 @@
+--------- beginning of main
+12-03 13:57:36.716  4374  4374 I ForNow  : fala result=0 lang=en-US text=Pick one object in front of you.
+12-03 13:57:41.824  4374  4374 I ForNow  : fala result=0 lang=en-US text=Notice a color or a detail on it.
+12-03 13:57:49.661  4374  4374 I ForNow  : fala result=0 lang=en-US text=Now notice a sound nearby.
+12-03 13:57:57.679  4374  4374 I ForNow  : fala result=0 lang=en-US text=You can just stay with that for a moment.

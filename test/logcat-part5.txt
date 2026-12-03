@@ -1,0 +1,225 @@
+--------- beginning of main
+12-03 13:59:27.157  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:27.159  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808032, pluginId: ForNow, methodName: guiaStart
+12-03 13:59:27.160  4374  4374 V Capacitor: callback: 16808032, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mx7mfjjnx2epk","ini":1796306367155,"voz":true,"som":"silencio","volume":1,"fimFade":3000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"Sinta onde os pés encontram o chão.","s":8,"a":"midia\/voz\/feminina\/1b4ccd8f41d7.ogg","v":0},{"t":"Escolha um objeto à sua frente.","s":5,"a":"midia\/voz\/feminina\/24a51e671516.ogg","v":0},{"t":"Repare numa cor ou num detalhe dele.","s":8,"a":"midia\/voz\/feminina\/011ffd395b74.ogg","v":0},{"t":"Agora perceba um som por perto.","s":8,"a":"midia\/voz\/feminina\/a4ff84f55a26.ogg","v":0},{"t":"Pode ficar só com isso por um momento.","s":14,"a":"midia\/voz\/feminina\/febe6763d441.ogg","v":0}]}
+12-03 13:59:27.161  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:27.161  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808033, pluginId: SystemBars, methodName: setStyle
+12-03 13:59:27.161  4374  4374 V Capacitor: callback: 16808033, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+--------- beginning of system
+12-03 13:59:27.164   521  1999 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<setPendingIntentAllowlistDuration,reason:NotificationManagerService,pendingintent:u0a168:com.wsqm1990.fornow/.AlarmeActivity,reasonCode:NOTIFICATION_SERVICE,duration:30000,callingUid:10168>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:2; bindFromPackage:null: isBindService:false]
+12-03 13:59:27.170  2957  3008 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 13:59:27.171  2957  3008 I GoogleTTSServiceImpl: currentLocale = pt-BR
+12-03 13:59:27.171  2957  3008 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 13:59:27.171  2957  3008 I GoogleTTSServiceImpl: currentLocale = pt-BR
+12-03 13:59:27.172  2957  3008 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 13:59:27.172  2957  3008 I GoogleTTSServiceImpl: For default lang pt-br is name pt-BR-language (pt-br-x-afs-server)
+12-03 13:59:27.172  2957  3008 W RankedDispatcher: The requested voice is not available for this app identifier
+12-03 13:59:27.173  2957  3008 I GoogleTTSServiceImpl: currentLocale = pt-BR
+12-03 13:59:27.173  2957  4853 I VoiceDataDownloader: voicesToFetch pt-br
+12-03 13:59:27.174  2957  4853 I VoiceDataDownloader: fetchVoiceInternal pt-br
+12-03 13:59:27.174  2957  3144 I VoiceDataManager: start to download voice pt-br
+12-03 13:59:27.175  2957  3144 I VoiceDataDownloader: Download of pt-br started.
+12-03 13:59:27.176  2957  3144 I VoiceDataDownloader: Registered slicing strategy for pt-br
+12-03 13:59:27.176  2957  3144 I VoiceDataDownloader: Getting pack name pt-br-x-multi-r42
+12-03 13:59:27.177  2957  3144 I VoiceDataDownloader: Adding pack pt-br-x-multi-r42 to superpack.
+12-03 13:59:27.177  2957  3144 I VoiceDataDownloader: Getting pack name pt-br-x-multi-seanet-r42
+12-03 13:59:27.177  2957  3144 I VoiceDataDownloader: Adding pack pt-br-x-multi-seanet-r42 to superpack.
+12-03 13:59:27.177  2957  3144 I VoiceDataDownloader: Syncing superpack pt-br
+12-03 13:59:27.178  2957  3156 I SP      : Registering pt-br.42, url: null, constraints: *:*:*:*, flags: *, requested: 42, current: -1
+12-03 13:59:27.208  2957  3156 I SP      : Successfully got manifest for pt-br-manifest: manifests:pt-br-42
+12-03 13:59:27.216  2957  3156 I SP      : Syncing pt-br (42) with slices: [{pt-br-x-multi-r42, m:*:*:*}], metadata: false
+12-03 13:59:27.231  2957  3156 I SP      : Requesting download of URL https://dl.google.com/android/tts/v26/pt-br/pt-br-x-multi-r42.zvoice to pt-br-x-multi-r42.zvoice.fetched (constraints: m:b:u:l)
+12-03 13:59:27.238   336  6610 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10148 0}
+12-03 13:59:27.238   336  6612 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-03 13:59:27.238   336  6612 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x794d93436710
+12-03 13:59:27.238   336  6612 I resolv  : doQuery: rcode=0, ancount=4, return value=95
+12-03 13:59:27.238   336  6611 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-03 13:59:27.238   336  6611 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x794e83434790
+12-03 13:59:27.238   336  6611 I resolv  : doQuery: rcode=0, ancount=4, return value=143
+12-03 13:59:27.239  2957  6609 D TrafficStats: tagSocket(83) with statsTag=0xffffffff, statsUid=-1
+12-03 13:59:27.249  2957  6609 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-03 13:59:27.250  5254  5340 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-03 13:59:27.250  2957  6609 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-03 13:59:27.251  2957  6609 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-03 13:59:27.256  2957  6609 D nativeloader: Configuring clns-7 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 13:59:27.259  2957  6609 D nativeloader: Configuring clns-8 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 13:59:27.260  2957  6609 D nativeloader: Configuring clns-9 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 13:59:27.260  2957  6609 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-03 13:59:27.260  2957  6609 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-03 13:59:27.263  2957  6609 D nativeloader: Configuring product-clns-10 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-03 13:59:27.268  2957  6609 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-03 13:59:27.273  2957  6609 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-03 13:59:27.368   521   521 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-03 13:59:27.370  1603  2105 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 13:59:27.370  1603  2105 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 13:59:27.383   835   904 D EGL_emulation: app_time_stats: avg=1408.93ms min=15.66ms max=2802.21ms count=2
+12-03 13:59:27.601   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 13:59:27.610   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 13:59:27.742  4179  4179 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198601 currentTimeMillis: 1796306367742
+12-03 13:59:27.742  4179  4316 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198602 currentTimeMillis: 1796306367742
+12-03 13:59:27.746  4179  6590 I BugleJobs: GenericWorkerQueueAction: Work found
+12-03 13:59:27.749  4179  4316 I BugleJobs: GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+12-03 13:59:27.752  4179  6590 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198612 currentTimeMillis: 1796306367752
+12-03 13:59:27.758   521   604 W ProcessStats: Tracking association SourceState{28e39c3 com.google.android.apps.messaging/10130 ImpBg #12236} whose proc state 6 is better than process ProcessState{bfa3240 android.process.acore/10085 pkg=com.android.providers.contacts (sub)} proc state 8 (40 skipped)
+12-03 13:59:27.775  4179  4179 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198634 currentTimeMillis: 1796306367775
+12-03 13:59:27.775  4179  4316 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198634 currentTimeMillis: 1796306367775
+12-03 13:59:27.779  4179  4708 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-03 13:59:27.779  4179  4708 I BugleDataModel: ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 198639 currentTimeMillis: 1796306367779
+12-03 13:59:27.792  4179  4296 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-03 13:59:27.889  4374  4374 I ForNow  : tts language pt-BR result=1
+12-03 13:59:27.890   521  1999 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4374 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@2006eedcom.wsqm1990.fornow.GuiaService@bbbf904 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-03 13:59:27.891   521  1999 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-03 13:59:27.901  4374  4374 I ForNow  : guia start id=mx7mfjjnx2epk passos=5 som=silencio lista=0 camadas=0 voz=true total=43000
+12-03 13:59:27.909  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:27.913  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:27.913  4374  4374 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-03 13:59:27.923  4374  4398 D EGL_emulation: app_time_stats: avg=628.62ms min=7.24ms max=1303.81ms count=3
+12-03 13:59:27.928  4374  4386 I OpenGLRenderer: Davey! duration=748ms; Flags=0, FrameTimelineVsyncId=10864, IntendedVsync=198035062372, Vsync=198768395676, InputEventId=0, HandleInputStart=198773432809, AnimationStart=198773436856, PerformTraversalsStart=198774159946, DrawStart=198774323100, FrameDeadline=198051729038, FrameInterval=198772845754, FrameStartTime=16666666, SyncQueued=198775703344, SyncStart=198775723051, IssueDrawCommandsStart=198775752246, SwapBuffers=198781725277, FrameCompleted=198783137231, DequeueBufferDuration=5190, QueueBufferDuration=517375, GpuCompleted=198782676281, SwapBuffersCompleted=198783137231, DisplayPresentTime=0, CommandSubmissionCompleted=198781725277, 
+12-03 13:59:27.932   461  3519 D NuPlayerDriver: NuPlayerDriver(0x718fc6695890) created, clientPid(4374)
+12-03 13:59:27.932   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-03 13:59:27.933   461  3519 D MediaPlayerService: OMX service is not available
+12-03 13:59:27.938   461  6622 D GenericSource: FileSource remote
+12-03 13:59:27.954  4374  4374 I ForNow  : clip midia/voz/feminina/1b4ccd8f41d7.ogg
+12-03 13:59:27.958   461  6621 I GenericSource: start
+12-03 13:59:27.963   461  6627 D CCodec  : allocate(c2.android.opus.decoder)
+12-03 13:59:27.965   461  6627 I CCodec  : setting up 'default' as default (vendor) store
+12-03 13:59:27.966   461  6627 I CCodec  : Created component [c2.android.opus.decoder]
+12-03 13:59:27.966   461  6627 D CCodecConfig: read media type: audio/opus
+12-03 13:59:27.967   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 13:59:27.968   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 13:59:27.968   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 13:59:27.968   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 13:59:27.968   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 13:59:27.969   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 13:59:27.969   461  6627 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 13:59:27.969   461  6627 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 13:59:27.969   461  6627 D CCodecConfig: c2 config diff is Dict {
+12-03 13:59:27.969   461  6627 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-03 13:59:27.969   461  6627 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-03 13:59:27.969   461  6627 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 13:59:27.969   461  6627 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-03 13:59:27.969   461  6627 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 13:59:27.969   461  6627 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 13:59:27.969   461  6627 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-03 13:59:27.969   461  6627 D CCodecConfig: }
+12-03 13:59:27.973   461  6627 D MediaCodec: flushMediametrics
+12-03 13:59:27.973   461  6627 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-03 13:59:27.973   461  6627 D CCodecConfig: no c2 equivalents for durationUs
+12-03 13:59:27.973   461  6627 D CCodecConfig: no c2 equivalents for csd-1
+12-03 13:59:27.973   461  6627 D CCodecConfig: no c2 equivalents for csd-2
+12-03 13:59:27.973   461  6627 D CCodecConfig: no c2 equivalents for flags
+12-03 13:59:27.975   461  6627 W Codec2Client: query -- param skipped: index = 1107298332.
+12-03 13:59:27.975   461  6627 D CCodec  : encoding statistics level = 0
+12-03 13:59:27.975   461  6627 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t bitrate = 6000
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t channel-count = 1
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t max-input-size = 5760
+12-03 13:59:27.975   461  6627 D CCodec  :   string mime = "audio/opus"
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t sample-rate = 48000
+12-03 13:59:27.975   461  6627 D CCodec  : }
+12-03 13:59:27.975   461  6627 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t channel-count = 1
+12-03 13:59:27.975   461  6627 D CCodec  :   string mime = "audio/raw"
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t sample-rate = 48000
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t channel-mask = 1
+12-03 13:59:27.975   461  6627 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 13:59:27.975   461  6627 D CCodec  : }
+12-03 13:59:27.975   461  6627 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-03 13:59:27.977   461  6627 I MediaCodec: MediaCodec will operate in async mode
+12-03 13:59:27.977   461  6626 D MediaCodec: keep callback message for reclaim
+12-03 13:59:27.978   461  6627 W Codec2Client: query -- param skipped: index = 1342179345.
+12-03 13:59:27.978   461  6627 W Codec2Client: query -- param skipped: index = 2415921170.
+12-03 13:59:27.978   476  6586 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7cf38d1e15c8 cached: 0/0M, 0/0% in use; allocs: 133, 97% recycled; transfers: 133, 97% unfetched
+12-03 13:59:27.978   461  6627 D CCodecBufferChannel: [c2.android.opus.decoder#435] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+12-03 13:59:27.979   461  6585 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x718f5669b788 cached: 0/0M, 0/0% in use; allocs: 140, 94% recycled; transfers: 272, 97% unfetched
+12-03 13:59:27.979   461  6627 I CCodecBufferChannel: [c2.android.opus.decoder#435] Created output block pool with allocatorID 16 => poolID 30 - OK
+12-03 13:59:27.979   461  6627 D CCodecBufferChannel: [c2.android.opus.decoder#435] Configured output block pool ids 30 => OK
+12-03 13:59:27.980   476  6628 D SimpleC2Component: Using output block pool with poolID 30 => got 30 - 0
+12-03 13:59:27.981   476  6628 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 1 channels
+12-03 13:59:27.986   397  6337 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-03 13:59:27.987   397  6337 D AF::TrackHandle: OpPlayAudio: track:67 usage:1 not muted
+12-03 13:59:27.990   397  6337 D audioserver: FGS Logger Transaction failed
+12-03 13:59:27.990   397  6337 D audioserver: -129
+12-03 13:59:27.992   461  6625 D AudioTrack: getTimestamp_l(27): device stall time corrected using current time 198852245449
+12-03 13:59:28.059   397   500 D AudioFlinger: mixer(0x7a7fe8fdd930) throttle end: throttle time(33)
+12-03 13:59:28.102  1603  2105 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 13:59:28.102  1603  2105 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 13:59:28.104  2957  3156 I SP      : Sync for pt-br succeeded in 892 ms: {added: [pt-br-x-multi-r42], metadata: false
+12-03 13:59:28.111  2957  3156 I SP      : GC for 'pt-br' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-03 13:59:28.111  2957  3144 I VoiceDataDownloader: Superpack download completed.
+12-03 13:59:28.111  2957  3144 I VoiceDataDownloader: Download pt-br Success true
+12-03 13:59:28.111  2957  3144 I VoiceDataManager: Downloaded voice pt-br
+12-03 13:59:28.116  2957  3144 I VoiceDataDownloader: getAvailableVoicesInfo en-us
+12-03 13:59:28.116  2957  3144 I VoiceDataDownloader: getAvailableVoicesInfo pt-br
+12-03 13:59:28.116  2957  3144 I VoiceGenerator: Cache cleared
+12-03 13:59:28.328   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 13:59:28.329   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 13:59:28.574   336   366 I netd    : tetherGetStats() -> {[]} <0.37ms>
+12-03 13:59:28.577   336   366 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-03 13:59:28.578   336   366 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.38ms>
+12-03 13:59:28.579   336   366 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.36ms>
+12-03 13:59:28.581   336   366 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.48ms>
+12-03 13:59:28.582   336   366 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.49ms>
+12-03 13:59:28.583   521   834 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=14, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3419873 ] accessLevel:3
+12-03 13:59:28.584   521   757 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:521/1000(android) for DataUsageRequest [ requestId=15, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3416640 ] accessLevel:3
+12-03 13:59:28.602   336   366 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-03 13:59:30.386   461  6627 D CCodecBufferChannel: [c2.android.opus.decoder#435] buffers after EOS ignored (0 us)
+12-03 13:59:30.386   461  6627 D CCodecBufferChannel: [c2.android.opus.decoder#435] buffers after EOS ignored (0 us)
+12-03 13:59:30.387   461  6625 D AudioTrack: stop(27): called with 137928 frames delivered
+12-03 13:59:30.851   336   366 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.06ms>
+12-03 13:59:30.851   336   366 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-03 13:59:30.851   336   366 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+12-03 13:59:30.852   336   366 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-03 13:59:30.888   461  3519 D NuPlayerDriver: stop(0x718fc6695890)
+12-03 13:59:30.888  4374  4374 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-03 13:59:30.888  4374  4374 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-03 13:59:30.889   461   494 D NuPlayerDriver: reset(0x718fc6695890) at state 8
+12-03 13:59:30.890   461  6627 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 13:59:30.890   476   493 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 13:59:30.890   476   493 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-03 13:59:30.891   461  6626 D MediaCodec: flushMediametrics
+12-03 13:59:30.892   461  6621 D NuPlayerDriver: notifyResetComplete(0x718fc6695890)
+12-03 13:59:30.892   461   494 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-03 13:59:30.892  4374  4374 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 13:59:30.893  4374  4374 W MediaPlayer: mediaplayer went away with unhandled events
+12-03 13:59:30.938   397   500 D audioserver: FGS Logger Transaction failed
+12-03 13:59:30.938   397   500 D audioserver: -129
+12-03 13:59:30.950   397   500 D audioserver: FGS Logger Transaction failed
+12-03 13:59:30.950   397   500 D audioserver: -129
+12-03 13:59:31.570   521   540 D OomAdjuster: Not killing cached processes
+12-03 13:59:32.979   476   833 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-03 13:59:33.805   342  4895 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 3036608
+12-03 13:59:33.979   461  4883 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+--------- beginning of kernel
+12-03 13:59:34.376     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6631 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 13:59:34.185  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:34.187  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808034, pluginId: ForNow, methodName: guiaStop
+12-03 13:59:34.187  4374  4374 V Capacitor: callback: 16808034, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mx7mfjjnx2epk"}
+12-03 13:59:34.190  4374  4374 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-03 13:59:34.191  4374  4374 I ForNow  : guia finish complete=false by=app id=mx7mfjjnx2epk
+12-03 13:59:34.191   521   598 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4374 clientId=android.media.AudioManager@2006eedcom.wsqm1990.fornow.GuiaService@bbbf904
+12-03 13:59:34.195  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:34.196  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808035, pluginId: ForNow, methodName: brilho
+12-03 13:59:34.197  4374  4374 V Capacitor: callback: 16808035, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-03 13:59:34.198  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:34.199  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808036, pluginId: SystemBars, methodName: setStyle
+12-03 13:59:34.199  4374  4374 V Capacitor: callback: 16808036, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 13:59:34.200  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mx7mfjjnx2epk","ini":1796306367155,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1796306374187,"complete":false}
+12-03 13:59:34.202  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:34.207  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:34.208  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:34.216   835   904 D EGL_emulation: app_time_stats: avg=975.82ms min=7.38ms max=5851.12ms count=7
+12-03 13:59:34.242  4374  4398 D EGL_emulation: app_time_stats: avg=6318.88ms min=6318.88ms max=6318.88ms count=1
+12-03 13:59:35.005  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:35.006  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808037, pluginId: SystemBars, methodName: setStyle
+12-03 13:59:35.006  4374  4374 V Capacitor: callback: 16808037, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 13:59:35.008  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 13:59:35.130  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 13:59:35.133  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808038, pluginId: ForNow, methodName: ouvintes
+12-03 13:59:35.133  4374  4374 V Capacitor: callback: 16808038, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-03 13:59:35.135  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-03 13:59:35.670  6636  6636 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 13:59:35.670  6636  6636 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 13:59:35.676   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 13:59:35.676  6636  6637 I Gralloc4: mapper 4.x is not supported
+12-03 13:59:35.872     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

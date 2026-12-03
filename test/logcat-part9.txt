@@ -1,0 +1,91 @@
+--------- beginning of main
+12-03 14:00:06.414  4374  4398 D EGL_emulation: app_time_stats: avg=1939.28ms min=895.11ms max=2983.45ms count=2
+12-03 14:00:07.123   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 14:00:07.187  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:07.189  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808065, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:00:07.190  4374  4374 V Capacitor: callback: 16808065, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7mg8rvyqmbm","som":"midia\/musicas\/R08.ogg","camadas":[{"sons":["midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg"],"vol":1},{"sons":["midia\/sons\/N06.ogg"],"vol":0.45},{"sons":["tom:528:528:0.03842:0"],"vol":0.3}]}
+12-03 14:00:07.190  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:07.191  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808066, pluginId: SystemBars, methodName: setStyle
+12-03 14:00:07.192  4374  4374 V Capacitor: callback: 16808066, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:00:07.195   397   410 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-03 14:00:07.195   397   410 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-03 14:00:07.196   397   410 D AF::TrackHandle: OpPlayAudio: track:75 usage:1 not muted
+12-03 14:00:07.201   397   410 D audioserver: FGS Logger Transaction failed
+12-03 14:00:07.201   397   410 D audioserver: -129
+12-03 14:00:07.202  4374  4374 I ForNow  : som tom:528:528:0.03842:0 (1/1)
+12-03 14:00:07.202  4374  4374 I ForNow  : mix 3 camadas
+12-03 14:00:07.206  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:07.218  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:07.410  1603  2105 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:00:07.410  1603  2105 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:00:07.431   835   904 D EGL_emulation: app_time_stats: avg=1332.39ms min=49.59ms max=3766.38ms count=3
+12-03 14:00:07.643   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:07.644   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:07.822  1684  2400 I WorkerManager: dispose()
+12-03 14:00:07.822  1684  2400 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-03 14:00:08.550   461  6765 D BufferPoolAccessor2.0: bufferpool2 0x718f566a62a8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 283/291 (recycle/alloc) - 8/578 (fetch/transfer)
+12-03 14:00:08.551   476  6766 D BufferPoolAccessor2.0: bufferpool2 0x7cf38d1e15c8 : 4(368640 size) total buffers - 1(92160 size) used buffers - 283/287 (recycle/alloc) - 4/286 (fetch/transfer)
+12-03 14:00:08.983   461  4883 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-03 14:00:08.988   476   833 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+--------- beginning of system
+12-03 14:00:10.006   521   604 D OomAdjuster: Not killing cached processes
+12-03 14:00:10.048   521   611 D ActivityManager: freezing 5266 com.google.android.settings.intelligence
+12-03 14:00:10.199  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:10.200  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808067, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:00:10.200  4374  4374 V Capacitor: callback: 16808067, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7mg8rvyqmbm","pausadoEm":1796306410197}
+12-03 14:00:10.201  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:10.201  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808068, pluginId: SystemBars, methodName: setStyle
+12-03 14:00:10.202  4374  4374 V Capacitor: callback: 16808068, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:00:10.203   461  3519 D NuPlayerDriver: pause(0x718fc66a13d0)
+12-03 14:00:10.204   461  3519 D NuPlayerDriver: pause(0x718fc669dbd0)
+12-03 14:00:10.207  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:10.209  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:10.237  4374  4398 D EGL_emulation: app_time_stats: avg=1911.42ms min=830.01ms max=2992.83ms count=2
+12-03 14:00:10.291   461  6749 D BufferPoolAccessor2.0: bufferpool2 0x718f566a3da8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 530/542 (recycle/alloc) - 16/1080 (fetch/transfer)
+12-03 14:00:10.292   476  6750 D BufferPoolAccessor2.0: bufferpool2 0x7cf38d1e2a98 : 4(368640 size) total buffers - 1(92160 size) used buffers - 533/538 (recycle/alloc) - 6/537 (fetch/transfer)
+12-03 14:00:10.357   397   500 D audioserver: FGS Logger Transaction failed
+12-03 14:00:10.358   397   500 D audioserver: -129
+12-03 14:00:10.358   397   500 D audioserver: FGS Logger Transaction failed
+12-03 14:00:10.358   397   500 D audioserver: -129
+12-03 14:00:10.358   397   500 D audioserver: FGS Logger Transaction failed
+12-03 14:00:10.358   397   500 D audioserver: -129
+12-03 14:00:10.404   461  6763 D AudioTrack: getTimestamp_l(34): device stall time corrected using current time 241263661134
+12-03 14:00:10.409  1603  2105 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:00:10.409  1603  2105 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:00:10.431   835   904 D EGL_emulation: app_time_stats: avg=999.93ms min=49.20ms max=2749.97ms count=3
+12-03 14:00:10.644   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:10.644   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:11.707  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:11.708  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808069, pluginId: ForNow, methodName: guiaUpdate
+12-03 14:00:11.708  4374  4374 V Capacitor: callback: 16808069, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mx7mg8rvyqmbm","pausa":1508,"pausadoEm":0,"refalar":true}
+12-03 14:00:11.709  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:11.710  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808070, pluginId: SystemBars, methodName: setStyle
+12-03 14:00:11.710  4374  4374 V Capacitor: callback: 16808070, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-03 14:00:11.711   521  1811 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4374 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@2006eedcom.wsqm1990.fornow.GuiaService@bbbf904 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-03 14:00:11.713   397   410 D audioserver: FGS Logger Transaction failed
+12-03 14:00:11.713   397   410 D audioserver: -129
+12-03 14:00:11.719   397   410 D audioserver: FGS Logger Transaction failed
+12-03 14:00:11.719   397   410 D audioserver: -129
+12-03 14:00:11.719   397   595 D audioserver: FGS Logger Transaction failed
+12-03 14:00:11.719   397   595 D audioserver: -129
+12-03 14:00:11.723  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:11.734  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-03 14:00:11.752  4374  4398 D EGL_emulation: app_time_stats: avg=1515.04ms min=1515.04ms max=1515.04ms count=1
+12-03 14:00:11.924  1603  2105 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-03 14:00:11.924  1603  2105 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-03 14:00:11.930   835   904 D EGL_emulation: app_time_stats: avg=499.92ms min=50.37ms max=1249.23ms count=3
+12-03 14:00:12.143   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:12.144   835   900 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-03 14:00:13.573   461  6765 D BufferPoolAccessor2.0: bufferpool2 0x718f566a62a8 : 8(46080 size) total buffers - 5(28800 size) used buffers - 459/467 (recycle/alloc) - 15/930 (fetch/transfer)
+12-03 14:00:13.574   476  6766 D BufferPoolAccessor2.0: bufferpool2 0x7cf38d1e15c8 : 4(368640 size) total buffers - 1(92160 size) used buffers - 459/463 (recycle/alloc) - 6/462 (fetch/transfer)
+--------- beginning of kernel
+12-03 14:00:14.425     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6786 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 14:00:14.232  4374  4374 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-03 14:00:14.233  4374  4374 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 16808071, pluginId: ForNow, methodName: guiaState
+12-03 14:00:14.233  4374  4374 V Capacitor: callback: 16808071, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-03 14:00:14.235  4374  4374 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mx7mg8rvyqmbm","ini":1796306399851,"pausa":1508,"pausadoEm":0,"running":true,"faixa":0,"faixas":4,"ended":false}
+12-03 14:00:14.306  6791  6791 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-03 14:00:14.306  6791  6791 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-03 14:00:14.311   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 14:00:14.311  6791  6792 I Gralloc4: mapper 4.x is not supported
+12-03 14:00:14.508     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
