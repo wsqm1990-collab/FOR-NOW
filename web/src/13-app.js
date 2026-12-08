@@ -12,14 +12,14 @@ const ACT = {
   estudo: () => { S.tela = 'estudo'; render(); },
   treinoMin: el => { setPref('treino.min', Number(el.dataset.v)); render(); },
   treinoDesc: el => { setPref('treino.descanso', Number(el.dataset.v)); render(); },
-  treinoSom: el => { setPref('treino.som', el.dataset.v); render(); ouvirSom(el.dataset.v); },
+  treinoSom: el => { if (Secao.alternar('treino', el.dataset.v)) { render(); if (!Secao.ouvindo('treino')) ouvirSom(Secao.tem('treino', el.dataset.v) ? el.dataset.v : 'silencio'); } },
   treinoComecar: () => { ouvirSom('silencio'); Treino.comecar(); },
   treinoDescanso: () => Treino.descanso(),
   treinoDescansoCancelar: () => Treino.cancelar(),
   estudoFoco: el => { setPref('estudo.foco', Number(el.dataset.v)); render(); },
   estudoPausa: el => { setPref('estudo.pausa', Number(el.dataset.v)); render(); },
   estudoRodadas: el => { setPref('estudo.rodadas', Number(el.dataset.v)); render(); },
-  estudoSom: el => { setPref('estudo.som', el.dataset.v); render(); ouvirSom(el.dataset.v); },
+  estudoSom: el => { if (Secao.alternar('estudo', el.dataset.v)) { render(); if (!Secao.ouvindo('estudo')) ouvirSom(Secao.tem('estudo', el.dataset.v) ? el.dataset.v : 'silencio'); } },
   estudoComecar: () => { ouvirSom('silencio'); Estudo.comecar(); },
   /* o assistente de mix */
   assistAbrir: el => {
@@ -82,6 +82,29 @@ const ACT = {
   /* o som de fundo: abre a lista (na sessão, troca ao vivo) */
   sSom: () => { const g = Guia.g; if (g) folhaSons(Sessao.modo || 'pico', g.som); },
   abrirSons: el => folhaSons(el.dataset.m, prefs().som[el.dataset.m]),
+  /* as camadas de uma parte */
+  camAdd: el => folhaCamada(el.dataset.m),
+  camEscolher: el => {
+    const m = el.dataset.m, v = el.dataset.v;
+    if (!Secao.alternar(m, v)) return;
+    folhaCamada(m);
+    if (!Secao.ouvindo(m)) ouvirSom(Secao.tem(m, v) ? v : 'silencio');
+  },
+  camAddVoltar: () => folhaCamada(S.folhaCam),
+  camFechar: () => {
+    const m = S.folhaCam;
+    S.folhaCam = null;
+    if (Nat.on && !Secao.ouvindo()) Nat.safe('previaParar');
+    if (S.folhaCamadas === m) abrirCamadasFolha(m);
+    else { fecharFolha(); render(); }
+  },
+  camFolha: el => abrirCamadasFolha(el.dataset.m),
+  camFolhaFechar: () => { S.folhaCamadas = null; S.folhaCam = null; Secao.parar(); fecharFolha(); render(); },
+  camTirar: el => { Secao.tirar(el.dataset.m, el.dataset.v); redesenharCamadas(el.dataset.m); },
+  camOuvir: el => { const m = el.dataset.m; if (Secao.ouvindo(m)) Secao.parar(); else Secao.ouvir(m); redesenharCamadas(m); },
+  camRec: el => { Secao.aplicarRecomendado(el.dataset.m); redesenharCamadas(el.dataset.m); aviso(t('layers_rec_done')); },
+  sobreSom: el => folhaSobre(el.dataset.v),
+  sobreResp: el => folhaSobreResp(el.dataset.v),
   escolherSom: el => {
     const m = el.dataset.m, v = el.dataset.v;
     if (m && m !== 'musica') setPref('som.' + m, v);
@@ -433,6 +456,11 @@ async function iniciar() {
     if (!el) return;
     if (el.dataset.in === 'mixVol') { Mix.volume(el.dataset.v, Number(el.value) / 100); atualizarMixUso(); }
     else if (el.dataset.in === 'extraVol') extraVolume(el.dataset.v, Number(el.value) / 100);
+    else if (el.dataset.in === 'camVol') {
+      Secao.volume(el.dataset.m, el.dataset.v, Number(el.value) / 100);
+      const r = el.nextElementSibling;
+      if (r && r.dataset.rec) r.classList.toggle('igual', Math.abs(Number(r.dataset.rec) - Number(el.value)) <= 5);
+    }
     else if (el.dataset.in === 'mixNome' && Mix.edit) Mix.edit.nome = el.value;
   });
   render();

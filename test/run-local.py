@@ -755,7 +755,8 @@ async def main():
         g = achar(await calls(), 'guiaStart')[-1][2]
         ps = [(x['t'], x['s']) for x in g['passos']]
         check('study: focus, break, focus again and the end, with exact times and spoken cues', [x[1] for x in ps] == [1500, 300, 1500, 6] and ps[0][0] == 'Time to focus: 25 minutes.' and ps[1][0].startswith('Break: 5 minutes') and ps[2][0] == 'Back to focus: 25 minutes.', ps)
-        check('study plays the chosen stream', g['som'] == 'midia/sons/N04.ogg', g['som'])
+        sons_estudo = [x for c in (g.get('camadas') or []) for x in c['sons']]
+        check('study plays its layers: the default rain on the tent plus the stream that was tapped', any('N04' in x for x in sons_estudo) and any('N06' in x for x in sons_estudo), g.get('camadas'))
         fase = await page.locator('#mus-fase').inner_text()
         check('the screen says which block it is and how long is left', fase.startswith('Focus 1 of 2') and '25 min left' in fase, fase)
         await page.screenshot(path=OUT + '/48-estudo-sessao.png', full_page=True)
@@ -765,6 +766,53 @@ async def main():
         await page.evaluate("(() => { setPref('musica.fundos', []); setPref('musica.fundo', { v: 'midia/sons/N01.ogg', vol: 0.4 }); })()")
         check('the old single sound underneath becomes the first layer', await page.evaluate("JSON.stringify(fundosSalvos())") == '[{"v":"midia/sons/N01.ogg","vol":0.4}]', await page.evaluate("JSON.stringify(fundosSalvos())"))
         await page.evaluate("(() => { setPref('musica.fundo', null); setPref('musica.fundos', []); })()")
+
+        # ---- layers in a part of the app (Nap): add, see what each is for, recommended volumes
+        await page.evaluate("(() => { S.tela = 'cochilo'; render(); })()")
+        await page.wait_for_timeout(300)
+        check('Nap shows its layers block, empty (silence) at first', await page.locator('#camadas-cochilo').count() == 1 and await page.locator('#camadas-cochilo .camada.vazia').count() == 1)
+        await tap(A('camAdd', '[data-m="cochilo"]'), 300)
+        folha = await page.locator('#folha').inner_text()
+        check('the add sheet lists sounds by type, each saying what it is for, with the good ones for sleep marked', 'Nature, recorded live' in folha and 'Noise' in folha and 'good here' in folha and 'Slow your breathing down and relax.' in folha, folha[:300])
+        await page.screenshot(path=OUT + '/49-camadas-escolher.png', full_page=True)
+        await tap(A('camEscolher', '[data-v="midia/sons/N02.ogg"]'), 200)
+        await tap(A('camEscolher', '[data-v="midia/ruidos/marrom.ogg"]'), 200)
+        check('a tap adds a layer and marks it in the sheet', await page.locator(A('camEscolher', '[data-v="midia/sons/N02.ogg"]') + '[aria-pressed="true"]').count() == 1)
+        await tap(A('sobreSom', '[data-v="midia/ruidos/marrom.ogg"]'), 300)
+        sob = await page.locator('#folha').inner_text()
+        check('the ⓘ sheet says what it is for, why it works and what the research says, with how strong the evidence is', "What it's for" in sob and 'Why it works' in sob and 'What the research says' in sob and 'Brown noise has more lows' in sob and await page.locator('#folha .nota-ciencia .nivel').count() >= 2, sob[:300])
+        await page.screenshot(path=OUT + '/50-sobre-som.png', full_page=True)
+        await tap(A('camAddVoltar'), 200)
+        await tap(A('camFechar'), 300)
+        cam = await page.evaluate("Secao.camadas('cochilo')")
+        check('Nap now keeps two layers of its own (sea and brown noise), saved only for Nap', [c['v'] for c in cam] == ['midia/sons/N02.ogg', 'midia/ruidos/marrom.ogg'] and await page.evaluate("prefs().som.cochilo") == 'mix:sec-cochilo', cam)
+        check('the hidden Nap mix is not listed among the saved mixes', await page.evaluate("fundosPorUso().every(([, l]) => l.every(x => !String(x.v).startsWith('mix:sec-')))"))
+        check('each layer has its own volume and a recommended volume with the reason', await page.locator('#camadas-cochilo input[data-in="camVol"]').count() == 2 and await page.locator('#camadas-cochilo .recomendado').count() == 2, await page.locator('#camadas-cochilo').inner_text())
+        await page.screenshot(path=OUT + '/51-camadas-cochilo.png', full_page=True)
+        rec = await page.evaluate("Secao.recomendado('cochilo').camadas.map(c => [c.v, c.vol, c.eq || null])")
+        await tap(A('camRec', '[data-m="cochilo"]'), 300)
+        cam = await page.evaluate("Secao.camadas('cochilo').map(c => [c.v, c.vol, c.eq || null])")
+        check('“Use recommended volumes” sets each layer as the science-based recommendation for sleep (second layer below the first, highs softened)',
+              [x[0] for x in cam] == [x[0] for x in rec] and all(abs(a[1] - b[1]) < 0.011 for a, b in zip(cam, rec)) and cam[1][1] < cam[0][1] and any(x[2] and x[2][2] < 0 for x in cam), [cam, rec])
+        await page.evaluate("(() => { const r = document.querySelector('#camadas-cochilo input[data-in=\"camVol\"]'); r.value = '30'; r.dispatchEvent(new Event('input', { bubbles: true })); })()")
+        check('moving a slider changes only that layer, right away', abs(await page.evaluate("Secao.camadas('cochilo')[0].vol") - 0.3) < 0.001)
+        await tap(A('camTirar', '[data-v="midia/ruidos/marrom.ogg"]'), 300)
+        check('✕ takes a layer out', [c['v'] for c in await page.evaluate("Secao.camadas('cochilo')")] == ['midia/sons/N02.ogg'])
+        # Settings: Spike and Night have no screen of their own, so their layers open in a sheet
+        await page.evaluate("(() => { S.tela = 'ajustes'; render(); })()")
+        await tap(A('camFolha', '[data-m="pico"]'), 300)
+        check('Settings opens the layers of Spike in a sheet', await page.locator('#folha #camadas-pico').count() == 1)
+        await tap(A('camFolhaFechar'), 200)
+        # Breathing: each exercise says what it is for, and ⓘ says why it works
+        await page.evaluate("(() => { S.tela = 'respirar'; render(); })()")
+        rtxt = await page.locator('section').first.inner_text()
+        check('each breathing exercise says what it is for', 'Ease stress in a few minutes.' in rtxt and 'Slow down before sleep.' in rtxt, rtxt[:300])
+        await tap(A('sobreResp', '[data-v="suspiro"]'), 300)
+        st = await page.locator('#folha').inner_text()
+        check('ⓘ on the double sigh says why it works, with the one-month study and how strong it is', 'Why it works' in st and 'one-month' in st and await page.locator('#folha .nota-ciencia').count() >= 1, st[:300])
+        await page.screenshot(path=OUT + '/52-sobre-respiracao.png', full_page=True)
+        await page.evaluate("fecharFolha()")
+        await page.evaluate("(() => { setPref('som.cochilo', 'silencio'); S.tela = 'inicio'; render(); })()")
 
         # ---- a phone set to Portuguese is offered the app in Portuguese, once, in Portuguese
         await page.evaluate("(() => { Object.defineProperty(navigator, 'languages', { configurable: true, get: () => ['pt-BR', 'en'] }); LS.set('idiomaSugerido', false); S.tela = 'inicio'; render(); })()")

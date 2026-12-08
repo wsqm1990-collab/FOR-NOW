@@ -125,3 +125,100 @@ const Mix = {
     this.edit = null;
   },
 };
+
+/* ---------- as camadas de cada parte do app ----------
+   Cada parte (Pico, Paz, Cochilo, Madrugada, Respiração, Treino, Estudo) junta até 5 sons, cada um
+   no seu volume, e eles valem só para aquela parte. Ficam guardados como um mix escondido
+   ("sec-<parte>", que não aparece na lista de mixes), então toda sessão já sabe tocá-los. Um som
+   sozinho escolhido antes vira a primeira camada. O volume recomendado vem do mesmo cálculo do
+   assistente: o nível medido de cada arquivo e o objetivo daquela parte. */
+const SECOES = ['pico', 'paz', 'cochilo', 'madrugada', 'respirar', 'treino', 'estudo'];
+const OBJ_SECAO = { pico: 'acalmar', paz: 'relaxar', cochilo: 'dormir', madrugada: 'dormir', respirar: 'acalmar', treino: 'focar', estudo: 'focar' };
+const MAX_CAMADAS = 5;
+const volCamada = v => (v.startsWith('midia/musicas/') ? 0.85 : v.startsWith('midia/binaural/') ? 0.35 : ehTom(v) ? 0.3 : 0.5);
+const Secao = {
+  previa: null,
+  timer: null,
+  ultimo: 0,
+  somDe(m) { const p = prefs(); return (m === 'treino' || m === 'estudo' ? p[m].som : p.som[m]) || 'silencio'; },
+  definir(m, v) { if (m === 'treino' || m === 'estudo') setPref(m + '.som', v); else setPref('som.' + m, v); },
+  camadas(m) {
+    const s = SUBSTITUI[this.somDe(m)] || this.somDe(m);
+    if (!s || s === 'silencio') return [];
+    if (s.startsWith('mix:')) { const x = Mix.de(s); return x ? JSON.parse(JSON.stringify(x.camadas)) : []; }
+    return existeSom(s) ? [{ v: s, vol: volCamada(s) }] : [];
+  },
+  salvar(m, camadas) {
+    const outros = (LS.get('mixes', []) || []).filter(x => x.id !== 'sec-' + m);
+    const cs = camadas.filter(c => c && c.v && c.v !== 'silencio').slice(0, MAX_CAMADAS).map(c => {
+      const x = { v: c.v, vol: Math.round(Math.max(0.05, Math.min(1, c.vol)) * 100) / 100 };
+      if (c.eq && c.eq.some(Boolean)) x.eq = c.eq;
+      if (c.hz) x.hz = c.hz;
+      if (c.so) x.so = true;
+      return x;
+    });
+    if (!cs.length) { LS.set('mixes', outros); this.definir(m, 'silencio'); return cs; }
+    outros.push({ id: 'sec-' + m, nome: cs.map(c => nomeSom(c.v)).join(' + ').slice(0, 60), camadas: cs, uso: OBJ_SECAO[m], cat: OBJ_SECAO[m], secao: m });
+    LS.set('mixes', outros);
+    this.definir(m, 'mix:sec-' + m);
+    return cs;
+  },
+  tem(m, v) { return this.camadas(m).some(c => c.v === v); },
+  /* tocar num som: entra (no volume do tipo dele) ou sai; uma música de cada vez */
+  alternar(m, v) {
+    let l = this.camadas(m);
+    if (v === 'silencio') l = [];
+    else if (l.some(c => c.v === v)) l = l.filter(c => c.v !== v);
+    else {
+      if (v.startsWith('midia/musicas/')) l = l.filter(c => !c.v.startsWith('midia/musicas/'));
+      if (l.length >= MAX_CAMADAS) { aviso(t('layers_max', { n: MAX_CAMADAS })); return false; }
+      l.push({ v, vol: volCamada(v) });
+    }
+    this.salvar(m, l);
+    this.mudou(m);
+    return true;
+  },
+  volume(m, v, vol) {
+    const l = this.camadas(m), c = l.find(x => x.v === v);
+    if (!c) return;
+    c.vol = vol;
+    this.salvar(m, l);
+    this.mudou(m);
+  },
+  tirar(m, v) { this.salvar(m, this.camadas(m).filter(c => c.v !== v)); this.mudou(m); },
+  /* o recomendado para o objetivo desta parte: volume (pelo nível medido) e equalização de cada camada */
+  recomendado(m, camadas = this.camadas(m)) {
+    if (!camadas.length) return null;
+    const musica = (camadas.find(c => c.v.startsWith('midia/musicas/')) || {}).v || null;
+    const fundos = camadas.filter(c => !c.v.startsWith('midia/musicas/') && !ehTomV(c.v)).map(c => c.v);
+    const tons = camadas.filter(c => ehTomV(c.v)).map(c => c.v);
+    return montarCamadas({ obj: OBJ_SECAO[m], modo: m === 'treino' || m === 'estudo' ? m : null, fone: true, musica, fundos, tons });
+  },
+  aplicarRecomendado(m) {
+    const p = this.recomendado(m);
+    if (!p) return;
+    this.salvar(m, p.camadas);
+    this.mudou(m);
+  },
+  /* ouvir enquanto monta: fora de uma sessão, até sair da tela */
+  podeOuvir() { return temMidia() && !Sessao.ativa; },
+  ouvindo(m) { return !!(Guia.g && Guia.g.tipo === 'secPrevia') && (!m || this.previa === m); },
+  ouvir(m) {
+    const l = this.camadas(m);
+    if (!this.podeOuvir() || !l.length) return;
+    this.previa = m;
+    this.tela = S.tela;
+    Guia.iniciar({ tec: 'mix', tipo: 'secPrevia', passos: [['', 1]], camadas: l, voz: false, totalMs: 30 * 60000, fimFadeMs: 3000, volSom: 0.7 });
+  },
+  parar() { clearTimeout(this.timer); if (this.ouvindo()) Guia.parar(); this.previa = null; },
+  /* as mudanças vão ao vivo para o que está tocando, no máximo a cada 150 ms */
+  mudou(m) {
+    if (!this.ouvindo(m)) return;
+    const l = this.camadas(m);
+    if (!l.length) { this.parar(); return; }
+    clearTimeout(this.timer);
+    const enviar = () => { this.ultimo = Date.now(); if (this.ouvindo(m)) Guia.setCamadas(this.camadas(m)); };
+    const espera = 150 - (Date.now() - this.ultimo);
+    if (espera <= 0) enviar(); else this.timer = setTimeout(enviar, espera);
+  },
+};

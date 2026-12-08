@@ -28,12 +28,12 @@ for (const f of fs.readdirSync(src).filter(x => x.endsWith('.js') || x.endsWith(
 /* carrega o conteúdo num ambiente isolado e confere os três idiomas */
 const ctx = { console, document: { documentElement: {}, querySelector: () => null }, localStorage: { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 } };
 vm.createContext(ctx);
-for (const f of ['02-idioma.js', '04-dados.js', '05-conteudo.js', '05c-ciencia.js', '07-sessao.js']) vm.runInContext(fs.readFileSync(path.join(src, f), 'utf8') + '\n;globalThis.__ok = true;', ctx, { filename: f });
+for (const f of ['02-idioma.js', '04-dados.js', '05-conteudo.js', '05c-ciencia.js', '05d-sobre.js', '07-sessao.js']) vm.runInContext(fs.readFileSync(path.join(src, f), 'utf8') + '\n;globalThis.__ok = true;', ctx, { filename: f });
 const trio = (a, onde) => {
   if (!Array.isArray(a) || a.length !== 3) { erros.push(`${onde}: precisa de [en, pt, es]`); return; }
   a.forEach((s, i) => { if (typeof s !== 'string' || !s.trim()) erros.push(`${onde}: texto vazio em ${['en', 'pt', 'es'][i]}`); });
 };
-const r = vm.runInContext(`({ STR, TEC, FICHAS_MODO, FONTES, SONS, MODOS, RESPOSTAS, MADRUGADA_DESPERTO, CONTEUDO_REVISAO, USOS, USO_NOME, USO_TITULO, USO_DET, PERFIL, CAMADAS, MUSICAS, CIENCIA, NIVEL, AVISO_MIX, NOME_CURTO, OBJ_PARA, NOTAS_MUSICAIS })`, ctx);
+const r = vm.runInContext(`({ STR, TEC, FICHAS_MODO, FONTES, SONS, MODOS, RESPOSTAS, MADRUGADA_DESPERTO, CONTEUDO_REVISAO, USOS, USO_NOME, USO_TITULO, USO_DET, PERFIL, CAMADAS, MUSICAS, CIENCIA, NIVEL, AVISO_MIX, NOME_CURTO, OBJ_PARA, NOTAS_MUSICAIS, SOBRE, SOBRE_TIPO, SOBRE_RESP, RESP })`, ctx);
 /* as notas da pesquisa do assistente: três idiomas, uma força conhecida e uma fonte que existe */
 for (const [k, [nivel, txt, fonte]] of Object.entries(r.CIENCIA)) {
   trio(txt, `CIENCIA.${k}`);
@@ -41,6 +41,22 @@ for (const [k, [nivel, txt, fonte]] of Object.entries(r.CIENCIA)) {
   if (fonte && !r.FONTES[fonte]) erros.push(`CIENCIA.${k}: fonte ${fonte} não existe`);
 }
 for (const [k, v] of Object.entries(r.NIVEL)) trio(v, `NIVEL.${k}`);
+/* para que serve e por que funciona: todo som, música e respiração diz os dois, com notas que existem */
+const tipoDe = {};
+for (const [v, , c] of r.SONS) tipoDe[v] = c;
+const sobre = (o, onde) => {
+  if (o.serve) trio(o.serve, `${onde}.serve`);
+  if (o.porque) trio(o.porque, `${onde}.porque`);
+  for (const k of o.notas || []) if (!r.CIENCIA[k]) erros.push(`${onde}: nota ${k} não existe em CIENCIA`);
+};
+for (const [k, o] of Object.entries(r.SOBRE_TIPO)) sobre(o, `SOBRE_TIPO.${k}`);
+for (const [v, o] of Object.entries(r.SOBRE)) sobre(o, `SOBRE.${v}`);
+for (const v of [...r.SONS.filter(x => !['base', 'reserva'].includes(x[2])).map(x => x[0]), ...r.MUSICAS.map(m => `midia/musicas/${m[0]}.ogg`)]) {
+  const o = r.SOBRE[v] || {}, tp = r.SOBRE_TIPO[tipoDe[v]] || {};
+  if (!(o.serve || tp.serve)) erros.push(`SOBRE: falta para que serve ${v}`);
+  if (!(o.porque || tp.porque)) erros.push(`SOBRE: falta por que funciona ${v}`);
+}
+for (const ex of Object.keys(r.RESP)) { const o = r.SOBRE_RESP[ex]; if (!o) { erros.push(`SOBRE_RESP: falta ${ex}`); continue; } sobre(o, `SOBRE_RESP.${ex}`); if (!o.serve || !o.porque || !(o.notas || []).length) erros.push(`SOBRE_RESP.${ex}: precisa de serve, porque e notas`); }
 trio(r.AVISO_MIX, 'AVISO_MIX');
 for (const tab of ['NOME_CURTO', 'OBJ_PARA', 'NOTAS_MUSICAIS']) for (const [k, v] of Object.entries(r[tab])) trio(v, `${tab}.${k}`);
 /* cada som e música diz para que serve, nos três idiomas, e tem um peso para cada uso */

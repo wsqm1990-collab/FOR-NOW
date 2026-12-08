@@ -48,6 +48,7 @@ function render() {
   if (S.tela === 'sessao' && Sessao.modo === 'respirar') requestAnimationFrame(() => atualizarCirculo(true));
   /* o som do mix sendo montado só toca enquanto se está na tela dele */
   if (S.tela !== 'mix' && Mix.ouvindo()) Mix.pararDeOuvir();
+  if (Secao.ouvindo() && S.tela !== Secao.tela) Secao.parar();
 }
 
 /* ----- início ----- */
@@ -176,7 +177,7 @@ function viewPaz() {
   return `<section class="tela">${topo(t('peace'))}
     <p class="sub">${esc(t('peace_intro'))}</p>
     <div class="pilha">${Sessao.ordem('paz').map(x => `<button class="btn esq" data-a="paz" data-v="${x}"><span><span>${esc(tr(TEC[x].escolha))}</span><span class="det">${esc(tr(TEC[x].desc || ''))}</span></span></button>`).join('')}</div>
-    <div class="secao"><h2>${esc(t('sound'))}</h2>${botaoSom('paz')}</div>
+    <div class="secao"><h2>${esc(t('sound'))}</h2>${camadasSecao('paz')}</div>
     <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.paz !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="paz"')}</div>
   </section>`;
 }
@@ -211,7 +212,7 @@ function viewCochilo() {
     <div class="linha"><button class="btn" data-a="cochiloMenos" aria-label="${esc(t('less_n', { n: Coch.passo(-1) }))}">− ${Coch.passo(-1)} min</button><button class="btn" data-a="cochiloMais" aria-label="${esc(t('more_n', { n: Coch.passo(1) }))}">+ ${Coch.passo(1)} min</button></div>
     <div class="grupo atalhos">${[20, 45, 60, 90, 120].map(m => `<button class="chip" data-a="cochiloDur" data-v="${m}" aria-pressed="${Coch.min === m}">${esc(fmtDur(m))}</button>`).join('')}</div>
     ${painel}
-    <div class="secao"><h2>${esc(t('sound_while_resting'))}</h2>${botaoSom('cochilo')}</div>
+    <div class="secao"><h2>${esc(t('sound_while_resting'))}</h2>${camadasSecao('cochilo')}</div>
     <div class="secao"><h2>${esc(t('short_voice_start'))}</h2>${chips('ajCochiloVoz', String(!!p.cochiloVoz), [['true', t('with_voice')], ['false', t('no_voice')]])}</div>
     <div class="rodape-links">${botao('ficha', t('why'), 'discreto', 'style="width:auto" data-v="cochilo"')}${botao('preparar', t('prep_alarm'), 'discreto', 'style="width:auto"')}</div>
   </section>`;
@@ -466,12 +467,26 @@ function viewAcesso() {
 
 /* ----- som de fundo: um botão que abre a lista, por categoria ----- */
 function botaoSom(modo) {
-  return `<button class="btn esq som-escolha" data-a="abrirSons" data-m="${modo}"><span><span>${esc(nomeSom(somReal(prefs().som[modo] || 'silencio')))}</span></span><span aria-hidden="true">›</span></button>`;
+  const l = Secao.camadas(modo);
+  const nome = l.length ? l.map(c => nomeSom(c.v)).join(' + ') : tr(SONS[0][1]);
+  return `<button class="btn esq som-escolha" data-a="camFolha" data-m="${modo}"><span><span>${esc(nome)}</span></span><span aria-hidden="true">›</span></button>`;
+}
+/* as camadas de uma parte numa folha (nos Ajustes: Pico e Madrugada não têm tela própria) */
+function abrirCamadasFolha(m) {
+  S.folhaCamadas = m;
+  S.folhaCam = null;
+  abrirFolha(`<p class="pergunta">${esc(t('layers_of', { s: nomeSecao(m) }))}</p>${camadasSecao(m)}${botao('camFolhaFechar', t('done_word'), 'forte')}`);
+}
+/* depois de mexer numa camada: redesenha a folha aberta ou a tela */
+function redesenharCamadas(m) {
+  if (S.folhaCam) folhaCamada(S.folhaCam);
+  else if (S.folhaCamadas === m) abrirCamadasFolha(m);
+  else render();
 }
 /* tudo o que pode tocar ao fundo, por uso: sons, músicas e os mixes salvos */
 function fundosPorUso() {
   const base = FUNDOS.filter(f => f.c !== 'base' && f.c !== 'reserva' && (temMidia() || !f.v.startsWith('midia/')));
-  const mixes = temMidia() ? Mix.todos() : [];
+  const mixes = temMidia() ? Mix.todos().filter(m => !m.secao) : [];
   return USOS.map(u => [u, [
     ...mixes.filter(m => m.cat === u).map(m => ({ v: 'mix:' + m.id, nome: m.nome, mix: m })),
     ...base.filter(f => usoDe(f.v) === u).map(f => ({ v: f.v, nome: tr(f.n), musica: f.musica, c: f.c })),
@@ -489,11 +504,91 @@ function folhaSons(modo, atual) {
     <button class="btn discreto" data-a="fecharFolha">${esc(t('back_word'))}</button>`);
 }
 
+/* ----- as camadas de uma parte: até 5 sons, cada um no seu volume, valendo só ali ----- */
+const nomeSecao = m => m === 'treino' ? t('workout') : m === 'estudo' ? t('study') : m === 'respirar' ? t('breathe') : m === 'pico' ? t('pico_sound') : nomeModo(m);
+/* onde a camada fica em relação às outras, como o recomendado pede (e a equalização) */
+function motivoNivel(plano, c, i) {
+  if (c.v.startsWith('midia/musicas/')) return t('layer_main_music');
+  const temM = plano.camadas.some(x => x.v.startsWith('midia/musicas/'));
+  const onde = temM ? t('assist_below_music', { n: dbTxt(c.db) }) : i === 0 ? t('assist_main_sound') : t('assist_below_main', { n: dbTxt(c.db) });
+  return [onde, eqTxt(c.eq)].filter(Boolean).join('; ');
+}
+function camadasSecao(m) {
+  const l = Secao.camadas(m);
+  const rec = Secao.recomendado(m);
+  const linha = c => {
+    const s = sobreDe(c.v);
+    const i = rec ? rec.camadas.findIndex(x => x.v === c.v) : -1, r = i >= 0 ? rec.camadas[i] : null;
+    const pct = r ? Math.round(r.vol * 100) : null, agora = Math.round(c.vol * 100);
+    return `<div class="camada">
+      <div class="camada-topo">${iconeFundo(c.v)}<span class="txt"><span class="t">${esc(nomeSom(c.v))}</span>${s.serve ? `<span class="d">${esc(tr(s.serve))}</span>` : ''}</span>
+        <button class="icone" data-a="sobreSom" data-v="${esc(c.v)}" aria-label="${esc(t('why_works_x', { s: nomeSom(c.v) }))}">${icone('info')}</button>
+        <button class="icone" data-a="camTirar" data-m="${m}" data-v="${esc(c.v)}" aria-label="${esc(t('remove_x', { s: nomeSom(c.v) }))}">✕</button></div>
+      <input type="range" min="5" max="100" step="5" value="${agora}" data-in="camVol" data-m="${m}" data-v="${esc(c.v)}" aria-label="${esc(t('volume_of', { s: nomeSom(c.v) }))}">
+      ${pct != null ? `<p class="pequeno recomendado${Math.abs(pct - agora) <= 5 ? ' igual' : ''}" data-rec="${pct}">${esc(t('layer_rec', { n: pct }))} · ${esc(motivoNivel(rec, r, i))}</p>` : ''}
+    </div>`;
+  };
+  const ouvindo = Secao.ouvindo(m);
+  const obj = OBJ_SECAO[m];
+  return `<div class="camadas" id="camadas-${m}">
+    <p class="pequeno">${esc(t('layers_det', { n: MAX_CAMADAS }))}</p>
+    ${l.length ? l.map(linha).join('') : `<div class="camada vazia">${icone('silencio')}<span class="txt"><span class="t">${esc(tr(SONS[0][1]))}</span><span class="d">${esc(t('layers_empty'))}</span></span></div>`}
+    <div class="camadas-acoes">
+      ${l.length < MAX_CAMADAS ? `<button class="btn" data-a="camAdd" data-m="${m}">${icone('mais')} ${esc(t('layers_add'))}</button>` : ''}
+      ${l.length && Secao.podeOuvir() ? `<button class="btn" data-a="camOuvir" data-m="${m}" aria-pressed="${ouvindo}">${esc(ouvindo ? t('layers_stop') : t('layers_listen'))}</button>` : ''}
+      ${l.length ? `<button class="btn" data-a="camRec" data-m="${m}">${esc(t('layers_use_rec'))}</button>` : ''}
+    </div>
+    ${l.length ? `<details class="por-que-nivel"><summary>${esc(t('layers_why_levels'))}</summary>
+      <p class="pequeno">${esc(t('layers_why_levels_det', { o: tr(USO_NOME[obj]) }))}</p>
+      ${notasCiencia(['nivel', obj === 'dormir' ? 'volume' : 'mascara', 'espaco', 'agudos'])}</details>` : ''}
+  </div>`;
+}
+/* escolher um som para pôr como camada: por tipo, cada um dizendo para que serve; os indicados para esta parte primeiro */
+function folhaCamada(m) {
+  S.folhaCam = m;
+  const k = USOS.indexOf(OBJ_SECAO[m]);
+  const indicado = v => !!(PERFIL[v] && PERFIL[v][0][k] >= 0.45);
+  const linha = f => {
+    const s = sobreDe(f.v);
+    return `<div class="linha-mix"><button class="linha-item escolha" data-a="camEscolher" data-m="${m}" data-v="${esc(f.v)}" aria-pressed="${Secao.tem(m, f.v)}">${iconeFundo(f.v)}<span class="txt"><span class="t">${esc(tr(f.n))}</span>${indicado(f.v) ? `<span class="indicado">${esc(t('good_here'))}</span>` : ''}${s.serve ? `<span class="d">${esc(tr(s.serve))}</span>` : ''}</span></button>
+      <button class="icone editar" data-a="sobreSom" data-v="${esc(f.v)}" aria-label="${esc(t('why_works_x', { s: tr(f.n) }))}">${icone('info')}</button></div>`;
+  };
+  const grupos = [['music_nature', 'natureza'], ['music_noise', 'ruido'], ['mix_song', 'musica'], ['music_binaural', 'binaural'], ['music_nootropics', 'nootropico'], ['music_freqs', 'frequencia']];
+  const de = c => FUNDOS.filter(f => (c === 'musica' ? !!f.musica : f.c === c) && disponivel(f.v)).sort((a, b) => indicado(b.v) - indicado(a.v));
+  abrirFolha(`<p class="pergunta">${esc(t('layers_add_q', { s: nomeSecao(m) }))}</p>
+    <p class="sub centro">${esc(t('layers_add_det', { n: MAX_CAMADAS }))}</p>
+    ${grupos.map(([tit, c]) => { const l = de(c); return l.length ? `<div class="secao"><h2>${esc(t(tit))}</h2>${c === 'binaural' ? `<p class="pequeno">${esc(t('binaural_det'))}</p>` : c === 'musica' ? `<p class="pequeno">${esc(t('layers_one_song'))}</p>` : ''}<div class="lista-inicio">${l.map(linha).join('')}</div></div>` : ''; }).join('')}
+    ${botao('camFechar', t('done_word'), 'forte')}`);
+}
+/* para que serve e por que funciona: um som */
+function folhaSobre(v) {
+  const s = sobreDe(v), o = porQue(v);
+  abrirFolha(`<p class="pergunta">${esc(nomeSom(v))}</p>
+    ${o ? `<p class="sub centro">${esc(o)}</p>` : ''}
+    ${s.serve ? `<div class="cartao"><p><b>${esc(t('what_for'))}</b></p><p>${esc(tr(s.serve))}</p></div>` : ''}
+    ${s.porque ? `<div class="cartao"><p><b>${esc(t('why_works'))}</b></p><p>${esc(tr(s.porque))}</p></div>` : ''}
+    ${s.notas.length ? `<div class="secao"><h2>${esc(t('what_research_says'))}</h2>${notasCiencia(s.notas)}</div>` : ''}
+    ${botao(S.folhaCam ? 'camAddVoltar' : 'fecharFolha', t('back_word'), 'discreto')}`);
+}
+/* para que serve e por que funciona: uma respiração */
+function folhaSobreResp(ex) {
+  const s = SOBRE_RESP[ex];
+  if (!s) return;
+  abrirFolha(`<p class="pergunta">${esc(tr(RESP[ex].nome))}</p>
+    <p class="sub centro">${esc(ex === 'livre' ? t('your_times') : tr(RESP[ex].det))}</p>
+    <div class="cartao"><p><b>${esc(t('what_for'))}</b></p><p>${esc(tr(s.serve))}</p></div>
+    <div class="cartao"><p><b>${esc(t('why_works'))}</b></p><p>${esc(tr(s.porque))}</p></div>
+    <div class="secao"><h2>${esc(t('what_research_says'))}</h2>${notasCiencia(s.notas)}</div>
+    ${RESP[ex].aviso ? `<p class="pequeno aviso">${esc(tr(RESP_AVISO))}</p>` : ''}
+    ${botao('fecharFolha', t('back_word'), 'discreto')}`);
+}
+
 /* ----- respirar ----- */
 function viewRespirar() {
   const p = prefs(), r = p.respirar;
   const det = ex => ex === 'livre' ? Resp.fasesDe('livre').map(([f, s]) => `${tr(RESP_ROTULO[f])} ${s}`).join(', ') : tr(RESP[ex].det);
-  const item = ex => `<button class="linha-item${r.ex === ex ? ' marcado' : ''}" data-a="respComecar" data-v="${ex}"><span class="txt"><span class="t">${esc(tr(RESP[ex].nome))}</span><span class="d">${esc(det(ex))}</span></span><span class="ic-play" aria-hidden="true">▶</span></button>`;
+  const item = ex => `<div class="linha-mix"><button class="linha-item${r.ex === ex ? ' marcado' : ''}" data-a="respComecar" data-v="${ex}"><span class="txt"><span class="t">${esc(tr(RESP[ex].nome))}</span><span class="d">${esc(det(ex))}</span>${SOBRE_RESP[ex] ? `<span class="d serve">${esc(tr(SOBRE_RESP[ex].serve))}</span>` : ''}</span><span class="ic-play" aria-hidden="true">▶</span></button>
+    <button class="icone editar" data-a="sobreResp" data-v="${ex}" aria-label="${esc(t('why_works_x', { s: tr(RESP[ex].nome) }))}">${icone('info')}</button></div>`;
   const passo = campo => `<div class="item"><div class="txt">${esc(tr(RESP_ROTULO[campo]))}</div><div class="grupo passo">
       <button class="chip" data-a="respLivre" data-v="${campo}" data-d="-1" aria-label="${esc(t('less'))}">−</button>
       <span class="valor">${esc(t('sec_x', { n: r.livre[campo] }))}</span>
@@ -506,7 +601,7 @@ function viewRespirar() {
     <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.respirar !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="respirar"')}
       ${p.voz.respirar !== false ? `<p class="pequeno">${esc(t('count_seconds_det'))}</p>${chips('respContar', String(r.contar !== false), [['true', t('count_seconds')], ['false', t('count_phases_only')]])}` : ''}</div>
     <div class="secao"><h2>${esc(t('vibration'))}</h2>${chips('respVib', String(r.vib !== false), [['true', t('on')], ['false', t('off')]])}</div>
-    <div class="secao"><h2>${esc(t('background'))}</h2>${botaoSom('respirar')}</div>
+    <div class="secao"><h2>${esc(t('background'))}</h2>${camadasSecao('respirar')}</div>
   </section>`;
 }
 function viewRespSessao(g) {
@@ -748,12 +843,13 @@ function viewAssistente() {
 
 /* ----- Treino e Estudo: o som de cada um, em grupos que dizem para que servem ----- */
 function listaSecao(grupos, acao, atual) {
+  const marcado = typeof atual === 'function' ? atual : v => v === atual;
   return grupos.map(([k, ids]) => {
     const l = ids.filter(v => v === 'silencio' || disponivel(v));
     if (!l.length) return '';
     return `<p class="rotulo-uso">${esc(t(k))}</p><div class="lista-inicio">${l.map(v => {
       const det = v === 'silencio' ? t('estudo_silencio_det') : praQueCurto(v) || porQue(v);
-      return `<button class="linha-item escolha" data-a="${acao}" data-v="${esc(v)}" aria-pressed="${v === atual}">${v === 'silencio' ? icone('silencio') : iconeFundo(v)}<span class="txt"><span class="t">${esc(nomeSom(v))}</span>${det ? `<span class="d">${esc(det)}</span>` : ''}</span></button>`;
+      return `<button class="linha-item escolha" data-a="${acao}" data-v="${esc(v)}" aria-pressed="${marcado(v)}">${v === 'silencio' ? icone('silencio') : iconeFundo(v)}<span class="txt"><span class="t">${esc(nomeSom(v))}</span>${det ? `<span class="d">${esc(det)}</span>` : ''}</span></button>`;
     }).join('')}</div>`;
   }).join('');
 }
@@ -770,7 +866,8 @@ function viewTreino() {
     <p class="sub">${esc(t('workout_intro'))}</p>
     <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('treinoMin', String(p.min), [30, 45, 60, 90].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rest_between'))}</h2>${chips('treinoDesc', String(p.descanso), [60, 90, 120, 180].map(n => [String(n), `${n} s`]))}</div>
-    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', SUBSTITUI[p.som] || p.som)}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('layers_quick'))}</p>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', v => Secao.tem('treino', v))}</div>
+    <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('treino')}</div>
     ${botao('treinoComecar', t('workout_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('workout_assist'), 'discreto', `data-v="${esc(t('workout_ask'))}"`) : ''}
     <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['musicaTreino', 'focoExterno', 'musicaPesada'])}</div>
@@ -783,15 +880,17 @@ function viewEstudo() {
     <div class="secao"><h2>${esc(t('focus_block'))}</h2>${chips('estudoFoco', String(p.foco), [25, 50].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('break_block'))}</h2>${chips('estudoPausa', String(p.pausa), [5, 10].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rounds'))}</h2>${chips('estudoRodadas', String(p.rodadas), [1, 2, 3, 4].map(n => [String(n), String(n)]))}</div>
-    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', SUBSTITUI[p.som] || p.som)}</div>
+    <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))} ${esc(t('layers_quick'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', v => v === 'silencio' ? !Secao.camadas('estudo').length : Secao.tem('estudo', v))}</div>
+    <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('estudo')}</div>
     ${botao('estudoComecar', t('study_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('study_assist'), 'discreto', `data-v="${esc(t('study_ask'))}"`) : ''}
-    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['mascara', 'ruidoFoco', 'pausas'])}</div>
+    <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['mascara', 'musicaLeitura', 'ruidoFoco', 'pausas'])}</div>
   </section>`;
 }
 
 /* ícones de traço fino, na cor do texto de destaque */
 const ICONES = {
+  info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r="0.95" fill="currentColor" stroke="none"/>',
   respirar: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.6" opacity=".55"/>',
   uso_relaxar: '<path d="M5 19c0-8.2 5-13.2 14-14-0.8 9-5.8 14-14 14z"/><path d="M5 19l7.5-7.5"/>',
   uso_focar: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>',

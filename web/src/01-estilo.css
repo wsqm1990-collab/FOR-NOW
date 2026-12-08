@@ -283,3 +283,26 @@ label input[type="text"] { margin-top: 0.1rem; }
 .fase { font-size: 1.05rem; color: var(--soft-fg); margin: 0.35rem 0 0; }
 .descanso { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.6rem 0; }
 .descanso-conta { font-family: var(--voz); font-size: 2rem; text-align: center; margin: 0; font-variant-numeric: tabular-nums; }
+
+/* as camadas de uma parte */
+.camadas { display: flex; flex-direction: column; gap: 0.2rem; }
+.camada { display: flex; flex-direction: column; padding: 0.35rem 0 0.2rem; border-bottom: 1px solid var(--line); }
+.camada.vazia { flex-direction: row; align-items: center; gap: 0.6rem; color: var(--muted); }
+.camada-topo { display: flex; align-items: center; gap: 0.5rem; }
+.camada-topo .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.camada-topo .t { font-weight: 600; overflow-wrap: anywhere; }
+.camada-topo .d, .camada.vazia .d { font-size: 0.9rem; color: var(--muted); }
+.camada-topo > .ic, .camada.vazia > .ic { width: 1.5rem; height: 1.5rem; flex-shrink: 0; color: var(--accent); }
+.camada-topo .icone { flex-shrink: 0; color: var(--muted); min-width: 2.6rem; padding: 0 0.5rem; }
+.camada-topo .icone .ic { width: 1.25rem; height: 1.25rem; }
+.camada input[type="range"] { width: 100%; accent-color: var(--accent); height: 2.4rem; }
+.camada .recomendado { margin: -0.3rem 0 0; color: var(--muted); }
+.camada .recomendado.igual::after { content: " ✓"; color: var(--accent); font-weight: 700; }
+.camadas-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.camadas-acoes .btn { flex: 1 1 10rem; width: auto; padding-left: 0.8rem; padding-right: 0.8rem; }
+.camadas-acoes .btn .ic { width: 1.1rem; height: 1.1rem; vertical-align: -0.2rem; }
+.camadas-acoes .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.por-que-nivel { margin-top: 0.4rem; }
+.por-que-nivel summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0.4rem 0; }
+.indicado { align-self: flex-start; font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 0.5rem; margin: 0.15rem 0 0.2rem; }
+.linha-item .d.serve { color: var(--text); opacity: 0.85; }

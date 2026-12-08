@@ -1,6 +1,6 @@
 /* ---------- folha de confirmação e avisos curtos ---------- */
 function abrirFolha(html) { const f = $('#folha'); f.innerHTML = `<div class="painel" role="dialog" aria-modal="true">${html}</div>`; f.hidden = false; }
-function fecharFolha() { const f = $('#folha'); f.hidden = true; f.innerHTML = ''; }
+function fecharFolha() { const f = $('#folha'); f.hidden = true; f.innerHTML = ''; try { S.folhaCam = null; S.folhaCamadas = null; } catch { /* antes de a tela carregar */ } }
 let avisoTimer = null;
 function aviso(txt) {
   const a = $('#aviso-rapido');
