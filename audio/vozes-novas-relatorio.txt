@@ -1,0 +1,8 @@
+  pt/feminina tomada 1: 5 frases cortadas pelo que foi dito; 1 problema(s)
+pt/feminina V11: 5 de 5 frases
+  pt/masculina tomada 1: 5 frases cortadas pelo que foi dito; 1 problema(s)
+pt/masculina V11: 5 de 5 frases
+  en/feminina tomada 1: 14 frases cortadas pelo que foi dito; 1 problema(s)
+en/feminina E10: 14 de 14 frases
+  en/masculina tomada 1: 14 frases cortadas pelo que foi dito; 1 problema(s)
+en/masculina E10: 14 de 14 frases
