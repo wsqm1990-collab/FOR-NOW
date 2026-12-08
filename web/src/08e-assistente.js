@@ -51,7 +51,11 @@ const PALAVRAS_MUSICA = [
   [/\b(classic\w*|classica)\b/, ['M03', 'R01', 'R04', 'R07', 'R08']],
   [/\b(harpa|harp|arpa)\b/, ['M04']],
   [/\b(flauta|flute|celta|celtic|irland\w*)\b/, ['M07', 'M04']],
-  [/\b(coral|coro|choir|vozes|voices|canticos?|gregori\w*)\b/, ['M08']],
+  [/\b(coral|coro|choir|vozes|voices|voces|canticos?|gregori\w*|etere\w*|ethereal)\b/, ['M08', 'M12', 'M13']],
+  /* the two songs in the styles Walter likes: the singer's name or the style points to the matching one */
+  [/\b(aurora|nordic\w*|acalanto|lullaby|nana|canc\w* de ninar)\b/, ['M12']],
+  [/\b(enya|new ?age)\b/, ['M13']],
+  [/\b(celta|celtas|celtic|irland\w*)\b/, ['M13']],
   [/\b(violao|guitar\w*|guitarra|acoustic)\b/, ['M10']],
   [/\b(manha|morning|amanhecer|despertar|acordar|wake\w*|manana)\b/, ['M11']],
   [/\b(lo-?fi)\b/, ['E01']],

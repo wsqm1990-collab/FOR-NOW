@@ -54,7 +54,7 @@ const NOME_CURTO = {
   'midia/musicas/R04.ogg': ['Chopin', 'Chopin', 'Chopin'], 'midia/musicas/R05.ogg': ['Chopin', 'Chopin', 'Chopin'], 'midia/musicas/R06.ogg': ['Chopin', 'Chopin', 'Chopin'],
   'midia/musicas/R07.ogg': ['Bach', 'Bach', 'Bach'], 'midia/musicas/R08.ogg': ['Satie', 'Satie', 'Satie'],
   'midia/musicas/M03.ogg': ['strings', 'cordas', 'cuerdas'], 'midia/musicas/M04.ogg': ['harp', 'harpa', 'arpa'], 'midia/musicas/M07.ogg': ['Celtic flute', 'flauta celta', 'flauta celta'],
-  'midia/musicas/M08.ogg': ['choir', 'coral', 'coro'], 'midia/musicas/M10.ogg': ['guitar', 'violão', 'guitarra'], 'midia/musicas/M11.ogg': ['morning', 'manhã', 'mañana'],
+  'midia/musicas/M08.ogg': ['choir', 'coral', 'coro'], 'midia/musicas/M12.ogg': ['Nordic lullaby', 'acalanto nórdico', 'nana nórdica'], 'midia/musicas/M13.ogg': ['Celtic voices', 'vozes celtas', 'voces celtas'], 'midia/musicas/M10.ogg': ['guitar', 'violão', 'guitarra'], 'midia/musicas/M11.ogg': ['morning', 'manhã', 'mañana'],
   'midia/musicas/T01.ogg': ['electronic', 'eletrônica', 'electrónica'], 'midia/musicas/T03.ogg': ['acid rave', 'rave ácida', 'rave ácida'], 'midia/musicas/T04.ogg': ['industrial rave', 'rave industrial', 'rave industrial'], 'midia/musicas/T05.ogg': ['metal + electronic', 'metal + eletrônica', 'metal + electrónica'], 'midia/musicas/E01.ogg': ['lo-fi', 'lo-fi', 'lo-fi'],
 };
 const OBJ_PARA = {

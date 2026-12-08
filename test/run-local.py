@@ -653,6 +653,8 @@ async def main():
         check('a workout with acid rave picks one of the rave songs', any(v in ('midia/musicas/T03.ogg', 'midia/musicas/T04.ogg') for v in p_), p_)
         p_ = await page.evaluate("() => montarMix('music like the Blade blood rave to train', {}).camadas.map(c => c.v)")
         check('asking for the Blade rave picks the acid rave', 'midia/musicas/T03.ogg' in p_, p_)
+        p_ = await page.evaluate("() => [montarMix('algo tipo Enya para dormir', {}), montarMix('relaxar com uma música parecida com a Aurora', {})].map(p => p.camadas.map(c => c.v))")
+        check('asking for something like Enya or Aurora picks the matching song with wordless voices', 'midia/musicas/M13.ogg' in p_[0] and 'midia/musicas/M12.ogg' in p_[1], p_)
         # the online AI, faked: Claude
         r = await page.evaluate("""async () => {
           LS.set('ia.chave', 'sk-ant-api03-TESTE'); LS.del('ia.modelo');

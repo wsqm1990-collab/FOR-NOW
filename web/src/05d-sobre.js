@@ -152,6 +152,20 @@ Object.assign(SOBRE, {
       'Voces largas y suaves, sin palabras que entender, fluyendo despacio. Las palabras que se entienden son lo que más atrae la atención; aquí no hay ninguna.'],
     notas: ['musicaSono', 'mascara'],
   },
+  'midia/musicas/M12.ogg': {
+    serve: SERVE_RELAXAR,
+    porque: ['One soft voice singing without words over slow, warm sounds and a gentle pulse, about as slow as a resting heart. With no words to follow, the voice soothes without pulling your attention.',
+      'Uma voz suave cantando sem palavras, sobre sons lentos e quentes e um pulso leve, mais ou menos no ritmo de um coração em repouso. Sem palavras para seguir, a voz acalma sem puxar a atenção.',
+      'Una voz suave cantando sin palabras, sobre sonidos lentos y cálidos y un pulso leve, más o menos al ritmo de un corazón en reposo. Sin palabras que seguir, la voz calma sin atraer la atención.'],
+    notas: ['musicaEstresse', 'andamento'],
+  },
+  'midia/musicas/M13.ogg': {
+    serve: SERVE_SONO,
+    porque: ['Many soft voices in layers, with no words, rising and falling slowly. Words you can understand are what pulls attention most; here there are none.',
+      'Muitas vozes suaves em camadas, sem palavras, subindo e descendo devagar. Palavras que dá para entender são o que mais puxa a atenção; aqui não há nenhuma.',
+      'Muchas voces suaves en capas, sin palabras, subiendo y bajando despacio. Las palabras que se entienden son lo que más atrae la atención; aquí no hay ninguna.'],
+    notas: ['musicaSono', 'mascara'],
+  },
   'midia/musicas/M10.ogg': { serve: SERVE_FOCAR, porque: PQ_MUSICA_CALMA, notas: ['musicaLeitura', 'musicaEstresse'] },
   'midia/musicas/M11.ogg': {
     serve: ['Wake up gently or get going with a light mood.', 'Acordar com calma ou seguir em frente com leveza.', 'Despertar con calma o seguir adelante con ligereza.'],
