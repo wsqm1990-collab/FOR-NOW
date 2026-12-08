@@ -329,3 +329,11 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 details.cartao > summary { cursor: pointer; font-weight: 550; }
 .cartao .icone .ic { width: 1.3rem; height: 1.3rem; color: var(--accent); }
 .cartao .icone.pr-info { flex: 0 0 auto; min-width: 2.75rem; min-height: 2.75rem; margin: -0.5rem -0.5rem 0 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* a recomendação do dia: o mix de hoje para esta parte */
+.cartao.dia { border-color: var(--accent); gap: 0.45rem; }
+.cartao.dia .rotulo-dia { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin: 0; }
+.cartao.dia .nome-dia { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.cartao.dia .pequeno { margin: 0; }
+.cartao.dia .btn { margin-top: 0.3rem; }
+.cartao.dia .em-uso { display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0 0; color: var(--accent); font-weight: 600; }

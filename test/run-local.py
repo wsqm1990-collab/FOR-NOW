@@ -1007,6 +1007,48 @@ async def main():
         check('retaking the test keeps the about-you answers (only the scored questions again)', await page.evaluate("Pratica.questaoAtual().n") == 5 + 7 + 1 + 15 + 12)
         await page.evaluate("(() => { LS.del('praticaRasc'); Pratica.apagarTudo(); S.tela = 'inicio'; render(); })()")
 
+        # ---- today's pick: one mix per option, built for its purpose, the same all day
+        await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")
+        dia = await page.evaluate("""(() => { const out = {}; for (const k of ['paz','cochilo','respirar','treino','estudo','pico','madrugada','musica:relaxar','musica:focar','musica:acalmar','musica:dormir']) {
+            const p = Dia.plano(k); out[k] = p ? { nome: p.nome, vs: p.camadas.map(c => c.v), notas: p.notas } : null; } return out; })()""")
+        check("every option and every music purpose has today's pick, each with the studies behind it", all(v and v['vs'] and v['notas'] for v in dia.values()), {k: v and v['nome'] for k, v in dia.items()})
+        fora = [v for x in dia.values() if x for v in x['vs'] if not v.startswith(('midia/musicas/', 'midia/sons/', 'midia/ruidos/'))]
+        check("today's picks use only recorded music and sounds, no binaural beats or frequencies", not fora, fora)
+        bpm = await page.evaluate("(vs) => vs.filter(v => v.startsWith('midia/musicas/')).map(v => (FICHA[v] || {}).bpm || 0)", dia['treino']['vs'])
+        check('study gets no music; training music has a beat (100+ bpm)', not [v for v in dia['estudo']['vs'] if v.startswith('midia/musicas/')] and all(x >= 100 for x in bpm), [dia['estudo']['vs'], bpm])
+        mesmo = await page.evaluate("(() => { const a = Dia.plano('cochilo').nome; Dia.cache = {}; return a === Dia.plano('cochilo').nome; })()")
+        semana = await page.evaluate("(() => { const h = Dia.hoje, out = []; for (let d = 1; d <= 7; d++) { Dia.hoje = () => '2026-12-' + d; Dia.cache = {}; out.push(Dia.plano('cochilo').nome); } Dia.hoje = h; Dia.cache = {}; return out; })()")
+        check('the pick stays the same all day and changes over the week', mesmo and len(set(semana)) >= 3, semana)
+        await page.evaluate("(() => { S.tela = 'cochilo'; render(); })()")
+        check("the Nap screen shows today's pick", await page.locator('.cartao.dia').count() == 1)
+        await page.locator('.cartao.dia').scroll_into_view_if_needed()
+        await page.screenshot(path=OUT + '/60-dia-cochilo.png')
+        await tap(A('diaUsar', '[data-v="cochilo"]'), 300)
+        usado = await page.evaluate("[Secao.camadas('cochilo').map(c => c.v).sort(), Dia.plano('cochilo').camadas.map(c => c.v).sort()]")
+        check('"Use today" makes the pick the nap sound, and the card then says it is in use', usado[0] == usado[1] and await page.locator('.cartao.dia .em-uso').count() == 1, usado)
+        await tap(A('diaPorque', '[data-v="cochilo"]'), 300)
+        folha = await page.locator('#folha').inner_text()
+        check('"Why it works" shows how strong the evidence is for each part', not await page.locator('#folha').is_hidden() and await page.locator('#folha .nota-ciencia').count() == len(dia['cochilo']['notas']), folha[:160])
+        await page.screenshot(path=OUT + '/61-dia-porque.png')
+        await tap(A('diaFechar'), 200)
+        await page.evaluate("(() => { S.tela = 'musica'; render(); })()")
+        await tap(A('musUso', '[data-v="dormir"]'), 300)
+        check("each music purpose shows its own pick", await page.locator(A('diaOuvir', '[data-v="musica:dormir"]')).count() == 1)
+        await tap(A('diaOuvir', '[data-v="musica:dormir"]'), 400)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        tocou = [c['sons'][0].rsplit('/', 1)[-1].split('.')[0] for c in (g.get('camadas') or [])]
+        quer = [v.rsplit('/', 1)[-1].split('.')[0] for v in dia['musica:dormir']['vs']]
+        check('"Listen" plays the pick with all its layers together', sorted(tocou) == sorted(quer), [tocou, quer])
+        await tap(A('sSair'), 300)
+        check("the pick's hidden mix is not listed among saved mixes", not await page.evaluate("fundosPorUso().some(([u, l]) => l.some(x => String(x.v).includes('dia-')))"))
+        await page.evaluate("(() => { S.tela = 'ajustes'; render(); abrirCamadasFolha('pico'); })()")
+        check("Pico's sound sheet (in Settings) shows its pick too", await page.locator('#folha .cartao.dia').count() == 1)
+        await tap(A('diaPorque', '[data-v="pico"]'), 300)
+        await tap(A('diaFechar'), 300)
+        check('closing "Why it works" goes back to the sound sheet', await page.locator('#folha .cartao.dia').count() == 1 and await page.evaluate("S.folhaCamadas") == 'pico')
+        await tap(A('camFolhaFechar'), 200)
+        await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")
+
         check('no page errors', not errs, errs[:5])
         await b.close()
     falhas = [n for n, ok in resultados if not ok]

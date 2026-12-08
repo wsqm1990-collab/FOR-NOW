@@ -190,6 +190,7 @@ function viewPaz() {
   return `<section class="tela">${topo(t('peace'))}
     <p class="sub">${esc(t('peace_intro'))}</p>
     <div class="pilha">${Sessao.ordem('paz').map(x => `<button class="btn esq" data-a="paz" data-v="${x}"><span><span>${esc(tr(TEC[x].escolha))}</span><span class="det">${esc(tr(TEC[x].desc || ''))}</span></span></button>`).join('')}</div>
+    ${cartaoDia('paz')}
     <div class="secao"><h2>${esc(t('sound'))}</h2>${camadasSecao('paz')}</div>
     <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.paz !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="paz"')}</div>
   </section>`;
@@ -225,6 +226,7 @@ function viewCochilo() {
     <div class="linha"><button class="btn" data-a="cochiloMenos" aria-label="${esc(t('less_n', { n: Coch.passo(-1) }))}">− ${Coch.passo(-1)} min</button><button class="btn" data-a="cochiloMais" aria-label="${esc(t('more_n', { n: Coch.passo(1) }))}">+ ${Coch.passo(1)} min</button></div>
     <div class="grupo atalhos">${[20, 45, 60, 90, 120].map(m => `<button class="chip" data-a="cochiloDur" data-v="${m}" aria-pressed="${Coch.min === m}">${esc(fmtDur(m))}</button>`).join('')}</div>
     ${painel}
+    ${cartaoDia('cochilo')}
     <div class="secao"><h2>${esc(t('sound_while_resting'))}</h2>${camadasSecao('cochilo')}</div>
     <div class="secao"><h2>${esc(t('short_voice_start'))}</h2>${chips('ajCochiloVoz', String(!!p.cochiloVoz), [['true', t('with_voice')], ['false', t('no_voice')]])}</div>
     <div class="rodape-links">${botao('ficha', t('why'), 'discreto', 'style="width:auto" data-v="cochilo"')}${botao('preparar', t('prep_alarm'), 'discreto', 'style="width:auto"')}</div>
@@ -465,6 +467,18 @@ function viewDiagnostico() {
       ${botao('diagCompartilhar', t('share_report'))}</div>
   </section>`;
 }
+/* ----- a recomendação do dia (Dia): o mix de hoje para esta parte ou este uso da música ----- */
+function cartaoDia(chave) {
+  const p = Dia.plano(chave);
+  if (!p) return '';
+  const musica = chave.startsWith('musica:');
+  const acao = musica ? botao('diaOuvir', t('day_listen'), 'forte', `data-v="${esc(chave)}"`)
+    : Dia.emUso(chave) ? `<p class="em-uso"><span aria-hidden="true">✓</span><span>${esc(t('day_in_use'))}</span></p>` : botao('diaUsar', t('day_use'), 'forte', `data-v="${esc(chave)}"`);
+  return `<div class="cartao dia"><p class="rotulo-dia">${esc(t('day_pick'))}</p>
+    <p class="nome-dia">${esc(p.nome)}</p>
+    <p class="pequeno">${esc(resumoDo(p))}</p>
+    ${acao}${botao('diaPorque', t('day_why'), 'discreto', `data-v="${esc(chave)}"`)}</div>`;
+}
 function viewPrivacidade() {
   return `<section class="tela">${topo(t('your_data'))}
     <div class="cartao"><p>${esc(t('priv1'))}</p><p>${esc(t('priv2'))}</p><p>${esc(t('priv3'))}</p></div>
@@ -491,7 +505,7 @@ function botaoSom(modo) {
 function abrirCamadasFolha(m) {
   S.folhaCamadas = m;
   S.folhaCam = null;
-  abrirFolha(`<p class="pergunta">${esc(t('layers_of', { s: nomeSecao(m) }))}</p>${camadasSecao(m)}${botao('camFolhaFechar', t('done_word'), 'forte')}`);
+  abrirFolha(`<p class="pergunta">${esc(t('layers_of', { s: nomeSecao(m) }))}</p>${cartaoDia(m)}${camadasSecao(m)}${botao('camFolhaFechar', t('done_word'), 'forte')}`);
 }
 /* depois de mexer numa camada: redesenha a folha aberta ou a tela */
 function redesenharCamadas(m) {
@@ -617,6 +631,7 @@ function viewRespirar() {
     <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.respirar !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="respirar"')}
       ${p.voz.respirar !== false ? `<p class="pequeno">${esc(t('count_seconds_det'))}</p>${chips('respContar', String(r.contar !== false), [['true', t('count_seconds')], ['false', t('count_phases_only')]])}` : ''}</div>
     <div class="secao"><h2>${esc(t('vibration'))}</h2>${chips('respVib', String(r.vib !== false), [['true', t('on')], ['false', t('off')]])}</div>
+    ${cartaoDia('respirar')}
     <div class="secao"><h2>${esc(t('background'))}</h2>${camadasSecao('respirar')}</div>
   </section>`;
 }
@@ -667,6 +682,7 @@ function viewMusica() {
     <p class="pergunta-uso">${esc(t('music_what_for'))}</p>
     <div class="usos">${USOS.map(tile).join('')}</div>
     <p class="sub centro uso-det">${esc(tr(USO_DET[uso]))}</p>
+    ${cartaoDia('musica:' + uso)}
     ${grupos.map(([k, l, d]) => `<div class="secao"><h2>${esc(t(k))}</h2>${d ? `<p class="pequeno">${esc(t(d))}</p>` : ''}<div class="lista-inicio">${l.map(linhaFundo).join('')}</div></div>`).join('')}
     ${temMidia() ? `<button class="linha-item criar-mix" data-a="mixNovo">${icone('mix')}<span class="txt"><span class="t">${esc(t('mix_create'))}</span><span class="d">${esc(t('mix_create_det'))}</span></span></button>` : ''}
     <div class="secao ajustes-musica"><h2>${esc(t('music_settings'))}</h2>
@@ -883,6 +899,7 @@ function viewTreino() {
     <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('treinoMin', String(p.min), [30, 45, 60, 90].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rest_between'))}</h2>${chips('treinoDesc', String(p.descanso), [60, 90, 120, 180].map(n => [String(n), `${n} s`]))}</div>
     <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('layers_quick'))}</p>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', v => Secao.tem('treino', v))}</div>
+    ${cartaoDia('treino')}
     <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('treino')}</div>
     ${botao('treinoComecar', t('workout_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('workout_assist'), 'discreto', `data-v="${esc(t('workout_ask'))}"`) : ''}
@@ -897,6 +914,7 @@ function viewEstudo() {
     <div class="secao"><h2>${esc(t('break_block'))}</h2>${chips('estudoPausa', String(p.pausa), [5, 10].map(n => [String(n), t('min_x', { n })]))}</div>
     <div class="secao"><h2>${esc(t('rounds'))}</h2>${chips('estudoRodadas', String(p.rodadas), [1, 2, 3, 4].map(n => [String(n), String(n)]))}</div>
     <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))} ${esc(t('layers_quick'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', v => v === 'silencio' ? !Secao.camadas('estudo').length : Secao.tem('estudo', v))}</div>
+    ${cartaoDia('estudo')}
     <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('estudo')}</div>
     ${botao('estudoComecar', t('study_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('study_assist'), 'discreto', `data-v="${esc(t('study_ask'))}"`) : ''}

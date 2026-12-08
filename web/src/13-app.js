@@ -99,6 +99,21 @@ const ACT = {
     else { fecharFolha(); render(); }
   },
   camFolha: el => abrirCamadasFolha(el.dataset.m),
+  diaUsar: el => {
+    if (!Dia.usar(el.dataset.v)) return;
+    aviso(t('day_used_toast'));
+    if (S.folhaCamadas === el.dataset.v) abrirCamadasFolha(el.dataset.v); else render();
+  },
+  diaOuvir: el => Dia.ouvir(el.dataset.v),
+  diaPorque: el => {
+    const p = Dia.plano(el.dataset.v);
+    if (!p) return;
+    /* aberto de dentro da folha das camadas (Pico, Madrugada): ao fechar, ela volta */
+    S.diaVoltar = S.folhaCamadas || null;
+    S.folhaCamadas = null;
+    abrirFolha(`<p class="pergunta">${esc(p.nome)}</p><p class="pequeno">${esc(t('day_pick_det'))}</p>${notasCiencia(p.notas)}${botao('diaFechar', t('done_word'), 'forte')}`);
+  },
+  diaFechar: () => { const m = S.diaVoltar; S.diaVoltar = null; fecharFolha(); if (m) abrirCamadasFolha(m); },
   camFolhaFechar: () => { S.folhaCamadas = null; S.folhaCam = null; Secao.parar(); fecharFolha(); render(); },
   camTirar: el => { Secao.tirar(el.dataset.m, el.dataset.v); redesenharCamadas(el.dataset.m); },
   camOuvir: el => { const m = el.dataset.m; if (Secao.ouvindo(m)) Secao.parar(); else Secao.ouvir(m); redesenharCamadas(m); },

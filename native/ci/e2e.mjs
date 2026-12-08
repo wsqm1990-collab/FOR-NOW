@@ -176,6 +176,8 @@ async function main() {
   const semPermissao = await ev(`!!document.querySelector('[data-a="cochiloAutorizar"]') || !!document.querySelector('[data-a="cochiloComecar"]')`);
   check('nap screen shows either Start or the honest "not guaranteed" panel', semPermissao);
   await cabe('nap');
+  const dia = await ev(`(() => { const p = Dia.plano('cochilo'); return p && { nome: p.nome, vs: p.camadas.map(c => c.v) }; })()`);
+  check("the nap screen shows today's pick, built from sounds on the phone", dia && dia.vs.length && await ev(`!!document.querySelector('.cartao.dia')`), dia, false);
   screen('06-nap-before');
   adb('shell', 'appops', 'set', PKG, 'SCHEDULE_EXACT_ALARM', 'allow');
   adb('shell', 'pm', 'grant', PKG, 'android.permission.POST_NOTIFICATIONS');
