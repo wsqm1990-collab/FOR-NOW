@@ -297,9 +297,12 @@ async function main() {
   screen('15-music-playing');
   await click(A('musProxima'), 4000);
   let lcm = logcat();
-  // A Chopin nocturne is "to relax": it goes on with the other songs of that list
-  check('music: the chosen song plays', /som midia\/musicas\/R01\.ogg \(1\/4\)/.test(lcm), (lcm.match(/som [^\n]+/g) || []).slice(0, 6));
-  check('music: Next goes smoothly to the next song of the same list', /som midia\/musicas\/R04\.ogg \(2\/4\)/.test(lcm), (lcm.match(/som [^\n]+/g) || []).slice(0, 6));
+  // A Chopin nocturne is "to relax": it goes on with the other songs of that list (read from the app,
+  // so a new song in the list doesn't break the check)
+  const listaRelax = await ev(`Mus.lista('R01', 'uso')`) || [];
+  const nRelax = listaRelax.length;
+  check('music: the chosen song plays', nRelax > 1 && lcm.includes(`som midia/musicas/R01.ogg (1/${nRelax})`), (lcm.match(/som [^\n]+/g) || []).slice(0, 6));
+  check('music: Next goes smoothly to the next song of the same list', nRelax > 1 && lcm.includes(`som ${listaRelax[1]} (2/${nRelax})`), [listaRelax, (lcm.match(/som [^\n]+/g) || []).slice(0, 6)]);
   check('the screen shows the new song', await waitFor(`Guia.g && Guia.g.faixa === 1`, 6000), await ev(`Guia.g && Guia.g.faixa`), false);
   await click(A('sSair'), 800);
 
