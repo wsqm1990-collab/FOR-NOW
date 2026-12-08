@@ -36,10 +36,10 @@ const SOBRE = {
     notas: ['natureza', 'mascara', 'constante'],
   },
   'midia/sons/N06.ogg': {
-    serve: ['Slow down at night, with rain heard from indoors.', 'Desacelerar à noite, com a chuva ouvida de dentro de casa.', 'Bajar el ritmo de noche, con la lluvia oída desde dentro de casa.'],
-    porque: ['Heard from indoors, rain is steady and deeper, without the hiss: low sounds feel softer than high ones, and the steady sound covers other noises.',
-      'Ouvida de dentro, a chuva é constante e mais grave, sem o chiado: sons graves soam mais macios que os agudos, e o som contínuo cobre outros barulhos.',
-      'Oída desde dentro, la lluvia es constante y más grave, sin el siseo: los sonidos graves se sienten más suaves que los agudos, y el sonido continuo tapa otros ruidos.'],
+    serve: ['Slow down at night, with rain heard from a covered porch.', 'Desacelerar à noite, com a chuva ouvida de uma varanda coberta.', 'Bajar el ritmo de noche, con la lluvia oída desde un porche techado.'],
+    porque: ['Heard from under a roof, rain is steady and deeper, without the hiss: low sounds feel softer than high ones, and the steady sound covers other noises.',
+      'Ouvida debaixo de um teto, a chuva é constante e mais grave, sem o chiado: sons graves soam mais macios que os agudos, e o som contínuo cobre outros barulhos.',
+      'Oída bajo techo, la lluvia es constante y más grave, sin el siseo: los sonidos graves se sienten más suaves que los agudos, y el sonido continuo tapa otros ruidos.'],
     notas: ['natureza', 'agudos', 'mascara'],
   },
   'midia/sons/N02.ogg': {
@@ -50,10 +50,10 @@ const SOBRE = {
     notas: ['natureza', 'constante'],
   },
   'midia/sons/N03.ogg': {
-    serve: ['Sleep with a soft sound of the countryside at night.', 'Dormir com um som suave de campo à noite.', 'Dormir con un sonido suave de campo de noche.'],
-    porque: ['Crickets sing in a regular, predictable pattern that the brain stops noticing after a few minutes. Keep it low: crickets are high-pitched, and high sounds call more attention.',
-      'Os grilos cantam num padrão regular e previsível, que o cérebro deixa de notar depois de alguns minutos. Deixe baixo: grilo é agudo, e sons agudos chamam mais atenção.',
-      'Los grillos cantan en un patrón regular y predecible que el cerebro deja de notar tras unos minutos. Déjalo bajo: el grillo es agudo, y los sonidos agudos llaman más la atención.'],
+    serve: ['Sleep with the soft sound of a forest at nightfall.', 'Dormir com o som suave de uma floresta ao anoitecer.', 'Dormir con el sonido suave de un bosque al anochecer.'],
+    porque: ['Night insects sing in a regular, predictable pattern that the brain stops noticing after a few minutes. Keep it low: their song is high-pitched, and high sounds call more attention.',
+      'Os insetos da noite cantam num padrão regular e previsível, que o cérebro deixa de notar depois de alguns minutos. Deixe baixo: o canto deles é agudo, e sons agudos chamam mais atenção.',
+      'Los insectos de la noche cantan en un patrón regular y predecible que el cerebro deja de notar tras unos minutos. Déjalo bajo: su canto es agudo, y los sonidos agudos llaman más la atención.'],
     notas: ['natureza', 'constante', 'agudos'],
   },
   'midia/sons/N04.ogg': {

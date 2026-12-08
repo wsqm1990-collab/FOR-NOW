@@ -943,10 +943,16 @@ function idiomaSugerido() {
 }
 
 /* créditos dos sons (gravações reais livres) */
+const LICENCAS = { 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', CC0: 'https://creativecommons.org/publicdomain/zero/1.0/' };
 function viewCreditos() {
   const linhas = (typeof CREDITOS !== 'undefined' ? CREDITOS : []).map(c => {
     const nome = nomeSom(c.id.startsWith('N') ? `midia/sons/${c.id}.ogg` : `midia/musicas/${c.id}.ogg`);
-    return `<div class="item"><div class="txt"><b>${esc(nome)}</b><div class="pequeno">${esc(c.titulo)}${c.autor ? ', ' + esc(c.autor) : ''}. ${esc(c.fonte)}, ${esc(c.licenca)}.</div></div></div>`;
+    /* CC BY asks for the author, a link to the recording and to the licence: the page opens in the browser.
+       Links straight to an audio file stay plain text (tapping them would only download it). */
+    const pagina = c.url && !/\.(flac|mp3|ogg|wav)$/i.test(c.url);
+    const fonte = pagina ? `<a href="#" data-a="link" data-v="${esc(c.url)}">${esc(c.fonte)}</a>` : esc(c.fonte);
+    const lic = LICENCAS[c.licenca] ? `<a href="#" data-a="link" data-v="${LICENCAS[c.licenca]}">${esc(c.licenca).replace(/ /g, '&nbsp;')}</a>` : esc(c.licenca);
+    return `<div class="item"><div class="txt"><b>${esc(nome)}</b><div class="pequeno">${esc(c.titulo)}${c.autor ? ', ' + esc(c.autor) : ''}. ${fonte}, ${lic}.</div></div></div>`;
   }).join('');
   return `<section class="tela">${topo(t('credits'))}<p class="sub">${esc(t('credits_det'))}</p><div class="pilha">${linhas}</div></section>`;
 }

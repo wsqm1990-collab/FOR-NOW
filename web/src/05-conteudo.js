@@ -41,10 +41,10 @@ const FONTES = {
 const SONS = [
   ['silencio', ['Silence', 'Silêncio', 'Silencio'], 'base'],
   /* gravações reais (BigSoundBank, CC0) */
-  ['midia/sons/N01.ogg', ['Summer rain', 'Chuva de verão', 'Lluvia de verano'], 'natureza'],
-  ['midia/sons/N06.ogg', ['Rain on a tent', 'Chuva na barraca', 'Lluvia en la carpa'], 'natureza'],
+  ['midia/sons/N01.ogg', ['Forest rain', 'Chuva na floresta', 'Lluvia en el bosque'], 'natureza'],
+  ['midia/sons/N06.ogg', ['Rain on the porch', 'Chuva na varanda', 'Lluvia en el porche'], 'natureza'],
   ['midia/sons/N02.ogg', ['Sea', 'Mar', 'Mar'], 'natureza'],
-  ['midia/sons/N03.ogg', ['Countryside night', 'Noite no campo', 'Noche en el campo'], 'natureza'],
+  ['midia/sons/N03.ogg', ['Forest at nightfall', 'Floresta ao anoitecer', 'Bosque al anochecer'], 'natureza'],
   ['midia/sons/N04.ogg', ['Stream', 'Riacho', 'Arroyo'], 'natureza'],
   ['midia/sons/N05.ogg', ['Fireplace', 'Lareira', 'Chimenea'], 'natureza'],
   /* ruídos (feitos em código: tools/binaural.py) */
@@ -193,12 +193,12 @@ const USO_DET = {
   dormir: ['To fall asleep: low, slow, barely changing.', 'Para pegar no sono: grave, lento, quase sem mudar.', 'Para dormirte: grave, lento, casi sin cambios.'],
 };
 const PERFIL = {
-  'midia/sons/N01.ogg': [[0.10, 0.35, 0.10, 0.45], ['Real summer rain, heavy drops on a terrace', 'Chuva de verão de verdade, gotas grossas num terraço', 'Lluvia de verano real, gotas gruesas en una terraza']],
-  'midia/sons/N06.ogg': [[0.10, 0.30, 0.15, 0.45], ['Real rain on a tent, steady', 'Chuva de verdade batendo numa barraca, constante', 'Lluvia real sobre una carpa, constante']],
+  'midia/sons/N01.ogg': [[0.10, 0.35, 0.10, 0.45], ['Real rain in a tropical forest, recorded in 3D: best with headphones', 'Chuva de verdade numa floresta tropical, gravada em 3D: melhor com fones', 'Lluvia real en un bosque tropical, grabada en 3D: mejor con auriculares']],
+  'midia/sons/N06.ogg': [[0.10, 0.30, 0.15, 0.45], ['Real rain at night, heard from a covered porch', 'Chuva de verdade à noite, ouvida de uma varanda coberta', 'Lluvia real de noche, oída desde un porche techado']],
   'midia/sons/N02.ogg': [[0.30, 0.05, 0.50, 0.15], ['Real small waves, at the pace of a calm breath', 'Ondas pequenas de verdade, no ritmo de uma respiração calma', 'Olas pequeñas reales, al ritmo de una respiración tranquila']],
-  'midia/sons/N03.ogg': [[0.25, 0.05, 0.10, 0.60], ['Crickets on a countryside night, recorded live', 'Grilos numa noite de campo, gravados ao vivo', 'Grillos en una noche de campo, grabados en vivo']],
-  'midia/sons/N04.ogg': [[0.30, 0.50, 0.15, 0.05], ['A real mountain stream, clear and continuous', 'Riacho de montanha de verdade, claro e contínuo', 'Arroyo de montaña real, claro y continuo']],
-  'midia/sons/N05.ogg': [[0.60, 0.10, 0.15, 0.15], ['A real fireplace, soft crackling', 'Lareira de verdade, estalos suaves', 'Chimenea real, crujidos suaves']],
+  'midia/sons/N03.ogg': [[0.25, 0.05, 0.10, 0.60], ['Insects at nightfall in a pine forest, recorded in 3D: best with headphones', 'Insetos ao anoitecer numa floresta de pinheiros, gravados em 3D: melhor com fones', 'Insectos al anochecer en un pinar, grabados en 3D: mejor con auriculares']],
+  'midia/sons/N04.ogg': [[0.30, 0.50, 0.15, 0.05], ['A real small river in the woods, with birds', 'Um riacho de verdade na mata, com passarinhos', 'Un arroyo real en el bosque, con pájaros']],
+  'midia/sons/N05.ogg': [[0.60, 0.10, 0.15, 0.15], ['Logs burning in a real fireplace, soft crackling', 'Lenha queimando numa lareira de verdade, estalos suaves', 'Leña ardiendo en una chimenea real, chasquidos suaves']],
   'midia/ruidos/marrom.ogg': [[0.05, 0.50, 0.10, 0.35], ['Deep, even noise, like a distant river; covers other sounds', 'Ruído grave e uniforme, como um rio distante; cobre outros barulhos', 'Ruido grave y uniforme, como un río lejano; tapa otros ruidos']],
   'midia/ruidos/rosa.ogg': [[0.10, 0.25, 0.15, 0.50], ['Balanced noise, like fine steady rain', 'Ruído equilibrado, como chuva fina e constante', 'Ruido equilibrado, como lluvia fina y constante']],
   'midia/ruidos/branco.ogg': [[0.05, 0.65, 0.05, 0.25], ['Even hiss that covers voices and noise', 'Chiado uniforme que cobre vozes e barulhos', 'Siseo uniforme que tapa voces y ruidos']],

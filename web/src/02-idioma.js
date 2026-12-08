@@ -360,7 +360,7 @@ const STR = {
   lang_use_pt: ['Use Portuguese', 'Usar português', 'Usar portugués'],
   lang_use_es: ['Use Spanish', 'Usar espanhol', 'Usar español'],
   credits: ['Sound credits', 'Créditos dos sons', 'Créditos de los sonidos'],
-  credits_det: ['Real recordings, free to use (CC0 or public domain). Voices and some songs were made with ElevenLabs.', 'Gravações reais, livres para uso (CC0 ou domínio público). As vozes e algumas músicas foram feitas com ElevenLabs.', 'Grabaciones reales, de uso libre (CC0 o dominio público). Las voces y algunas canciones se hicieron con ElevenLabs.'],
+  credits_det: ['Real recordings, free to use (CC0, CC BY 4.0 or public domain). For the app they were trimmed, looped and leveled; the 8D versions also drift from side to side. Voices and some songs were made with ElevenLabs.', 'Gravações reais, livres para uso (CC0, CC BY 4.0 ou domínio público). Para o app, foram cortadas, postas em repetição e tiveram o volume ajustado; as versões 8D também passeiam de um lado para o outro. As vozes e algumas músicas foram feitas com ElevenLabs.', 'Grabaciones reales, de uso libre (CC0, CC BY 4.0 o dominio público). Para la app, se recortaron, se pusieron en bucle y se ajustó su volumen; las versiones 8D además van de un lado a otro. Las voces y algunas canciones se hicieron con ElevenLabs.'],
   mix_create: ['Create my mix', 'Criar meu mix', 'Crear mi mezcla'],
   mix_create_det: ['A song with rain, noise or binaural underneath, each at its own volume', 'Uma música com chuva, ruído ou binaural por baixo, cada um no seu volume', 'Una canción con lluvia, ruido o binaural debajo, cada uno a su volumen'],
   mix_edit: ['Edit mix', 'Editar mix', 'Editar mezcla'],

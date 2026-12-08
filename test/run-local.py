@@ -397,7 +397,7 @@ async def main():
         check('the music screen asks what it is for: relax, focus, soothe, sleep', tiles == ['Relax', 'Focus', 'Soothe', 'Sleep'], tiles)
         await tap(A('musUso', '[data-v="dormir"]'), 300)
         sono = (await page.locator('section').first.inner_text()).replace('\xa0', ' ')
-        check('each sound and song says why (real rain and Satie, under Sleep)', 'Summer rain' in sono and 'Real summer rain, heavy drops on a terrace' in sono and 'Satie: Gymnopédie No. 1' in sono and 'Binaural delta, 2 Hz' in sono, sono[:300])
+        check('each sound and song says why (real rain and Satie, under Sleep)', 'Forest rain' in sono and 'Real rain in a tropical forest, recorded in 3D: best with headphones' in sono and 'Satie: Gymnopédie No. 1' in sono and 'Binaural delta, 2 Hz' in sono, sono[:300])
         grupos = [x.strip() for x in await page.locator('section .secao h2').all_inner_texts()]
         check('inside a purpose, songs, real nature, tones and frequencies are apart', grupos[:4] == ['Music', 'Nature, recorded live', 'Noise and binaural tones', 'Frequencies'], grupos)
         check('the frequencies say what tradition uses them for, and that it is tradition', '174 Hz' in sono and 'Traditionally: safety and relief' in sono and 'not from studies' in sono, sono[-400:])
@@ -827,8 +827,13 @@ async def main():
         # ---- credits of the real recordings
         await page.evaluate("(() => { S.tela = 'ajustes'; render(); })()")
         await tap(A('creditos'), 300)
-        cred = await page.locator('section').first.inner_text()
-        check('settings lists who recorded the real sounds and their free licence', 'BigSoundBank' in cred and 'Summer rain' in cred and 'Satie' in cred and 'CC0' in cred and 'public domain' in cred.lower(), cred[:200])
+        cred = (await page.locator('section').first.inner_text()).replace('\xa0', ' ')   # licence names keep their spaces unbroken
+        check('settings lists who recorded the real sounds and their free licence', 'BigSoundBank' in cred and 'Forest rain' in cred and 'Satie' in cred and 'CC0' in cred and 'public domain' in cred.lower(), cred[:200])
+        n_pagina = await page.locator('[data-a="link"][data-v="https://freesound.org/s/183162/"]').count()
+        n_licenca = await page.locator('[data-a="link"][data-v="https://creativecommons.org/licenses/by/4.0/"]').count()
+        n_arquivo = await page.locator('[data-a="link"][data-v$=".flac"]').count()
+        check('the CC BY recordings name their author, link the recording and the licence, and say what was changed', 'tim.kahn' in cred and 'kevp888' in cred and 'juskiddink' in cred and 'CC BY 4.0' in cred and 'trimmed, looped and leveled' in cred
+              and n_pagina == 1 and n_licenca == 3 and n_arquivo == 0, (n_pagina, n_licenca, n_arquivo, cred[:300]))
         await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")
 
         # ---- every sentence the app can say in English has a recording, in both voices (calm human voices)

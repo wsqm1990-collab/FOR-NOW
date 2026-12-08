@@ -45,8 +45,8 @@ const AVISO_MIX = ["This raises the odds but doesn't guarantee it: everyone reac
 
 /* nomes curtos para o nome do mix ("Chuva e Satie para dormir") */
 const NOME_CURTO = {
-  'midia/sons/N01.ogg': ['Rain', 'Chuva', 'Lluvia'], 'midia/sons/N06.ogg': ['Tent rain', 'Chuva na barraca', 'Lluvia en la carpa'],
-  'midia/sons/N02.ogg': ['Sea', 'Mar', 'Mar'], 'midia/sons/N03.ogg': ['Country night', 'Noite no campo', 'Noche de campo'],
+  'midia/sons/N01.ogg': ['Rain', 'Chuva', 'Lluvia'], 'midia/sons/N06.ogg': ['Porch rain', 'Chuva na varanda', 'Lluvia en el porche'],
+  'midia/sons/N02.ogg': ['Sea', 'Mar', 'Mar'], 'midia/sons/N03.ogg': ['Night forest', 'Floresta à noite', 'Bosque de noche'],
   'midia/sons/N04.ogg': ['Stream', 'Riacho', 'Arroyo'], 'midia/sons/N05.ogg': ['Fireplace', 'Lareira', 'Chimenea'],
   'midia/ruidos/marrom.ogg': ['Brown noise', 'Ruído marrom', 'Ruido marrón'], 'midia/ruidos/rosa.ogg': ['Pink noise', 'Ruído rosa', 'Ruido rosa'],
   'midia/ruidos/branco.ogg': ['White noise', 'Ruído branco', 'Ruido blanco'],

@@ -26,12 +26,12 @@ const PALAVRAS_OBJ = [
   [/\b(distra\w*|tdah|adhd|hiperativ\w*|dispers\w*)\b/, { focar: 1 }, 'distrai'],
 ];
 const PALAVRAS_SOM = [
-  [/\b(barrac\w*|tenda|tent|carpa|cabana|cabin|telhado|roof|techo)\b/, 'midia/sons/N06.ogg'],
+  [/\b(varanda|alpendre|porch|porche|barrac\w*|tenda|tent|carpa|cabana|cabin|telhado|roof|techo)\b/, 'midia/sons/N06.ogg'],
   [/\b(chuv\w*|rain\w*|lluvi\w*|garoa|tempestade|storm\w*|tormenta|chove\w*|chover)\b/, 'midia/sons/N01.ogg'],
   [/\b(mar|praia|ondas?|ocean\w*|sea|beach|waves?|playa|olas?|oceano)\b/, 'midia/sons/N02.ogg'],
   [/\b(riach\w*|rio|corrego|cachoeir\w*|stream|river|brook|creek|waterfall|arroyo|cascada)\b/, 'midia/sons/N04.ogg'],
   [/\b(lareir\w*|fogueir\w*|fogo|fire\w*|chimenea|hoguera|fuego|brasas?)\b/, 'midia/sons/N05.ogg'],
-  [/\b(grilos?|crickets?|grillos?|campo|countryside|fazenda|floresta|mata|forest|bosque|selva)\b/, 'midia/sons/N03.ogg'],
+  [/\b(grilos?|crickets?|grillos?|insetos?|insects?|insectos?|pinheir\w*|pines?|pinar|anoitecer|nightfall|anochecer|campo|countryside|fazenda|floresta|mata|forest|bosque|selva)\b/, 'midia/sons/N03.ogg'],
   [/\b(ruido marrom|brown noise|ruido marron)\b/, 'midia/ruidos/marrom.ogg'],
   [/\b(ruido rosa|pink noise)\b/, 'midia/ruidos/rosa.ogg'],
   [/\b(ruido branco|white noise|ruido blanco)\b/, 'midia/ruidos/branco.ogg'],
