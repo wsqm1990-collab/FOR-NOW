@@ -1,18 +1,6 @@
-guardou pt-masculina-V17-t1.mp3 (66 KB)
-guardou pt-masculina-V18-t1.mp3 (109 KB)
-guardou en-feminina-E16-t1.mp3 (62 KB)
-guardou en-masculina-E16-t1.mp3 (61 KB)
-guardou en-masculina-E17-t1.mp3 (109 KB)
-guardou en-masculina-E18-t1.mp3 (115 KB)
-  pt/masculina: 1 frases cortadas pelas pausas (ganho -0.3 dB)
-pt/masculina V17: 1 de 1 frases
-  pt/masculina: 1 frases cortadas pelas pausas (ganho -0.3 dB)
-pt/masculina V18: 1 de 1 frases
-  en/feminina: 1 frases cortadas pelas pausas (ganho +16.0 dB)
-en/feminina E16: 1 de 1 frases
-  en/masculina: 1 frases cortadas pelas pausas (ganho -0.4 dB)
-en/masculina E16: 1 de 1 frases
-  en/masculina: 1 frases cortadas pelas pausas (ganho +0.4 dB)
-en/masculina E17: 1 de 1 frases
-  en/masculina: 1 frases cortadas pelas pausas (ganho -1.9 dB)
-en/masculina E18: 1 de 1 frases
+guardou pt-feminina-V19-t1.mp3 (37 KB)
+guardou pt-masculina-V19-t1.mp3 (37 KB)
+  pt/feminina: 1 frases cortadas pelas pausas (ganho +4.2 dB)
+pt/feminina V19: 1 de 1 frases
+  pt/masculina: 1 frases cortadas pelas pausas (ganho +5.4 dB)
+pt/masculina V19: 1 de 1 frases
