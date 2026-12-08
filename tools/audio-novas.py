@@ -55,8 +55,30 @@ def cortar(lang, blocos, voz, tomada, url, tmp):
     return mapa, out
 
 
+def guardar_fontes(cfg):
+    """Keeps every take in the repository (audio/fontes-voz/), since the links expire: the blocks
+    can then be cut again later without asking ElevenLabs for new ones."""
+    pasta = os.path.join(RAIZ, 'audio', 'fontes-voz')
+    os.makedirs(pasta, exist_ok=True)
+    for it in cfg['itens']:
+        for k, url in enumerate(it['tomadas']):
+            dest = os.path.join(pasta, f"{it['idioma']}-{it['voz']}-{it['bloco']}-t{k + 1}.mp3")
+            if os.path.exists(dest):
+                continue
+            try:
+                baixar(url, dest)
+                rel.append(f'guardou {os.path.basename(dest)} ({os.path.getsize(dest) // 1024} KB)')
+            except Exception as e:  # noqa: BLE001
+                rel.append(f'não guardou {os.path.basename(dest)}: {e}')
+
+
 def main():
     cfg = json.load(open(sys.argv[1], encoding='utf-8'))
+    guardar_fontes(cfg)
+    if cfg.get('so_guardar'):
+        open(os.path.join(RAIZ, 'audio', 'vozes-novas-relatorio.txt'), 'w', encoding='utf-8').write('\n'.join(rel) + '\n')
+        print('\n'.join(rel))
+        return
     novos = {}
     with tempfile.TemporaryDirectory() as tmp:
         for it in cfg['itens']:

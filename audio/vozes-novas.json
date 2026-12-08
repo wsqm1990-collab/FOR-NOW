@@ -1,5 +1,5 @@
 {
- "nota": "Blocos de voz novos (ElevenLabs eleven_v4, mesmas vozes do app: Miranda e Bruno em português, Emily e Jerry B. em inglês), 8 Dez 2026, para a respiração contada. Os links valem algumas horas; tools/audio-novas.py corta cada bloco em frases (pelo que é falado) e junta os clipes aos que o app já tem, sem mexer nos outros.",
+ "nota": "Blocos de voz novos (ElevenLabs eleven_v4, mesmas vozes do app: Miranda e Bruno em português, Emily e Jerry B. em inglês), 8 Dez 2026, para a respiração contada. Os links valem algumas horas; tools/audio-novas.py corta cada bloco em frases (pelo que é falado) e junta os clipes aos que o app já tem, sem mexer nos outros. Com so_guardar, só guarda as tomadas em audio/fontes-voz/ (para cortar de novo sem novos links).",
  "itens": [
   {
    "idioma": "pt",
@@ -37,5 +37,6 @@
     "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/QNXkeiixPBNaBeLRnHXx/drnhkvJ4GbmLOvMvMo49/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=uNH-8KdcQS6d71i94Tm28v2k2sk="
    ]
   }
- ]
+ ],
+ "so_guardar": true
 }

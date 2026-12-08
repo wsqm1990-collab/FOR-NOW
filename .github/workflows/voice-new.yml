@@ -40,7 +40,7 @@ jobs:
 
       - name: Save on this branch
         run: |
-          git add native/midia/voz native/midia/voz-en web/src/voz-pt.json web/src/voz-en.json audio/vozes-novas-relatorio.txt
+          git add native/midia/voz native/midia/voz-en web/src/voz-pt.json web/src/voz-en.json audio/vozes-novas-relatorio.txt audio/fontes-voz
           if ! git diff --cached --quiet; then
             git -c user.name="For Now build" -c user.email="build@users.noreply.github.com" commit -qm "New voice lines for the app (run ${{ github.run_number }})"
             for i in 1 2 3; do git pull -q --rebase origin proxima-versao && git push -q origin HEAD:proxima-versao && break; sleep 5; done
