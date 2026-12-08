@@ -1,6 +1,7 @@
 /* ---------- respirar: exercícios guiados por um círculo ----------
-   Com a contagem (o padrão), a voz gravada diz cada fase e conta os segundos em todas as voltas,
-   para não precisar olhar a tela; sem ela, guia as duas primeiras voltas e depois ficam o círculo
+   Com a voz em todas as voltas (o padrão), a voz gravada diz só a fase no começo de cada uma
+   ("Inspire", "Expire"), sem contar os segundos, para não precisar olhar a tela; sem ela, guia as
+   duas primeiras voltas e depois ficam o círculo
    e uma vibração curta a cada fase. O Android cuida do tempo, com a tela ligada ou não; a tela só
    acompanha. Os tempos são exatos: a frase nunca estica uma fase (cada palavra cabe em 1 s). */
 const Resp = {
@@ -9,8 +10,7 @@ const Resp = {
     const l = prefs().respirar.livre;
     return [['in', l.in], ['hold', l.hold], ['out', l.out], ['pausa', l.pausa]].filter(([, s]) => s > 0);
   },
-  /* [texto, segundos, vibração ms, fase, número da fase] — com a contagem, uma fase vira passos de
-     1 s com o mesmo número, e o círculo segue a fase inteira */
+  /* [texto, segundos, vibração ms, fase, número da fase]: um passo por fase, e o círculo segue a fase inteira */
   passos(ex, minutos, vib, contar) {
     const def = RESP[ex], fases = this.fasesDe(ex);
     const ciclo = fases.reduce((a, [, s]) => a + s, 0) || 1;
@@ -26,13 +26,7 @@ const Resp = {
       for (const [f, s] of fases) {
         const v = vib ? 35 : 0;
         if (!contar) out.push([c < 2 ? tr(RESP_FALA[f][c ? 1 : 0]) : '', s, v, f, k]);
-        else if (s < 1.5) out.push([tr(RESP_CONTA[f]), s, v, f, k]);
-        else {
-          const inteiros = Math.floor(s + 1e-6), resto = Math.round((s - inteiros) * 1000) / 1000;
-          out.push([tr(RESP_CONTA[f]), 1, v, f, k]);
-          for (let i = 2; i <= inteiros; i++) out.push([NUM_FALA[i] ? tr(NUM_FALA[i]) : '', 1, 0, f, k]);
-          if (resto > 0.05) out.push(['', resto, 0, f, k]);
-        }
+        else out.push([tr(RESP_CONTA[f]), s, v, f, k]);
         k++;
       }
     }

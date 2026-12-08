@@ -467,9 +467,10 @@ const MADRUGADA_DESPERTO = [
 ];
 
 /* ---------- respiração guiada ----------
-   Cada exercício é uma lista de fases [tipo, segundos]. Com a contagem ligada, a voz diz a fase e
-   conta os segundos em todas as voltas ("Inspire, dois, três, quatro"); sem ela, a voz guia as duas
-   primeiras voltas e depois ficam o círculo e uma vibração curta a cada fase. */
+   Cada exercício é uma lista de fases [tipo, segundos]. Com a voz em todas as voltas (o padrão), ela diz
+   só a fase, no começo de cada uma ("Inspire", "Expire"), sem contar os segundos: o Walter não gostou da
+   contagem (dez 2026). Sem ela, a voz guia as duas primeiras voltas e depois ficam o círculo e uma
+   vibração curta a cada fase. */
 const RESP = {
   quadrada: {
     nome: ['Box breathing', 'Respiração quadrada', 'Respiración cuadrada'],
@@ -522,10 +523,8 @@ const RESP_FALA = {
   outLonga: [['And let it all out, slowly.', 'E solte tudo, bem devagar.', 'Y suéltalo todo, despacio.'], ['Breathe out.', 'Solte.', 'Suelta.']],
   pausa: [['Pause.', 'Pausa.', 'Pausa.'], ['Pause.', 'Pausa.', 'Pausa.']],
 };
-/* com a contagem: uma palavra curta no começo de cada fase (cabe em 1 s) e depois os segundos */
-const RESP_CONTA = { in: ['In.', 'Inspire.', 'Inhala.'], in2: ['More air.', 'Mais ar.', 'Más aire.'], hold: ['Hold.', 'Segure.', 'Sostén.'], out: ['Out.', 'Solte.', 'Suelta.'], outLonga: ['Out.', 'Solte.', 'Suelta.'], pausa: ['Pause.', 'Pausa.', 'Pausa.'] };
-const NUM_FALA = [null, null, ['Two.', 'Dois.', 'Dos.'], ['Three.', 'Três.', 'Tres.'], ['Four.', 'Quatro.', 'Cuatro.'], ['Five.', 'Cinco.', 'Cinco.'], ['Six.', 'Seis.', 'Seis.'],
-  ['Seven.', 'Sete.', 'Siete.'], ['Eight.', 'Oito.', 'Ocho.'], ['Nine.', 'Nove.', 'Nueve.'], ['Ten.', 'Dez.', 'Diez.'], ['Eleven.', 'Onze.', 'Once.'], ['Twelve.', 'Doze.', 'Doce.']];
+/* com a voz em todas as voltas: uma palavra curta no começo de cada fase (cabe em 1 s), e nada mais até a próxima */
+const RESP_CONTA = { in: ['Breathe in.', 'Inspire.', 'Inhala.'], in2: ['More air.', 'Mais ar.', 'Más aire.'], hold: ['Hold.', 'Segure.', 'Sostén.'], out: ['Breathe out.', 'Expire.', 'Exhala.'], outLonga: ['Breathe out.', 'Expire.', 'Exhala.'], pausa: ['Pause.', 'Pausa.', 'Pausa.'] };
 const RESP_ROTULO = { in: ['Breathe in', 'Inspire', 'Inhala'], in2: ['A little more', 'Mais um pouco', 'Un poco más'], hold: ['Hold', 'Segure', 'Sostén'], out: ['Breathe out', 'Solte', 'Suelta'], outLonga: ['Breathe out', 'Solte', 'Suelta'], pausa: ['Pause', 'Pausa', 'Pausa'] };
 
 /* ---------- dormir: relaxamento guiado do corpo, com música que vai sumindo ---------- */

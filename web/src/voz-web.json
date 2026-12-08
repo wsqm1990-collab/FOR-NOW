@@ -1,0 +1,11 @@
+{
+ "_nota": "Frases gravadas que vêm com a página (web/sons/), não com o APK, para chegarem pela atualização automática. Valor: o nome do arquivo em web/sons, sem .ogg.",
+ "pt": {
+  "feminina": {
+   "Expire.": "voz-pt/feminina/7419b8f8ae01"
+  },
+  "masculina": {
+   "Expire.": "voz-pt/masculina/7419b8f8ae01"
+  }
+ }
+}

@@ -277,13 +277,13 @@ async def main():
         g = achar(await calls(), 'guiaStart')[-1][2]
         ps = g['passos']
         ciclo = [x for x in ps if x.get('v') == 35]
-        primeira = [x['t'] for x in ps[2:18]]
-        check('box breathing: the voice says each phase and counts every second ("In, two, three, four")',
-              primeira == ['In.', 'Two.', 'Three.', 'Four.', 'Hold.', 'Two.', 'Three.', 'Four.', 'Out.', 'Two.', 'Three.', 'Four.', 'Pause.', 'Two.', 'Three.', 'Four.']
-              and all(abs(x['s'] - 1) < 0.001 for x in ps[2:18]), primeira)
-        check('only the start of each phase vibrates, and the counting goes on in every round', len(ciclo) >= 12 and all(x['t'] in ('In.', 'Hold.', 'Out.', 'Pause.') for x in ciclo)
-              and sum(1 for x in ps if x['t'] == 'In.') == len(ciclo) // 4, [x['t'] for x in ciclo[:6]])
-        check('every counted word plays the recorded voice, not the phone voice', all(x.get('a') for x in ps if x['t'] in ('In.', 'Hold.', 'Out.', 'Pause.', 'Two.', 'Three.', 'Four.')),
+        primeira = [x['t'] for x in ps[2:6]]
+        check('box breathing: the voice says only each phase ("Breathe in", "Breathe out"), with no counting',
+              primeira == ['Breathe in.', 'Hold.', 'Breathe out.', 'Pause.'] and all(abs(x['s'] - 4) < 0.001 for x in ps[2:6])
+              and not any(x['t'] in ('Two.', 'Three.', 'Four.') for x in ps), primeira)
+        check('each phase vibrates at its start and says its word, in every round', len(ciclo) >= 12 and all(x['t'] in ('Breathe in.', 'Hold.', 'Breathe out.', 'Pause.') for x in ciclo)
+              and sum(1 for x in ps if x['t'] == 'Breathe in.') == len(ciclo) // 4, [x['t'] for x in ciclo[:6]])
+        check('every phase word plays the recorded voice, not the phone voice', all(x.get('a') for x in ps if x['t'] in ('Breathe in.', 'Hold.', 'Breathe out.', 'Pause.')),
               [x['t'] for x in ps if x['t'] and not x.get('a')][:5])
         check('breathing plays its own background quietly (real sea waves)', g['som'] == 'midia/sons/N02.ogg' and g.get('volSom') == 0.4, (g['som'], g.get('volSom')))
         check('the circle is on screen', await page.locator('#circulo').count() == 1)
@@ -300,14 +300,16 @@ async def main():
         h = [x for x in await page.evaluate("Hist.todos()") if x['modo'] == 'respirar']
         check('breathing sessions go to the history', len(h) >= 2)
         sus = await page.evaluate("Resp.passos('suspiro', 1, true, true).slice(3, 17).map(x => [x[0], x[1]])")
-        check('double sigh: in 2.5 s ("In, two" and a half second), "More air" in 1.2 s, then out counted to six',
-              sus[:4] == [['In.', 1], ['Two.', 1], ['', 0.5], ['More air.', 1.2]] and [x[0] for x in sus[4:10]] == ['Out.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.'], sus)
+        check('double sigh: "Breathe in" for 2.5 s, "More air" for 1.2 s, "Breathe out" for 6 s, then a pause',
+              sus[:4] == [['Breathe in.', 2.5], ['More air.', 1.2], ['Breathe out.', 6], ['Pause.', 3]], sus)
         sem = await page.evaluate("Resp.passos('quadrada', 1, true, false).filter(x => x[2] === 35).map(x => x[0])")
         check('with counting off, the voice guides only the first two rounds (as before)', sum(1 for x in sem if x) == 8 and len(sem) > 8, sem[:10])
         falta = await page.evaluate("""(() => { const out = []; for (const [mapa, l] of [[VOZ_PT, 1], [VOZ_EN, 0]]) for (const voz of ['feminina', 'masculina']) {
-            const ws = [...Object.values(RESP_CONTA).map(x => x[l]), ...NUM_FALA.filter(Boolean).map(x => x[l])];
+            const ws = Object.values(RESP_CONTA).map(x => x[l]);
             for (const w of ws) if (!mapa[voz][w]) out.push(voz + ' ' + w); } return out; })()""")
-        check('every count word (2 to 12 and each phase word) is recorded in both voices, in English and Portuguese', not falta, falta)
+        check('each phase word ("Inspire", "Expire"...) is recorded in both voices, in English and Portuguese', not falta, falta)
+        web = await page.evaluate("[VOZ_PT.feminina['Expire.'], VOZ_PT.masculina['Expire.']]")
+        check('"Expire" comes with the page (sons/), so it arrives with the automatic update', web == ['voz-pt/feminina/7419b8f8ae01', 'voz-pt/masculina/7419b8f8ae01'], web)
 
         # ---- music: a playlist starting from the chosen song, next track, timer
         await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")

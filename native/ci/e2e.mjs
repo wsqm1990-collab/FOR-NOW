@@ -281,7 +281,7 @@ async function main() {
   await sleep(4000);
   lcr = logcat();
   const clipDois = await ev(`VOZ_PT.feminina['Dois.']`), clipInspire = await ev(`VOZ_PT.feminina['Inspire.']`);
-  check('the voice counts the seconds with the recorded voice ("Inspire, dois...")', !!clipDois && lcr.includes('clip ' + clipDois) && lcr.includes('clip ' + clipInspire),
+  check('the voice says the phase with the recorded voice ("Inspire"), with no counting', !!clipInspire && lcr.includes('clip ' + clipInspire) && !(clipDois && lcr.includes('clip ' + clipDois)),
     (lcr.match(/clip [^\n]+/g) || []).slice(-6), false);
   await cabe('breathing session');
   screen('13-breathe-session');
