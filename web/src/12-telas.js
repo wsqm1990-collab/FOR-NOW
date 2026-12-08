@@ -5,6 +5,7 @@ const PAIS = {
   paz: 'inicio', cochilo: 'inicio', respirar: 'inicio', musica: 'inicio', mix: 'musica', treino: 'inicio', estudo: 'inicio', assistente: 'musica', creditos: 'ajustes', apoio: 'inicio', historico: 'inicio', revisao: 'inicio', ajustes: 'inicio',
   tecnicas: 'ajustes', diagnostico: 'ajustes', privacidade: 'ajustes', acesso: 'ajustes', preparar: 'ajustes',
   contato: 'apoio', ficha: 'tecnicas',
+  pratica: 'inicio', praticaTeste: 'pratica', praticaPerfil: 'pratica', praticaVer: 'pratica',
 };
 const voltarBtn = () => `<button class="icone" data-a="voltar">${esc(t('back'))}</button>`;
 const topo = (titulo, extra = '') => `<div class="topo">${voltarBtn()}<span class="marca">${esc(titulo)}</span>${extra || '<span style="min-width:3rem"></span>'}</div>`;
@@ -42,6 +43,10 @@ function render() {
     case 'diagnostico': html = viewDiagnostico(); break;
     case 'privacidade': html = viewPrivacidade(); break;
     case 'acesso': html = viewAcesso(); break;
+    case 'pratica': html = viewPratica(); break;
+    case 'praticaTeste': html = viewPraticaTeste(); break;
+    case 'praticaPerfil': html = viewPraticaPerfil(); break;
+    case 'praticaVer': html = viewPraticaVer(); break;
     default: S.tela = 'inicio'; html = viewInicio();
   }
   app.innerHTML = html;
@@ -82,6 +87,7 @@ function viewInicio() {
     <div class="pedra"><button class="btn pico" data-a="pico">${esc(rotuloPrincipal())}</button></div>
     ${cartoes.join('')}
     <nav class="lista-inicio">
+      ${item('pratica', 'pratica', t('practice'), detPratica())}
       ${item('respirar', 'respirar', t('breathe'), t('breathe_det'))}
       ${item('pazAbrir', 'paz', t('peace'), t('peace_det'))}
       ${item('musica', 'musica', t('music'), t('music_det'))}
@@ -93,6 +99,12 @@ function viewInicio() {
     </nav>
     <div class="rodape-links">${botao('historico', t('history'), 'discreto', 'style="width:auto"')}${botao('revisao', t('review'), 'discreto', 'style="width:auto"')}</div>
   </section>`;
+}
+/* a linha da prática diária no início: depois do teste, quantas de hoje já foram feitas */
+function detPratica() {
+  if (!Pratica.ultimo()) return t('practice_det');
+  const h = Pratica.hoje(), f = Pratica.feitasHoje();
+  return t('practice_det_today', { f: h.filter(id => f.has(id)).length, n: h.length });
 }
 function viewSugestao(sug) {
   const s = sug.s, m = nomeModo(sug.modo), n = nomeTecnica(sug.tec);
@@ -118,7 +130,8 @@ function viewSessao() {
   if (!Sessao.r) { S.tela = 'inicio'; return viewInicio(); }
   if (m === 'respirar') return viewRespSessao(Guia.g);
   if (m === 'musica') return viewMusSessao(Guia.g);
-  const titulo = m === 'pico' ? t('title_pico') : m === 'paz' ? t('peace') : '';
+  if (m === 'pratica' && f === 'ieNota') return viewIENota();
+  const titulo = m === 'pico' ? t('title_pico') : m === 'paz' ? t('peace') : m === 'pratica' ? (Guia.g && Guia.g.titulo ? tr(Guia.g.titulo) : t('practice')) : '';
   const cab = `<div class="topo"><span class="marca">${esc(titulo)}</span></div>`;
   if (f === 'escolha') {
     return `<section class="sessao">${cab}
@@ -890,6 +903,7 @@ function viewEstudo() {
 
 /* ícones de traço fino, na cor do texto de destaque */
 const ICONES = {
+  pratica: '<path d="M12 20.5v-8.2"/><path d="M12 12.3c0-3.9 2.7-6.6 6.8-6.8-0.1 4-2.8 6.7-6.8 6.8z"/><path d="M12 15c0-3-2.2-5.1-5.4-5.2 0 3.1 2.2 5.2 5.4 5.2z"/>',
   info: '<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><circle cx="12" cy="7.9" r="0.95" fill="currentColor" stroke="none"/>',
   respirar: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.6" opacity=".55"/>',
   uso_relaxar: '<path d="M5 19c0-8.2 5-13.2 14-14-0.8 9-5.8 14-14 14z"/><path d="M5 19l7.5-7.5"/>',

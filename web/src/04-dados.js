@@ -20,10 +20,10 @@ const PADRAO = {
   rotulo: 'dificil',            // 'dificil' → "It's hard right now"; 'pico' → "My anxiety is peaking"
   tema: 'auto',                 // auto (escuro das 20h às 6h) | claro | escuro
   texto: 1,                     // 1 | 1.15 | 1.3
-  voz: { pico: true, paz: true, cochilo: true, madrugada: true, respirar: true, musica: true },
+  voz: { pico: true, paz: true, cochilo: true, madrugada: true, respirar: true, musica: true, pratica: true },
   vozTipo: 'feminina',          // feminina | masculina (gravadas, em português) | android (a voz do celular)
   velocidade: 0.9,
-  som: { pico: 'midia/sons/N01.ogg', paz: 'midia/sons/N01.ogg', cochilo: 'silencio', madrugada: 'silencio', respirar: 'midia/sons/N02.ogg' },
+  som: { pico: 'midia/sons/N01.ogg', paz: 'midia/sons/N01.ogg', cochilo: 'silencio', madrugada: 'silencio', respirar: 'midia/sons/N02.ogg', pratica: 'silencio' },
   respirar: { ex: 'quadrada', min: 3, vib: true, contar: true, livre: { in: 4, hold: 2, out: 6, pausa: 0 } },   // contar: a voz conta os segundos
   musica: { timer: 30, vozDormir: true, ultima: 'R03', fundos: [] },   // fundos: [{ v, vol }] por baixo da música (até 4)
   oitoD: false,                 // sons e músicas em 8D (girando em volta; com fones)

@@ -306,6 +306,7 @@ const ACT = {
   apagarTudo: () => abrirFolha(`<p class="pergunta">${esc(t('delete_all_q'))}</p><p class="sub centro">${esc(t('delete_all_note'))}</p>${botao('apagarTudoSim', t('delete_all'), 'forte')}${botao('fecharFolha', t('back_word'), 'discreto')}`),
   apagarTudoSim: () => apagarTudo(),
 };
+Object.assign(ACT, ACT_PRATICA);
 
 function abrirUrl(url) { if (Nat.on) Nat.safe('abrirLink', { url }); else window.open(url, '_blank'); }
 async function carregarVoz() {

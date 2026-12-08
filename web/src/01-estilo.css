@@ -306,3 +306,26 @@ label input[type="text"] { margin-top: 0.1rem; }
 .por-que-nivel summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0.4rem 0; }
 .indicado { align-self: flex-start; font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 0.5rem; margin: 0.15rem 0 0.2rem; }
 .linha-item .d.serve { color: var(--text); opacity: 0.85; }
+
+/* ----- prática diária ----- */
+.teste .marca { font-size: 0.95rem; }
+.progresso { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progresso > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width 0.3s ease; }
+.pr-parte { font-family: var(--voz); font-size: 1.05rem; color: var(--accent); margin: 0.2rem 0 0; }
+.pr-item { font-family: var(--voz); font-size: 1.35rem; line-height: 1.35; font-weight: 500; margin: 0.1rem 0 0.4rem; }
+.teste .escolhas .btn { justify-content: flex-start; text-align: left; }
+.pr-nota { font-family: var(--voz); font-size: 1.5rem; font-weight: 550; color: var(--accent); }
+.pr-area { margin: 0.5rem 0 -0.2rem 0.4rem; font-weight: 600; }
+.pr-ajuda { border-color: var(--warn); }
+.pr-escala { gap: 0.35rem; }
+.pr-escala .chip { min-width: 2.6rem; padding: 0 0.5rem; justify-content: center; }
+.pr-meta { align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.pr-meta .chip { display: inline-flex; align-items: center; gap: 0.35rem; }
+.pr-meta .chip .ic { width: 1.05rem; height: 1.05rem; color: var(--accent); }
+.pr-lista { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.pr-bloq { opacity: 0.75; }
+textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.7rem 0.8rem; resize: vertical; min-height: 3rem; }
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+details.cartao > summary { cursor: pointer; font-weight: 550; }
+.cartao .icone .ic { width: 1.3rem; height: 1.3rem; color: var(--accent); }
+.cartao .icone.pr-info { flex: 0 0 auto; min-width: 2.75rem; min-height: 2.75rem; margin: -0.5rem -0.5rem 0 0; display: inline-flex; align-items: center; justify-content: center; }

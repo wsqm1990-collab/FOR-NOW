@@ -28,7 +28,7 @@ for (const f of fs.readdirSync(src).filter(x => x.endsWith('.js') || x.endsWith(
 /* carrega o conteúdo num ambiente isolado e confere os três idiomas */
 const ctx = { console, document: { documentElement: {}, querySelector: () => null }, localStorage: { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 } };
 vm.createContext(ctx);
-for (const f of ['02-idioma.js', '04-dados.js', '05-conteudo.js', '05c-ciencia.js', '05d-sobre.js', '07-sessao.js']) vm.runInContext(fs.readFileSync(path.join(src, f), 'utf8') + '\n;globalThis.__ok = true;', ctx, { filename: f });
+for (const f of ['02-idioma.js', '04-dados.js', '05-conteudo.js', '05c-ciencia.js', '05d-sobre.js', '05e-pratica.js', '05f-praticas.js', '07-sessao.js']) vm.runInContext(fs.readFileSync(path.join(src, f), 'utf8') + '\n;globalThis.__ok = true;', ctx, { filename: f });
 const trio = (a, onde) => {
   if (!Array.isArray(a) || a.length !== 3) { erros.push(`${onde}: precisa de [en, pt, es]`); return; }
   a.forEach((s, i) => { if (typeof s !== 'string' || !s.trim()) erros.push(`${onde}: texto vazio em ${['en', 'pt', 'es'][i]}`); });
@@ -93,6 +93,47 @@ for (const [k, n] of Object.entries(r.MODOS)) trio(n, `MODOS.${k}`);
 for (const [k, R] of Object.entries(r.RESPOSTAS)) { trio(R.pergunta, `RESPOSTAS.${k}.pergunta`); for (const [v, n] of R.op) trio(n, `RESPOSTAS.${k}.${v}`); }
 r.MADRUGADA_DESPERTO.forEach((x, i) => trio(x, `MADRUGADA_DESPERTO[${i}]`));
 trio(r.CONTEUDO_REVISAO, 'CONTEUDO_REVISAO');
+
+/* prática diária: questionários, perguntas sobre a pessoa e práticas, sempre nos três idiomas e com fontes que existem */
+const P = vm.runInContext('({ TESTES, SOBRE_VOCE, PARTES_TESTE, AREAS_PRATICA, PRATICAS, EXERCICIOS_IE, ETAPAS_RELAX, PASSOS_PERDAO, IDEIAS_ATIVIDADE, AREAS_VALOR, ATT_SONS, SINT_IRREAL })', ctx);
+const passosOk = (lista, onde) => lista.forEach((p, i) => {
+  if (!Array.isArray(p) || p.length < 4 || p.length > 5 || typeof p[0] !== 'number') { erros.push(`${onde}[${i}]: precisa de [segundos, en, pt, es, quando?]`); return; }
+  const vazios = p.slice(1, 4).filter(s => !s).length;
+  if (vazios !== 0 && vazios !== 3) erros.push(`${onde}[${i}]: silêncio precisa ser vazio nos três idiomas`);
+  if (p[4] && !['fe', 'esp', 'sem', 'crer'].includes(p[4])) erros.push(`${onde}[${i}]: condição ${p[4]} desconhecida`);
+});
+for (const [k, T] of Object.entries(P.TESTES)) {
+  trio(T.nome, `TESTES.${k}.nome`); trio(T.pergunta, `TESTES.${k}.pergunta`);
+  T.itens.forEach((x, i) => trio(x, `TESTES.${k}.itens[${i}]`));
+  T.opcoes.forEach(([, n], i) => trio(n, `TESTES.${k}.opcoes[${i}]`));
+  for (const f of T.fontes) if (!r.FONTES[f]) erros.push(`TESTES.${k}: fonte ${f} não existe`);
+  if (!Array.isArray(T.traducao) || T.traducao.length !== 3) erros.push(`TESTES.${k}.traducao: precisa de 3`);
+}
+const contagens = { who5: 5, gad7: 7, pan: 4, ptq: 15, scs: 12 };
+for (const [k, n] of Object.entries(contagens)) if (P.TESTES[k].itens.length !== n) erros.push(`TESTES.${k}: precisa de ${n} itens (o questionário validado)`);
+trio(P.TESTES.pan.sintomas.pergunta, 'TESTES.pan.sintomas.pergunta');
+if (P.TESTES.pan.sintomas.itens.length !== 11) erros.push('TESTES.pan.sintomas: o PHQ tem 11 sintomas');
+P.TESTES.pan.sintomas.itens.forEach(([, n], i) => trio(n, `TESTES.pan.sintomas[${i}]`));
+for (const [k, s] of Object.entries(P.SOBRE_VOCE)) { trio(s.pergunta, `SOBRE_VOCE.${k}`); s.opcoes.forEach(([, n], i) => trio(n, `SOBRE_VOCE.${k}.opcoes[${i}]`)); }
+P.PARTES_TESTE.forEach((x, i) => { trio(x.titulo, `PARTES_TESTE[${i}]`); if (x.id !== 'voce' && !P.TESTES[x.id]) erros.push(`PARTES_TESTE[${i}]: ${x.id} não existe`); });
+for (const [k, v] of Object.entries(P.AREAS_PRATICA)) trio(v, `AREAS_PRATICA.${k}`);
+for (const [id, x] of Object.entries(P.PRATICAS)) {
+  for (const c of ['nome', 'serve', 'porque', 'limite']) trio(x[c], `PRATICAS.${id}.${c}`);
+  if (!P.AREAS_PRATICA[x.area]) erros.push(`PRATICAS.${id}: área ${x.area} não existe`);
+  if (!x.notas || !x.notas.length) erros.push(`PRATICAS.${id}: precisa de nota da pesquisa`);
+  for (const k of x.notas || []) if (!r.CIENCIA[k]) erros.push(`PRATICAS.${id}: nota ${k} não existe em CIENCIA`);
+  if (x.passos) passosOk(x.passos, `PRATICAS.${id}.passos`);
+  if (x.tipo === 'guiada' && !(x.passos || []).length) erros.push(`PRATICAS.${id}: guiada sem passos`);
+  if (x.tipo === 'escrita') (x.campos || []).forEach(([k, rot], i) => trio(rot, `PRATICAS.${id}.campos[${i}]`));
+  (x.como || []).forEach((c, i) => trio(c, `PRATICAS.${id}.como[${i}]`));
+  if (typeof x.min !== 'number') erros.push(`PRATICAS.${id}: falta min`);
+}
+for (const [id, e] of Object.entries(P.EXERCICIOS_IE)) { trio(e.nome, `EXERCICIOS_IE.${id}.nome`); trio(e.como, `EXERCICIOS_IE.${id}.como`); }
+P.ETAPAS_RELAX.forEach((e, i) => { trio(e.nome, `ETAPAS_RELAX[${i}].nome`); passosOk(e.passos, `ETAPAS_RELAX[${i}].passos`); });
+P.PASSOS_PERDAO.forEach((x, i) => { for (const c of ['nome', 'outro', 'eu']) trio(x[c], `PASSOS_PERDAO[${i}].${c}`); });
+for (const tab of ['IDEIAS_ATIVIDADE', 'AREAS_VALOR']) P[tab].forEach((x, i) => trio(x, `${tab}[${i}]`));
+P.ATT_SONS.forEach(([, a, b], i) => { trio(a, `ATT_SONS[${i}].nome`); trio(b, `ATT_SONS[${i}].curto`); });
+trio(P.SINT_IRREAL, 'SINT_IRREAL');
 
 /* toda chave usada com t('...') existe */
 const usadas = new Set();

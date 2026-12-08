@@ -935,6 +935,67 @@ async def main():
         check('same native files: the page update is downloaded', r in ('staged', 'applied') and len(achar(await calls(), 'fetchBundle')) == antes + 1, r)
         await page.evaluate("(() => { window.FN_BUILD = 0; LS.del('staged'); LS.del('trying'); LS.del('trying_path'); })()")
 
+        # ---- daily practice: validated questionnaires, the profile, the plan and the practices
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); LS.del('pratica'); LS.del('praticaRasc'); setIdioma('en'); setPref('lang', 'en'); S.tela = 'inicio'; render(); })()")
+        check('home lists the daily practice', await page.locator(A('pratica')).count() == 1)
+        await tap(A('pratica'))
+        check('first visit explains the test before starting', await page.locator(A('prComecar')).count() == 1 and await page.locator(A('prSobreTeste')).count() == 1)
+        await tap(A('prComecar'))
+        respostas = {'who5': [2, 2, 1, 1, 2], 'gad7': [2, 2, 2, 1, 1, 2, 2], 'pan': [1, 1, 1, 1], 'ptq': [3, 3, 3, 2, 2, 3, 3, 3, 3, 2, 3, 2, 3, 3, 2], 'scs': [4, 2, 2, 4, 2, 2, 3, 4, 4, 2, 4, 4]}
+        n_perg = 0
+        while n_perg < 90:
+            q = await page.evaluate("(() => { const a = Pratica.questaoAtual(); return a ? { chave: a.q.chave, tipo: a.q.tipo } : null })()")
+            if not q:
+                break
+            n_perg += 1
+            k = q['chave']
+            if q['tipo'] == 'multi':
+                marcar = {'sint': ['ar', 'coracao', 'tontura', 'formigamento'], 'voce.peso': ['magoa'], 'voce.saude': ['pulmao']}.get(k, [])
+                for x in marcar:
+                    await page.locator(f'[data-a="prMulti"][data-v="{x}"]').click()
+                await page.locator(A('prMultiOk')).click()
+            else:
+                a, b2 = k.split('.')
+                v = {'fe': 'religiao', 'tempo': '10', 'evita': 'sim'}[b2] if a == 'voce' else str(respostas[a][int(b2)])
+                await page.locator(f'[data-a="prResp"][data-v="{v}"]').first.click()
+            await page.wait_for_timeout(40)
+        check('the test asks every item of WHO-5, GAD-7, the PHQ attack questions, PTQ and SCS-SF, then about you', n_perg == 5 + 7 + 4 + 1 + 15 + 12 + 5, n_perg)
+        sc = await page.evaluate("Pratica.pontuar(Pratica.ultimo().r)")
+        check('WHO-5 as a percentage (raw x 4)', sc['who5']['pct'] == 32, sc['who5'])
+        check('GAD-7 total and band (10 to 14 is moderate)', sc['gad7']['total'] == 12 and sc['gad7']['faixa'] == 'moderada', sc['gad7'])
+        check('PTQ total out of 60', sc['ptq']['total'] == 40 and sc['ptq']['faixa'] == 'alto', sc['ptq'])
+        check('SCS-SF: six items reversed, mean of the six subscales', abs(sc['scs']['media'] - 2.08) < 0.01 and sc['scs']['faixa'] == 'baixa', sc['scs'])
+        check('panic pattern: four yes answers and 4 or more symptoms', sc['pan']['padrao'] is True, sc['pan'])
+        check('results screen suggests a professional and opens Support', await page.evaluate("S.tela") == 'praticaPerfil' and await page.locator('.pr-ajuda ' + A('apoio')).count() >= 1)
+        hoje = await page.evaluate("Pratica.hoje()")
+        check('day one for panic: how panic works, plus one inner-peace practice', hoje == ['entenderPanico', 'perdao'], hoje)
+        await page.evaluate("Pratica.comecarGuiada('entenderPanico')")
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('a guided practice plays through the Android side, with voice', g['voz'] is True and g['passos'][0]['t'].startswith("Let's look at how a panic attack works"), g['passos'][0])
+        await fim_do_guia()
+        check('at the end it asks if it helped', await page.locator(A('responder', '[data-v="sim"]')).count() == 1)
+        await tap(A('responder', '[data-v="sim"]'))
+        check('the answer counts the practice as done today and returns to it', await page.evaluate("Pratica.feitasHoje().has('entenderPanico') && S.tela === 'praticaVer' && S.prId === 'entenderPanico'"))
+        ie = await page.evaluate("Pratica.exerciciosIE().map(x => [x.id, x.bloqueado])")
+        bloq = [i for i, b in ie if b]
+        check('with a lung problem, overbreathing, straw and breath-holding wait for the doctor', set(['hiper', 'canudo', 'prender']) <= set(bloq) and ie[0][0] == 'correr', ie)
+        await page.evaluate("Pratica.comecarIE('correr')")
+        await fim_do_guia()
+        await tap(A('prNota', '[data-c="medo"][data-v="5"]'))
+        await tap(A('prNotaSalvar'))
+        check('after a sensation exercise the fear rating is saved', await page.evaluate("Pratica.dados().ie.length === 1 && Pratica.dados().ie[0].medo === 5 && S.tela === 'praticaVer'"))
+        await page.evaluate("(() => { S.prId = 'concreto'; S.tela = 'praticaVer'; render(); })()")
+        await page.fill('#pr-c-fato', 'A talk at lunch')
+        await tap(A('prSalvar'))
+        check('writing practices save on the phone and count for today', await page.evaluate("Pratica.dados().diario.concreto.length === 1 && Pratica.feitasHoje().has('concreto')"))
+        await page.evaluate("Pratica.comecarGuiada('att')")
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('attention training plays five sounds together under the voice', len(g.get('camadas') or []) == 5, g.get('camadas'))
+        await page.evaluate("Sessao.sair()")
+        await page.evaluate("ACT.prRefazer()")
+        check('retaking the test keeps the about-you answers (only the scored questions again)', await page.evaluate("Pratica.questaoAtual().n") == 5 + 7 + 1 + 15 + 12)
+        await page.evaluate("(() => { LS.del('praticaRasc'); Pratica.apagarTudo(); S.tela = 'inicio'; render(); })()")
+
         check('no page errors', not errs, errs[:5])
         await b.close()
     falhas = [n for n, ok in resultados if not ok]
