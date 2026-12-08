@@ -1,52 +1,20 @@
 {
- "nota": "Frases da Daily practice gravadas de novo, uma por arquivo (no bloco, o corte pelo que é falado errou o começo ou o fim delas). Mesmas vozes, eleven_v4, 8 Dez 2026.",
+ "nota": "Respiração, 8 Dez 2026: \"Expire.\" nas duas vozes em português (o \"Inspire.\" já existia). Depois do corte, os dois arquivos vão para web/sons/voz-pt/ (chegam pela atualização automática, sem APK) e o mapa fica em web/src/voz-web.json.",
  "itens": [
   {
    "idioma": "pt",
-   "bloco": "V17",
-   "voz": "masculina",
+   "bloco": "V19",
+   "voz": "feminina",
    "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/Ejwxr503ogQ7atp5Y9WJ/OrMkqLxDcwOkR1MNChHw/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=9ltdR-WXqAxGZHzEaPLpYeKDS-g="
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/GGx3o3wcpYd9MWxL2RIu/HzA4A0dIzw3RBZe0q16S/content.mp3?Expires=1796770800&KeyName=assets-cdn-key-1&Signature=AWUwP4nSDpeidW5aZhiBr4N7muA="
    ]
   },
   {
    "idioma": "pt",
-   "bloco": "V18",
+   "bloco": "V19",
    "voz": "masculina",
    "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/5W9f1Iw92WLJazLD53H5/zxkpF3w9z39lkD4qhf9N/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=4CIVPvqJGuB_6sWI20Kmq3s7DH4="
-   ]
-  },
-  {
-   "idioma": "en",
-   "bloco": "E16",
-   "voz": "feminina",
-   "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/G35kGQlqgVzwJDhijPxc/DnJe2DhyvP7fbJQTP92M/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=ybcZiZNfKZT1yXjWnJly7QgVolk="
-   ]
-  },
-  {
-   "idioma": "en",
-   "bloco": "E16",
-   "voz": "masculina",
-   "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/3rrK0zkR0LCjAP4EmQkJ/pKuXh8AfUfCsHJM7ovk0/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=z5Eln4_SrI-u7PLAG8vh1TwamqE="
-   ]
-  },
-  {
-   "idioma": "en",
-   "bloco": "E17",
-   "voz": "masculina",
-   "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/xojmojyJm3FQMahffzKu/edBDTgRXFXcRNPzIG7Qh/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=QGesBzTtriUmBCBP4L3eGUltbnc="
-   ]
-  },
-  {
-   "idioma": "en",
-   "bloco": "E18",
-   "voz": "masculina",
-   "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/AGZkLlRWgWj5TJgI0dBT/Tb84ulzb1hIboWqWZnrP/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=nwuelnDiaXnlkpXBeecj0b__aFw="
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/ujfzH7FvLzBDlzK0Jrmo/vLmpQH1PI4l7cgCPk6YB/content.mp3?Expires=1796770800&KeyName=assets-cdn-key-1&Signature=DrwOHNTIiMqrsw1kSEC9MKAs2PU="
    ]
   }
  ]
