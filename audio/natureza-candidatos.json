@@ -1,0 +1,20 @@
+{
+ "nota": "Candidatas para trocar os sons da natureza (menos o mar, N02). Gravações reais do Freesound, CC0 ou CC BY 4.0 (com crédito). tools/natureza-candidatos.py baixa a prévia de alta qualidade, trata sem cortar os estalos nem as gotas (no máximo 3 dB nas pontas, para não soar sintético), faz um laço longo e salva na branch candidatos-natureza para o Walter ouvir e escolher.",
+ "sons": [
+  {"id": "N01", "nome": "Chuva", "opcoes": [
+   {"letra": "A", "freesound": 183162, "titulo": "rain in the rainforest (binaural)", "autor": "tim.kahn", "licenca": "CC BY 4.0", "onde": "Costa Rica"},
+   {"letra": "B", "freesound": 660618, "titulo": "Chuva no fim de tarde", "autor": "jose.viana (Banco Sonoro Amazônico)", "licenca": "CC BY 4.0", "onde": "Castanhal, Pará"}]},
+  {"id": "N06", "nome": "Chuva vista de dentro", "opcoes": [
+   {"letra": "A", "freesound": 184628, "titulo": "Heavy Rain in the Night on Roof and Window Filtered", "autor": "Erbsland-Music", "licenca": "CC BY 4.0", "onde": "Alemanha"},
+   {"letra": "B", "freesound": 824671, "titulo": "Rain on a porch at night", "autor": "buzkill", "licenca": "CC0", "onde": "Maine, EUA", "reserva": 187773}]},
+  {"id": "N03", "nome": "Noite no campo", "opcoes": [
+   {"letra": "A", "freesound": 195969, "titulo": "Night Ambience 01 - Back Yard", "autor": "rgbrobot", "licenca": "CC0", "onde": "Atlanta, EUA", "segundos": 270},
+   {"letra": "B", "freesound": 700734, "titulo": "Insects at twilight in a pine forest (binaural)", "autor": "kevp888 (Kevin Luce)", "licenca": "CC BY 4.0", "onde": "Jura, França"}]},
+  {"id": "N04", "nome": "Riacho", "opcoes": [
+   {"letra": "A", "freesound": 577623, "titulo": "forest with small river birds", "autor": "Garuda1982", "licenca": "CC0", "onde": "Polenztal, Alemanha"},
+   {"letra": "B", "freesound": 427770, "titulo": "Spring creek deep woods with birds", "autor": "kvgarlic", "licenca": "CC0", "onde": "Meio-oeste dos EUA"}]},
+  {"id": "N05", "nome": "Lareira", "opcoes": [
+   {"letra": "A", "freesound": 215658, "titulo": "Fireplace (logs burning indoors)", "autor": "juskiddink", "licenca": "CC BY 4.0", "onde": "Reino Unido"},
+   {"letra": "B", "freesound": 58833, "titulo": "Fireplace", "autor": "inchadney", "licenca": "CC BY 4.0", "onde": "Alemanha"}]}
+ ]
+}

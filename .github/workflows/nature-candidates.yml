@@ -1,0 +1,46 @@
+name: Nature candidates
+
+# Downloads the candidate nature recordings in audio/natureza-candidatos.json (Freesound, CC0 or
+# CC BY 4.0), makes each one the way the app would play it (tools/natureza-candidatos.py) and saves
+# them on this branch, so they can be heard and compared before one goes into the app.
+on:
+  push:
+    branches: [candidatos-natureza]
+    paths: ['audio/natureza-candidatos.json', 'tools/natureza-candidatos.py', '.github/workflows/nature-candidates.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nature-candidates
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          pip install --quiet numpy scipy
+
+      - name: Download and make the candidates
+        run: python3 tools/natureza-candidatos.py audio/natureza-candidatos.json
+
+      - name: Save on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/candidatos
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Nature candidates to compare, run ${{ github.run_number }}"
+            git push -q origin HEAD:${{ github.ref_name }}
+          fi
