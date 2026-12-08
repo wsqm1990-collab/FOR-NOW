@@ -278,6 +278,11 @@ async function main() {
   let lcr = logcat();
   check('breathing plays its background sound (real waves)', /som midia\/sons\/N02\.ogg/.test(lcr), (lcr.match(/(clip|som) [^\n]+/g) || []).slice(0, 6));
   check('the voice guides the breathing', /clip midia\/voz\/feminina\//.test(lcr), null, false);
+  await sleep(4000);
+  lcr = logcat();
+  const clipDois = await ev(`VOZ_PT.feminina['Dois.']`), clipInspire = await ev(`VOZ_PT.feminina['Inspire.']`);
+  check('the voice counts the seconds with the recorded voice ("Inspire, dois...")', !!clipDois && lcr.includes('clip ' + clipDois) && lcr.includes('clip ' + clipInspire),
+    (lcr.match(/clip [^\n]+/g) || []).slice(-6), false);
   await cabe('breathing session');
   screen('13-breathe-session');
   await click(A('sSair'), 800);
