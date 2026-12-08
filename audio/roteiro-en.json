@@ -154,6 +154,26 @@
     "I will be quiet now. The music goes on for a while.",
     "Good night."
    ]
+  },
+  {
+   "id": "E10",
+   "nome": "Counting (breathing with the seconds counted)",
+   "frases": [
+    "In.",
+    "Out.",
+    "Two.",
+    "Three.",
+    "Four.",
+    "Five.",
+    "Six.",
+    "Seven.",
+    "Eight.",
+    "Nine.",
+    "Ten.",
+    "Eleven.",
+    "Twelve.",
+    "More air."
+   ]
   }
  ]
 }

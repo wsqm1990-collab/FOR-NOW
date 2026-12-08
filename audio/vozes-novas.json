@@ -1,0 +1,41 @@
+{
+ "nota": "Blocos de voz novos (ElevenLabs eleven_v4, mesmas vozes do app: Miranda e Bruno em português, Emily e Jerry B. em inglês), 8 Dez 2026, para a respiração contada. Os links valem algumas horas; tools/audio-novas.py corta cada bloco em frases (pelo que é falado) e junta os clipes aos que o app já tem, sem mexer nos outros.",
+ "itens": [
+  {
+   "idioma": "pt",
+   "bloco": "V11",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/blC1Wa8iPmkcWnycGS9Z/KMEJB4q46OUCxvmyerEm/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=YnlwxkEexMWu7R4T-IdSyjepGK8=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/jvkVTHTN9m8A7bvtcNVa/n7jHDpVWeis1g0bfv2QW/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=NwOn_4Z0odSP4ZURKBcEt0oYTUA="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "V11",
+   "voz": "masculina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/9JJoM7g2TwIN914oIyf8/v14qqAIFFMB2FsksYiWl/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=P-F1D3U5WAPWjVkmqBClbxGVVhk=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/p2BDis8Lv3MG573pgW10/D8SdW1BFOxtS9wPJpesW/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=eqLhKPRmVoYVrAsYTde_GxAB4bA="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "E10",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/kOXQDo6d6RwxptCc5KtA/HAU2nnDBMZ0Lubj45SdE/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=iht3NG0QQuon99rRDTHUnYwUzJ8=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/EDNfZhSEo5QDrlw57aYR/knxcj2bMpci5QmI3XVYl/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=sdiyTpUd1CfqmnfQkfzi3D1mIdY="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "E10",
+   "voz": "masculina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/9zjhoWHvuxnRjirwK2zQ/cpYGBzpuWwHKEitnuZ5R/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=zr0LdUK3xrUDlIqXzpfMroyq5lI=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/QNXkeiixPBNaBeLRnHXx/drnhkvJ4GbmLOvMvMo49/content.mp3?Expires=1796742000&KeyName=assets-cdn-key-1&Signature=uNH-8KdcQS6d71i94Tm28v2k2sk="
+   ]
+  }
+ ]
+}

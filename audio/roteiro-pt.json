@@ -177,6 +177,17 @@
     "Eu vou ficar em silêncio agora. A música continua por um tempo.",
     "Boa noite."
    ]
+  },
+  {
+   "id": "V11",
+   "nome": "Contagem até doze e mais ar (respiração contada)",
+   "frases": [
+    "Nove.",
+    "Dez.",
+    "Onze.",
+    "Doze.",
+    "Mais ar."
+   ]
   }
  ]
 }

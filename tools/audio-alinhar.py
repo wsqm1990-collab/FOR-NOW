@@ -43,13 +43,15 @@ def ler(f):
 
 NUMEROS = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven',
            '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve'}
+NUMEROS_PT = {'0': 'zero', '1': 'um', '2': 'dois', '3': 'três', '4': 'quatro', '5': 'cinco', '6': 'seis', '7': 'sete',
+              '8': 'oito', '9': 'nove', '10': 'dez', '11': 'onze', '12': 'doze'}
 
 
 def norm(w):
-    """Words to compare: lower case, no punctuation, digits as words ("4" and "four" are the same)."""
+    """Words to compare: lower case, no punctuation, digits as words ("4" and "four", "9" and "nove", are the same)."""
     w = w.lower().replace('\u2019', "'").replace('-', ' ')
     out = [p for p in (re.sub(r"[^0-9a-zà-ÿ']+", '', x) for x in w.split()) if p]
-    return [NUMEROS.get(p, p) if lang == 'en' else p for p in out]
+    return [NUMEROS.get(p, p) if lang == 'en' else NUMEROS_PT.get(p, p) if lang == 'pt' else p for p in out]
 
 
 def palavras(texto):

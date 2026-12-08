@@ -1,0 +1,47 @@
+name: New voice lines
+
+# Adds new voice blocks made on ElevenLabs (links in audio/vozes-novas.json, valid for some hours)
+# to the app: each block is cut into one clip per sentence by what is actually said
+# (tools/audio-novas.py, which uses tools/audio-alinhar.py), and the clips join the ones the app
+# already has (native/midia/voz*, web/src/voz-*.json). Nothing else is touched.
+on:
+  push:
+    branches: [proxima-versao]
+    paths: ['audio/vozes-novas.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-new
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: proxima-versao
+
+      - name: Tools
+        run: |
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          python3 -m pip install --quiet --disable-pip-version-check faster-whisper numpy
+
+      - name: Cut the new blocks and add the clips
+        run: python3 tools/audio-novas.py audio/vozes-novas.json
+
+      - name: Save on this branch
+        run: |
+          git add native/midia/voz native/midia/voz-en web/src/voz-pt.json web/src/voz-en.json audio/vozes-novas-relatorio.txt
+          if ! git diff --cached --quiet; then
+            git -c user.name="For Now build" -c user.email="build@users.noreply.github.com" commit -qm "New voice lines for the app (run ${{ github.run_number }})"
+            for i in 1 2 3; do git pull -q --rebase origin proxima-versao && git push -q origin HEAD:proxima-versao && break; sleep 5; done
+          fi
