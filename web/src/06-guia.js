@@ -36,6 +36,8 @@ const Guia = {
       if (g.sons) plano.sons = g.sons.map(nativo);
       if (g.camadas || g.extras.length) plano.camadas = this.camadasDe(g);
       if (cfg.volSom != null) plano.volSom = cfg.volSom;
+      /* o fundo misturado pelo app num só som (como os apps de música); "sistema" volta ao jeito antigo */
+      plano.motor = prefs().motorSom === 'sistema' ? 'sistema' : 'app';
       Nat.safe('guiaStart', plano);
     } else GuiaWeb.iniciar(g);
     this.salvar();

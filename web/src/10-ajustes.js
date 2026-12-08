@@ -92,11 +92,11 @@ async function apagarTudo() {
 
 /* ---------- diagnóstico ---------- */
 const Diag = {
-  info: null, voz: null, log: [], teste: null,
+  info: null, voz: null, log: [], som: [], teste: null,
   async carregar() {
     if (!Nat.on) { this.info = null; render(); return; }
-    const [info, voz, log] = await Promise.all([Nat.safe('info'), Nat.safe('vozStatus', { lang: TTS_LANG[LANG] }), Nat.safe('alarmeLog')]);
-    this.info = info; this.voz = voz; this.log = (log && log.itens) || [];
+    const [info, voz, log, som] = await Promise.all([Nat.safe('info'), Nat.safe('vozStatus', { lang: TTS_LANG[LANG] }), Nat.safe('alarmeLog'), Nat.safe('somLog')]);
+    this.info = info; this.voz = voz; this.log = (log && log.itens) || []; this.som = (som && som.itens) || [];
     await Coch.checar();
     render();
   },
@@ -121,12 +121,22 @@ const Diag = {
       `Alarm volume: ${st.volumeAlarme == null ? '?' : st.volumeAlarme + '/' + st.volumeAlarmeMax} · Do not disturb: ${st.naoPerturbe == null ? '?' : st.naoPerturbe}`,
       `Next phone alarm: ${st.proximo ? new Date(st.proximo).toISOString() : 'none'}`,
       `Voice for ${TTS_LANG[LANG]}: ${v.status || '?'} · engine: ${v.motor || '?'}`,
+      `Sound engine: ${prefs().motorSom === 'sistema' ? 'system players (old)' : 'mixed in the app'} · 8D: ${prefs().oitoD ? 'on' : 'off'}`,
+      'Sound log:',
+      ...(this.som.length ? this.som.slice(-40).map(x => '  ' + linhaSom(x)) : ['  none yet']),
       'Alarm log:',
       ...(this.log.length ? this.log.slice(-12).map(x => '  ' + linhaLog(x, 'en')) : ['  none yet']),
     ];
     return linhas.join('\n');
   },
 };
+/* uma linha do registro do som ("hora|texto", do Android): o texto fica em português, como foi gravado */
+function linhaSom(x) {
+  const [ts, ...resto] = String(x).split('|');
+  const d = new Date(Number(ts) || 0);
+  const p2 = n => String(n).padStart(2, '0');
+  return `${p2(d.getDate())}/${p2(d.getMonth() + 1)} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())} ${resto.join('|')}`;
+}
 function linhaLog(x, forcar) {
   const antes = LANG;
   if (forcar) LANG = forcar;

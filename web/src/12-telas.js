@@ -458,6 +458,9 @@ function viewDiagnostico() {
     ${botao('diagTeste', t('test_alarm_1min'), 'forte')}
     ${d.teste && d.teste > agora() ? `<p class="centro">${t('test_set_for', { h: hhmm(d.teste) })}</p>` : ''}
     <div class="secao"><h2>${esc(t('logged_alarms'))}</h2>${d.log.length ? d.log.slice(-12).reverse().map(x => `<p class="pequeno">${esc(linhaLog(x))}</p>`).join('') : `<p class="pequeno">${esc(t('none_yet'))}</p>`}</div>
+    <div class="secao"><h2>${esc(t('sound_engine'))}</h2><p class="pequeno">${esc(t('engine_det'))}</p>
+      ${chips('motorSom', prefs().motorSom === 'sistema' ? 'sistema' : 'app', [['app', t('engine_app')], ['sistema', t('engine_system')]])}</div>
+    <div class="secao"><h2>${esc(t('sound_log'))}</h2><p class="pequeno">${esc(t('sound_log_det'))}</p>${d.som.length ? d.som.slice(-15).reverse().map(x => `<p class="pequeno">${esc(linhaSom(x))}</p>`).join('') : `<p class="pequeno">${esc(t('none_yet'))}</p>`}</div>
     <div class="secao"><h2>${esc(t('report'))}</h2><div class="relatorio" id="relatorio">${esc(Nat.on ? d.relatorio() : t('only_app'))}</div>
       ${botao('diagCompartilhar', t('share_report'))}</div>
   </section>`;

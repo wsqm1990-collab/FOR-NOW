@@ -235,6 +235,13 @@ public class ForNowPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void somLog(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("itens", SomLog.todos(getContext()));
+        call.resolve(r);
+    }
+
+    @PluginMethod
     public void alarmeLog(PluginCall call) {
         JSObject r = new JSObject();
         r.put("itens", Despertador.log(getContext()));

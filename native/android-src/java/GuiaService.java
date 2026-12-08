@@ -12,15 +12,20 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
 import android.media.AudioAttributes;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.audiofx.Equalizer;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
@@ -63,19 +68,36 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     private final java.util.ArrayList<Camada> camadas = new java.util.ArrayList<>();
     private long ultimaMistura = 0;
 
-    /** One background layer: a sound that repeats, a list of songs that follow each other, or a tone made here. */
-    private static final class Camada {
+    /** One background layer: a sound that repeats, a list of songs that follow each other, or a tone made here.
+     *  With the app's own mixer (Mistura) only lista, faixa, alvo, saindo and terminada are used. */
+    static final class Camada {
         String[] lista = new String[0];
-        int faixa = 0;
+        volatile int faixa = 0;
         MediaPlayer atual, proximo;    // playing now / the next one, while they cross
         Tom tom;                       // a binaural beat, a frequency or a nootropic pulse, made on the phone (no file, no joint)
         long cruzIni = 0, cruzMs = 5000;
-        float alvo = 1f, vol = 1f;     // this layer's volume (from the page) and where it is now
-        boolean saindo = false;        // fading out, to be removed
+        volatile float alvo = 1f;      // this layer's volume (from the page)
+        float vol = 1f;                // where it is now (system players only; the mixer keeps its own)
+        volatile boolean saindo = false;     // fading out, to be removed
+        volatile boolean terminada = false;  // the mixer has faded it out and let it go
         int[] eq;                      // lows, mids, highs in dB (null = as recorded); see ligarEq
         String chave() { return lista.length > 0 ? lista[0] : ""; }
     }
     private float volAtual = 0f, volVoz = 1f, volSom = VOL_AMBIENTE, focoFator = 1f;
+    /* the background is mixed in the app into one stream (Mistura); "sistema" in the plan keeps one
+       system player per sound, as before (kept as a way back if a phone has trouble with the mixer) */
+    private boolean motorApp = true;
+    private Mistura mistura;
+    private MediaSession sessao;
+    private boolean observando = false;
+    private AudioDeviceCallback aparelhos;
+    private long ultimoTick = 0, pedidoTick = 0, resumoEm = 0, atrasoMax = 0;
+    private int atrasos = 0;
+    private final Mistura.Ouvinte ouvinteMistura = new Mistura.Ouvinte() {
+        @Override public void faixaMudou(final Camada c) {
+            handler.post(new Runnable() { @Override public void run() { if (running && c == principal()) ForNowPlugin.emit("guia", estadoJson("state")); } });
+        }
+    };
     /* a cue the page asked for at a set time (the rest between sets in a workout): it keeps working with the screen off */
     private long avisoEm = 0, avisoAntesEm = 0;
     private String avisoTexto = "", avisoAntesTexto = "";
@@ -97,6 +119,13 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     private final BroadcastReceiver ruidoso = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             if (i != null && AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(i.getAction())) pausarPorFora("headphones");
+        }
+    };
+
+    private final BroadcastReceiver tela = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            if (i == null || !running) return;
+            SomLog.add(c, Intent.ACTION_SCREEN_OFF.equals(i.getAction()) ? "tela desligou" : "tela ligou");
         }
     };
 
@@ -137,6 +166,8 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         pararAmbiente();
         abandonarFoco();
         desligarReceptor();
+        desligarObservadores();
+        desligarSessao();
         soltarCpu();
         if (instance == this) instance = null;
         super.onDestroy();
@@ -170,6 +201,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             volVoz = (float) o.optDouble("volVoz", volume);
             volSom = (float) o.optDouble("volSom", VOL_AMBIENTE * volume);
             fimFade = o.optLong("fimFade", 0);
+            motorApp = !"sistema".equals(o.optString("motor", "app"));
             java.util.ArrayList<Camada> novas = lerCamadas(o, som);
             JSONObject lb = o.optJSONObject("labels");
             if (lb != null) {
@@ -204,7 +236,13 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             Fala.get(this).preparar(lang);
             pedirFoco();
             ligarReceptor();
+            ligarObservadores();
+            ligarSessao();
             camadas.addAll(novas);
+            StringBuilder q = new StringBuilder();
+            for (Camada c : novas) q.append(q.length() > 0 ? ", " : "").append(c.lista.length > 1 ? c.lista.length + " músicas" : c.lista.length == 1 ? c.lista[0].replace("midia/", "") : "-");
+            SomLog.add(this, "início (" + (motorApp ? "mistura no app" : "players do sistema") + "): " + (q.length() > 0 ? q : "sem fundo"));
+            ultimoTick = 0;
             tocarCamadas(true);
             garantirCanal();
             entrarEmPrimeiroPlano(notificacao());
@@ -228,8 +266,8 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             if (o.has("pausa")) pausa = o.optLong("pausa", pausa);
             if (o.has("pausadoEm")) {
                 long p = o.optLong("pausadoEm", 0);
-                if (p > 0 && pausadoEm == 0) { pausadoEm = p; calar(); pausarAmbiente(); }
-                else if (p == 0 && pausadoEm > 0) { pausadoEm = 0; pedirFoco(); retomarAmbiente(); }
+                if (p > 0 && pausadoEm == 0) { pausadoEm = p; calar(); pausarAmbiente(); estadoSessao(); }
+                else if (p == 0 && pausadoEm > 0) { pausadoEm = 0; pedirFoco(); retomarAmbiente(); estadoSessao(); }
             }
             if (o.has("voz")) { voz = o.optBoolean("voz", voz); if (!voz) calar(); }
             if (o.has("volSom")) volSom = (float) o.optDouble("volSom", volSom);
@@ -291,6 +329,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             calar();
             pausarAmbiente();
         }
+        estadoSessao();
         salvarEstado(false, false, 0);
         handler.removeCallbacks(tick);
         handler.post(tick);
@@ -303,10 +342,12 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         pausadoEm = System.currentTimeMillis();
         calar();
         pausarAmbiente();
+        estadoSessao();
         salvarEstado(false, false, 0);
         atualizarNotificacao();
         ForNowPlugin.emit("guia", estadoJson("state"));
         Log.i(ForNowPlugin.TAG, "guia paused by " + porque);
+        SomLog.add(this, "pausou: " + porque);
     }
 
     private long decorrido() {
@@ -325,6 +366,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
 
     private void onTick() {
         if (!running) return;
+        anotarAtraso();
         long e = decorrido(), acc = 0;
         int i = 0;
         while (i < durMs.length && e >= acc + durMs[i]) { acc += durMs[i]; i++; }
@@ -351,7 +393,26 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             }
         }
         // finer steps while tracks cross or layers glide, so it stays smooth
-        handler.postDelayed(tick, pausadoEm > 0 ? 1000 : emMovimento() ? 40 : 200);
+        pedidoTick = pausadoEm > 0 ? 1000 : emMovimento() ? 40 : 200;
+        handler.postDelayed(tick, pedidoTick);
+    }
+
+    /** A tick that came more than 1.5 s late means the phone held the app back; summed up once a minute. */
+    private void anotarAtraso() {
+        long agora = SystemClock.elapsedRealtime();
+        if (ultimoTick > 0 && pausadoEm == 0) {
+            long atraso = agora - ultimoTick - pedidoTick;
+            if (atraso > 1500) { atrasos++; atrasoMax = Math.max(atrasoMax, atraso); }
+            if (atraso > 5000) SomLog.add(this, "o relógio do app parou " + Math.round(atraso / 1000.0) + " s");
+        }
+        ultimoTick = agora;
+        if (resumoEm == 0) resumoEm = agora;
+        if (agora - resumoEm >= 60000) {
+            if (atrasos > 0) SomLog.add(this, "o relógio do app atrasou " + atrasos + " vez(es) no último minuto, até " + Math.round(atrasoMax / 100.0) / 10.0 + " s");
+            atrasos = 0;
+            atrasoMax = 0;
+            resumoEm = agora;
+        }
     }
 
     private void falarPasso(int i) {
@@ -431,8 +492,11 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         try { ev.put("by", "notification".equals(por) ? "notification" : por); ev.put("endedAt", fim); ev.put("complete", completo); } catch (Exception ignored) { }
         ForNowPlugin.emit("guia", ev);
         Log.i(ForNowPlugin.TAG, "guia finish complete=" + completo + " by=" + por + " id=" + id);
+        SomLog.add(this, "fim (" + por + ")");
         abandonarFoco();
         desligarReceptor();
+        desligarObservadores();
+        desligarSessao();
         sairDoPrimeiroPlano();
         soltarCpu();
         handler.postDelayed(new Runnable() { @Override public void run() { if (!running) stopSelf(); } }, 4000);
@@ -547,6 +611,10 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
                     .build());
             if (!Fontes.abrir(this, mp, nome)) { mp.release(); return null; }
             mp.setLooping(false);
+            final String qual = nome;
+            mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+                @Override public boolean onError(MediaPlayer m, int what, int extra) { SomLog.add(GuiaService.this, "erro do player " + what + "/" + extra + " em " + qual); return false; }
+            });
             mp.prepare();
             mp.setVolume(0f, 0f);
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
@@ -572,6 +640,21 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     private void tocarCamadas(boolean doZero) {
         ultimaMistura = 0;
         if (doZero) volAtual = 0f;
+        if (motorApp) {
+            if (mistura == null) {
+                try { mistura = new Mistura(this, ouvinteMistura); }
+                catch (Exception e) {
+                    Log.w(ForNowPlugin.TAG, "mistura", e);
+                    SomLog.add(this, "a mistura do app não abriu (" + e.getMessage() + "); usando os players do sistema");
+                    motorApp = false;
+                }
+            }
+            if (mistura != null) {
+                if (doZero) mistura.zerar();
+                mistura.definir(camadas);
+                return;
+            }
+        }
         for (Camada c : camadas) iniciarCamada(c);
     }
 
@@ -615,15 +698,17 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             nova.vol = 0f;                       // comes in from silence
             camadas.add(nova);
             ficam.add(nova);
-            if (pausadoEm == 0) iniciarCamada(nova);
+            if (mistura == null && pausadoEm == 0) iniciarCamada(nova);
         }
         for (Camada c : camadas) if (!ficam.contains(c)) c.saindo = true;
+        if (mistura != null) mistura.definir(camadas);
         Log.i(ForNowPlugin.TAG, "mix " + ficam.size() + " camadas");
     }
 
     /** Next song now, with a short crossfade (the "next" button). */
     private void pularFaixa() {
         Camada c = principal();
+        if (mistura != null) { if (c != null && c.lista.length > 1) mistura.pular(c, 2000); return; }
         if (c == null || c.lista.length < 2 || c.atual == null) return;
         if (c.proximo != null) terminarCruzamento(c);
         comecarCruzamento(c, 2000);
@@ -707,6 +792,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     }
 
     private boolean emMovimento() {
+        if (mistura != null) return false;
         for (Camada c : camadas) {
             if (c.proximo != null) return true;
             if (Math.abs((c.saindo ? 0f : c.alvo) - c.vol) > 0.001f) return true;
@@ -730,6 +816,12 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         float passo = (alvo < volAtual ? 0.06f : 0.035f) * dt;
         if (Math.abs(alvo - volAtual) <= passo) volAtual = alvo;
         else volAtual += alvo > volAtual ? passo : -passo;
+        if (mistura != null) {
+            mistura.mestre(volAtual);
+            java.util.Iterator<Camada> fim = camadas.iterator();
+            while (fim.hasNext()) if (fim.next().terminada) fim.remove();
+            return;
+        }
 
         java.util.Iterator<Camada> it = camadas.iterator();
         while (it.hasNext()) {
@@ -765,6 +857,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     }
 
     private void apagarAmbiente(final long ms) {
+        if (mistura != null) { mistura.apagar(ms); mistura = null; camadas.clear(); return; }
         final java.util.ArrayList<MediaPlayer> mps = new java.util.ArrayList<>();
         final java.util.ArrayList<Float> vs = new java.util.ArrayList<>();
         final java.util.ArrayList<Tom> tons = new java.util.ArrayList<>();
@@ -789,6 +882,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     }
 
     private void pausarAmbiente() {
+        if (mistura != null) { mistura.pausar(); return; }
         for (Camada c : camadas) {
             if (c.proximo != null) terminarCruzamento(c);
             if (c.tom != null) c.tom.pausar();
@@ -798,6 +892,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
 
     private void retomarAmbiente() {
         ultimaMistura = 0;
+        if (mistura != null) { mistura.retomar(); return; }
         for (Camada c : camadas) {
             if (c.tom != null) { c.tom.tocar(); continue; }
             if (c.atual == null && !c.saindo) { iniciarCamada(c); continue; }
@@ -806,6 +901,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     }
 
     private void pararAmbiente() {
+        if (mistura != null) { mistura.parar(); mistura = null; }
         for (Camada c : camadas) { soltar(c.atual); soltar(c.proximo); if (c.tom != null) c.tom.soltar(); }
         camadas.clear();
     }
@@ -847,9 +943,96 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
 
     @Override
     public void onAudioFocusChange(int change) {
+        SomLog.add(this, "foco do áudio: " + (change == AudioManager.AUDIOFOCUS_LOSS ? "perdeu" : change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT ? "perdeu por um tempo"
+                : change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK ? "abaixar" : change == AudioManager.AUDIOFOCUS_GAIN ? "voltou" : String.valueOf(change)));
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) pausarPorFora("audio focus");
         else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) focoFator = 0.4f;
         else if (change == AudioManager.AUDIOFOCUS_GAIN) focoFator = 1f;
+    }
+
+    // ---------------------------------------------------------------- a media session, like music apps
+
+    /* An active media session tells the phone this is music playing (some phones hold back apps that
+       play without one, with the screen off), and lets the earbuds' button pause and resume. */
+    private void ligarSessao() {
+        try {
+            if (sessao == null) {
+                sessao = new MediaSession(this, "ForNow");
+                sessao.setCallback(new MediaSession.Callback() {
+                    @Override public void onPlay() { if (running && pausadoEm > 0) alternarPausa(); }
+                    @Override public void onPause() { if (running && pausadoEm == 0) alternarPausa(); }
+                    @Override public void onStop() { encerrar(false, "fone"); }
+                }, handler);
+            }
+            sessao.setActive(true);
+            estadoSessao();
+        } catch (Exception e) {
+            Log.w(ForNowPlugin.TAG, "media session", e);
+        }
+    }
+
+    private void estadoSessao() {
+        if (sessao == null) return;
+        try {
+            boolean p = pausadoEm > 0;
+            sessao.setPlaybackState(new PlaybackState.Builder()
+                    .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP)
+                    .setState(p ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_PLAYING, decorrido(), p ? 0f : 1f)
+                    .build());
+        } catch (Exception ignored) { }
+    }
+
+    private void desligarSessao() {
+        if (sessao == null) return;
+        try { sessao.setActive(false); } catch (Exception ignored) { }
+        try { sessao.release(); } catch (Exception ignored) { }
+        sessao = null;
+    }
+
+    /** For the sound log: the screen turning on and off, and the audio outputs coming and going. */
+    private void ligarObservadores() {
+        if (observando) return;
+        observando = true;
+        try {
+            IntentFilter f = new IntentFilter();
+            f.addAction(Intent.ACTION_SCREEN_OFF);
+            f.addAction(Intent.ACTION_SCREEN_ON);
+            ContextCompat.registerReceiver(this, tela, f, ContextCompat.RECEIVER_NOT_EXPORTED);
+        } catch (Exception e) {
+            Log.w(ForNowPlugin.TAG, "screen receiver", e);
+        }
+        try {
+            if (am != null) {
+                aparelhos = new AudioDeviceCallback() {
+                    @Override public void onAudioDevicesAdded(AudioDeviceInfo[] a) { for (AudioDeviceInfo d : a) if (d.isSink()) SomLog.add(GuiaService.this, "saída: " + aparelho(d)); }
+                    @Override public void onAudioDevicesRemoved(AudioDeviceInfo[] a) { for (AudioDeviceInfo d : a) if (d.isSink()) SomLog.add(GuiaService.this, "saída saiu: " + aparelho(d)); }
+                };
+                am.registerAudioDeviceCallback(aparelhos, handler);
+            }
+        } catch (Exception e) {
+            Log.w(ForNowPlugin.TAG, "device callback", e);
+        }
+    }
+
+    private static String aparelho(AudioDeviceInfo d) {
+        int t = d.getType();
+        String nome = t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ? "Bluetooth" : t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ? "Bluetooth (chamada)"
+                : t == 26 ? "Bluetooth LE Audio" : t == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER ? "alto-falante" : t == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE ? "alto-falante de chamada"
+                : t == AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == AudioDeviceInfo.TYPE_WIRED_HEADSET ? "fone com fio" : t == AudioDeviceInfo.TYPE_USB_HEADSET ? "fone USB" : "tipo " + t;
+        StringBuilder r = new StringBuilder(nome);
+        CharSequence p = d.getProductName();
+        if (p != null && p.length() > 0 && t != AudioDeviceInfo.TYPE_BUILTIN_SPEAKER && t != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) r.append(" ").append(p);
+        int[] taxas = d.getSampleRates();
+        if (taxas != null && taxas.length > 0) r.append(" ").append(java.util.Arrays.toString(taxas));
+        return r.toString();
+    }
+
+    private void desligarObservadores() {
+        if (!observando) return;
+        observando = false;
+        try { unregisterReceiver(tela); } catch (Exception ignored) { }
+        try { if (am != null && aparelhos != null) am.unregisterAudioDeviceCallback(aparelhos); } catch (Exception ignored) { }
+        aparelhos = null;
     }
 
     private void ligarReceptor() {

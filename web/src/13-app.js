@@ -300,6 +300,7 @@ const ACT = {
   diagnostico: () => { S.tela = 'diagnostico'; render(); Diag.carregar(); },
   diagTeste: () => Diag.testar(),
   diagCompartilhar: () => Nat.safe('compartilharTexto', { texto: Diag.relatorio(), titulo: 'For Now · report' }),
+  motorSom: el => { setPref('motorSom', el.dataset.v === 'sistema' ? 'sistema' : 'app'); render(); },
   acesso: () => { S.tela = 'acesso'; render(); },
   privacidade: () => { S.tela = 'privacidade'; render(); },
   creditos: () => { S.tela = 'creditos'; render(); },

@@ -27,6 +27,7 @@ const PADRAO = {
   respirar: { ex: 'quadrada', min: 3, vib: true, contar: true, livre: { in: 4, hold: 2, out: 6, pausa: 0 } },   // contar: a voz diz cada fase em todas as voltas (sem contar os segundos)
   musica: { timer: 30, vozDormir: true, ultima: 'R03', fundos: [] },   // fundos: [{ v, vol }] por baixo da música (até 4)
   oitoD: false,                 // sons e músicas em 8D (girando em volta; com fones)
+  motorSom: 'app',              // 'app': o fundo misturado num só som pelo app (dez 2026); 'sistema': um player do Android por som (o antigo)
   cochiloMin: 20,
   cochiloVoz: true,
   treino: { min: 60, descanso: 90, som: 'midia/musicas/T03.ogg' },          // a seção Treino
