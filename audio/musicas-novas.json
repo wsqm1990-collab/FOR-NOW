@@ -1,26 +1,40 @@
 {
- "nota": "ElevenLabs Music (eleven_music_v2_5), 3 Dez 2026: três faixas instrumentais de 3 minutos para o Treino (rave ácida, rave industrial, metal + eletrônica). Os links valem algumas horas; tools/musica-nova.py as baixa e trata como as outras músicas do app. 'anteriores' guarda os pedidos já feitos (sem link, que já venceu).",
+ "nota": "ElevenLabs Music (eleven_music_v2_5), 8 Dez 2026: duas faixas de 3 minutos com vozes sem letra (letra só de vogais, 'letra'), originais, no estilo de que o Walter gosta: uma voz nórdica etérea e vozes celtas em camadas. Os links valem algumas horas; tools/musica-nova.py as baixa e trata como as outras músicas do app. 'anteriores' guarda os pedidos já feitos (sem link, que já venceu).",
  "faixas": [
+  {
+   "id": "M12",
+   "nome": "Acalanto nórdico (voz etérea sem letra, no estilo que o Walter gosta)",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/Wiio2Vrh7Rt6xznbIx8X/oz0IdVoJomIvi1Hkh6zq/content.mp3?Expires=1796756400&KeyName=assets-cdn-key-1&Signature=IboUIKdA-nUEIqlzp85zuLDIUUQ=",
+   "prompt": "Ethereal Nordic folk-pop lullaby, very slow and dreamy, around 60 BPM: a soft, breathy female voice singing wordless melodies with gentle airy harmonies, over warm analog synth pads, sparse felt piano and a distant, soft frame-drum heartbeat, with shimmering glassy textures and long reverb. Intimate and haunting but calm, swelling slowly and settling back, no sudden changes, fading out gently at the end.",
+   "letra": "[Intro]\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Verse]\nMm... mm...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Outro]\nOoh..."
+  },
+  {
+   "id": "M13",
+   "nome": "Vozes celtas (celta new age, vozes em camadas sem letra)",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/cI9OtdLN7TOf0gbvq19s/qzXRAJHwX6UJLEP6wljo/content.mp3?Expires=1796756400&KeyName=assets-cdn-key-1&Signature=1eIUEAlG7wt-klznwJ4e-rKzCV4=",
+   "prompt": "Celtic new-age ambient, slow and serene, around 60 BPM: lush, many-layered female voices singing wordless harmonies in long overlapping waves, drenched in cathedral-like reverb, over warm synth pads, soft pizzicato strings and a gentle Celtic harp. No drums. Floating and peaceful, changing very gradually, fading out softly at the end.",
+   "letra": "[Intro]\nAah...\n\n[Verse]\nAah... aah...\nOoh... ooh...\nAah... ooh...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Outro]\nAah..."
+  }
+ ],
+ "anteriores": [
   {
    "id": "T03",
    "nome": "Treino: rave ácida 136 BPM",
-   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/JjCS40K2Xa0WyQEVSZBS/nWw7f5imNDMRClaoQ4my/content.mp3?Expires=1796313600&KeyName=assets-cdn-key-1&Signature=m9I304VXSVSyVw5WEk8k9bEYweQ=",
+   "feita": "2026-12-03",
    "prompt": "Dark, relentless instrumental acid techno at 136 BPM in E-flat minor: pounding four-on-the-floor kick, a squelching resonant TB-303 acid bassline that twists and screams as its filter opens, crisp 909 hi-hats and claps, ominous synth stabs and a hypnotic rave hook, gritty mid-90s underground warehouse rave production. Starts with a short filtered intro, locks into the full driving groove within the first 20 seconds, and keeps the energy high to the end, using short filter build-ups instead of quiet breakdowns."
   },
   {
    "id": "T04",
    "nome": "Treino: rave industrial 140 BPM",
-   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/rkKUgRS3bDHlEc98f957/GT8eiunkgsHIhurwAY10/content.mp3?Expires=1796313600&KeyName=assets-cdn-key-1&Signature=sh7ByIcdNDG-ggg3P9ZZHFfRABw=",
+   "feita": "2026-12-03",
    "prompt": "Hard instrumental industrial techno at 140 BPM: a heavy saturated kick hammering on every beat, rumbling distorted bass, metallic percussion and clanging industrial hits, aggressive overdriven synth riffs over dark atmospheric pads, raw and menacing warehouse sound. Relentless driving energy from start to finish, building intensity in waves, with no quiet breakdowns or sudden stops."
   },
   {
    "id": "T05",
    "nome": "Treino: metal + eletrônica 125 BPM",
-   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/zm6kLkcQSv9CzHLO4hoG/AsDi5kzTk1g1LBeBR86u/content.mp3?Expires=1796313600&KeyName=assets-cdn-key-1&Signature=aP5X6E4047EZ7qYxNZhHNNQLXh0=",
+   "feita": "2026-12-03",
    "prompt": "Instrumental industrial metal at 125 BPM: heavy down-tuned distorted guitar riffs locked to a pounding electronic four-on-the-floor beat, aggressive analog synth bass and dark arpeggiated synth leads, powerful live drums layered with electronic percussion, intense and empowering, big modern mix. Driving energy from start to finish, with riffs and synths trading the lead, and no slow breakdowns or long silences."
-  }
- ],
- "anteriores": [
+  },
   {
    "id": "T01",
    "nome": "Treino: eletrônica 128 BPM",
