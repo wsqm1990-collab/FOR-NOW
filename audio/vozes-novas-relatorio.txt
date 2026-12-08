@@ -1,66 +1,18 @@
-guardou pt-feminina-V12-t1.mp3 (1297 KB)
-guardou pt-masculina-V12-t1.mp3 (1156 KB)
-guardou pt-feminina-V13-t1.mp3 (3046 KB)
-guardou pt-masculina-V13-t1.mp3 (2455 KB)
-guardou pt-feminina-V14-t1.mp3 (2529 KB)
-guardou pt-masculina-V14-t1.mp3 (2140 KB)
-guardou pt-feminina-V15-t1.mp3 (3250 KB)
-guardou pt-masculina-V15-t1.mp3 (2575 KB)
-guardou pt-feminina-V16-t1.mp3 (2595 KB)
-guardou pt-masculina-V16-t1.mp3 (1899 KB)
-guardou en-feminina-E11-t1.mp3 (1355 KB)
-guardou en-masculina-E11-t1.mp3 (1153 KB)
-guardou en-feminina-E12-t1.mp3 (2576 KB)
-guardou en-masculina-E12-t1.mp3 (2346 KB)
-guardou en-feminina-E13-t1.mp3 (2321 KB)
-guardou en-masculina-E13-t1.mp3 (2424 KB)
-guardou en-feminina-E14-t1.mp3 (2705 KB)
-guardou en-masculina-E14-t1.mp3 (2436 KB)
-guardou en-feminina-E15-t1.mp3 (2184 KB)
-guardou en-masculina-E15-t1.mp3 (1932 KB)
-  pt/feminina: 12 frases cortadas pelas pausas (ganho +2.8 dB)
-pt/feminina V12: 12 de 12 frases
-  pt/masculina: 12 frases cortadas pelas pausas (ganho -0.8 dB)
-pt/masculina V12: 12 de 12 frases
-  pt/feminina: 31 frases cortadas pelas pausas (ganho +4.4 dB)
-pt/feminina V13: 31 de 31 frases
-  pt/masculina: 31 frases cortadas pelas pausas (ganho -0.3 dB)
-pt/masculina V13: 31 de 31 frases
-  pt/feminina: pelas pausas achei [20, 28, 32, 39, 52] trechos para 31 frases; vou pelo que é falado
-  pt/feminina tomada 1: 31 frases cortadas pelo que foi dito; 1 problema(s)
-pt/feminina V14: 31 de 31 frases
-  pt/masculina: pelas pausas achei [6, 13, 22, 34, 41] trechos para 31 frases; vou pelo que é falado
-  pt/masculina tomada 1: 31 frases cortadas pelo que foi dito; 1 problema(s)
-pt/masculina V14: 31 de 31 frases
-  pt/feminina: 33 frases cortadas pelas pausas (ganho +4.8 dB)
-pt/feminina V15: 33 de 33 frases
-  pt/masculina: 33 frases cortadas pelas pausas (ganho -0.3 dB)
-pt/masculina V15: 33 de 33 frases
-  pt/feminina: pelas pausas achei [25, 25, 27, 32, 42] trechos para 24 frases; vou pelo que é falado
-  pt/feminina tomada 1: 24 frases cortadas pelo que foi dito; 1 problema(s)
-pt/feminina V16: 24 de 24 frases
-  pt/masculina: pelas pausas achei [3, 19, 23, 29, 34] trechos para 24 frases; vou pelo que é falado
-  pt/masculina tomada 1: 24 frases cortadas pelo que foi dito; 1 problema(s)
-pt/masculina V16: 24 de 24 frases
-  en/feminina: 12 frases cortadas pelas pausas (ganho +15.1 dB)
-en/feminina E11: 12 de 12 frases
-  en/masculina: 12 frases cortadas pelas pausas (ganho -1.0 dB)
-en/masculina E11: 12 de 12 frases
-  en/feminina: 31 frases cortadas pelas pausas (ganho +16.1 dB)
-en/feminina E12: 31 de 31 frases
-  en/masculina: 31 frases cortadas pelas pausas (ganho -0.7 dB)
-en/masculina E12: 31 de 31 frases
-  en/feminina: 32 frases cortadas pelas pausas (ganho +15.6 dB)
-en/feminina E13: 32 de 32 frases
-  en/masculina: 32 frases cortadas pelas pausas (ganho +0.0 dB)
-en/masculina E13: 32 de 32 frases
-  en/feminina: 32 frases cortadas pelas pausas (ganho +13.8 dB)
-en/feminina E14: 32 de 32 frases
-  en/masculina: 32 frases cortadas pelas pausas (ganho +0.0 dB)
-en/masculina E14: 32 de 32 frases
-  en/feminina: pelas pausas achei [25, 26, 29, 35, 42] trechos para 24 frases; vou pelo que é falado
-  en/feminina tomada 1: 24 frases cortadas pelo que foi dito; 1 problema(s)
-en/feminina E15: 24 de 24 frases
-  en/masculina: pelas pausas achei [15, 25, 30, 34, 41] trechos para 24 frases; vou pelo que é falado
-  en/masculina tomada 1: 24 frases cortadas pelo que foi dito; 1 problema(s)
-en/masculina E15: 24 de 24 frases
+guardou pt-masculina-V17-t1.mp3 (66 KB)
+guardou pt-masculina-V18-t1.mp3 (109 KB)
+guardou en-feminina-E16-t1.mp3 (62 KB)
+guardou en-masculina-E16-t1.mp3 (61 KB)
+guardou en-masculina-E17-t1.mp3 (109 KB)
+guardou en-masculina-E18-t1.mp3 (115 KB)
+  pt/masculina: 1 frases cortadas pelas pausas (ganho -0.3 dB)
+pt/masculina V17: 1 de 1 frases
+  pt/masculina: 1 frases cortadas pelas pausas (ganho -0.3 dB)
+pt/masculina V18: 1 de 1 frases
+  en/feminina: 1 frases cortadas pelas pausas (ganho +16.0 dB)
+en/feminina E16: 1 de 1 frases
+  en/masculina: 1 frases cortadas pelas pausas (ganho -0.4 dB)
+en/masculina E16: 1 de 1 frases
+  en/masculina: 1 frases cortadas pelas pausas (ganho +0.4 dB)
+en/masculina E17: 1 de 1 frases
+  en/masculina: 1 frases cortadas pelas pausas (ganho -1.9 dB)
+en/masculina E18: 1 de 1 frases
