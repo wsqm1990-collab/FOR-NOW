@@ -55,10 +55,17 @@ def trechos_falados(f, ruido=-40, minimo=0.35):
 
 
 def cortar_pausas(lang, voz, frases, f, tmp):
-    """One clip per sentence by the pauses, if their count matches the script; {} otherwise."""
-    partes, dur = trechos_falados(f)
+    """One clip per sentence by the pauses, if their count matches the script; {} otherwise.
+    The pauses between sentences ([long pause]) are longer than the ones inside a sentence, so it
+    tries the longest silence first and goes down until the count matches."""
+    contagens = []
+    for minimo in (1.1, 0.9, 0.7, 0.5, 0.35):
+        partes, dur = trechos_falados(f, minimo=minimo)
+        contagens.append(len(partes))
+        if len(partes) == len(frases):
+            break
     if len(partes) != len(frases):
-        rel.append(f'  {lang}/{voz}: pelas pausas achei {len(partes)} trechos para {len(frases)} frases; vou pelo que é falado')
+        rel.append(f'  {lang}/{voz}: pelas pausas achei {contagens} trechos para {len(frases)} frases; vou pelo que é falado')
         return {}
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     g = min(-23.0 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]), -2.0 - float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1]))

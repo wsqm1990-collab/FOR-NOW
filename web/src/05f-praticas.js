@@ -6,11 +6,11 @@
    onde quando = 'fe' (tem religião), 'esp' (espiritualidade do seu jeito), 'sem' (sem fé) ou 'crer' (fe ou esp). */
 
 const ATT_SONS = [
-  ['midia/sons/N01.ogg', ['the rain', 'a chuva', 'la lluvia'], ['Rain.', 'Chuva.', 'Lluvia.']],
-  ['midia/sons/N04.ogg', ['the stream', 'o riacho', 'el arroyo'], ['Stream.', 'Riacho.', 'Arroyo.']],
-  ['midia/sons/N05.ogg', ['the fire', 'o fogo', 'el fuego'], ['Fire.', 'Fogo.', 'Fuego.']],
-  ['midia/sons/N03.ogg', ['the night sounds', 'os sons da noite', 'los sonidos de la noche'], ['Night.', 'Noite.', 'Noche.']],
-  ['midia/sons/N02.ogg', ['the waves', 'as ondas', 'las olas'], ['Waves.', 'Ondas.', 'Olas.']],
+  ['midia/sons/N01.ogg', ['the rain', 'na chuva', 'la lluvia'], ['Rain.', 'Chuva.', 'Lluvia.']],
+  ['midia/sons/N04.ogg', ['the stream', 'no riacho', 'el arroyo'], ['Stream.', 'Riacho.', 'Arroyo.']],
+  ['midia/sons/N05.ogg', ['the fire', 'no fogo', 'el fuego'], ['Fire.', 'Fogo.', 'Fuego.']],
+  ['midia/sons/N03.ogg', ['the night sounds', 'nos sons da noite', 'los sonidos de la noche'], ['Night.', 'Noite.', 'Noche.']],
+  ['midia/sons/N02.ogg', ['the waves', 'nas ondas', 'las olas'], ['Waves.', 'Ondas.', 'Olas.']],
 ];
 /* o treino da atenção: atenção seletiva em cada som, troca rápida e atenção dividida (Wells, 1990) */
 function passosATT() {
@@ -21,8 +21,8 @@ function passosATT() {
     [8, "You'll hear several sounds at the same time.", 'Você vai ouvir vários sons ao mesmo tempo.', 'Vas a oír varios sonidos a la vez.'],
   ];
   for (const [, nome] of ATT_SONS) {
-    p.push([5, `Focus on ${nome[0]}.`, `Concentre-se em ${nome[1]}.`, `Concéntrate en ${nome[2]}.`]);
-    p.push([22, 'Give it all your attention. If your mind wanders, come back to it.', 'Dê toda a sua atenção a ele. Se a mente se distrair, volte para ele.', 'Dale toda tu atención. Si la mente se distrae, vuelve a él.']);
+    p.push([5, `Focus on ${nome[0]}.`, `Concentre-se ${nome[1]}.`, `Concéntrate en ${nome[2]}.`]);
+    p.push([22, 'Give it all your attention. If your mind wanders, come back to it.', 'Dê toda a sua atenção a esse som. Se a mente se distrair, volte para ele.', 'Dale toda tu atención a ese sonido. Si la mente se distrae, vuelve a él.']);
     p.push([32, '', '', '']);
   }
   p.push([10, "Now you'll switch faster. Go to each sound as I name it.", 'Agora você vai trocar mais rápido. Vá para cada som quando eu disser o nome.', 'Ahora vas a cambiar más rápido. Ve a cada sonido cuando lo nombre.']);
@@ -110,7 +110,7 @@ const ETAPAS_RELAX = [
     [5, 'Breathe in…', 'Puxe o ar…', 'Toma aire…'], [7, 'And out… relax.', 'E solte… relaxa.', 'Y suelta… relaja.'],
     [5, 'Breathe in…', 'Puxe o ar…', 'Toma aire…'], [7, 'And out… relax.', 'E solte… relaxa.', 'Y suelta… relaja.'],
     [5, 'Breathe in…', 'Puxe o ar…', 'Toma aire…'], [7, 'And out… relax.', 'E solte… relaxa.', 'Y suelta… relaja.'],
-    [8, 'Keep going on your own: in… and out, relax.', 'Continue sozinho: puxe… e solte, relaxa.', 'Sigue solo: toma aire… y suelta, relaja.'],
+    [8, 'Keep going at your own pace: in… and out, relax.', 'Continue no seu ritmo: puxe… e solte, relaxa.', 'Sigue a tu ritmo: toma aire… y suelta, relaja.'],
     [50, '', '', ''],
     [12, "You're linking the word to the feeling of letting go. Later, the word alone will help.", 'Você está ligando a palavra à sensação de soltar. Depois, a palavra sozinha vai ajudar.', 'Estás uniendo la palabra a la sensación de soltar. Después, la palabra sola va a ayudar.'],
   ] },
