@@ -215,7 +215,19 @@ def main():
             except Exception as e:  # noqa: BLE001
                 rel.append(f'   FALHOU: {e}')
                 falhas += 1
-    json.dump(creditos, open(os.path.join(RAIZ, 'web', 'src', 'creditos.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # Keep the credits of every recording this run did not make: the nature sounds Walter chose on Freesound
+    # (tools/natureza-escolhidas.py, some CC BY, which must stay credited) and any item that failed here and so
+    # kept its old file. Rewriting the file from this run's list alone used to drop them.
+    arq = os.path.join(RAIZ, 'web', 'src', 'creditos.json')
+    feitos = {c['id'] for c in creditos}
+    try:
+        antigos = json.load(open(arq, encoding='utf-8'))
+    except (OSError, ValueError):
+        antigos = []
+    creditos += [c for c in antigos if c['id'] not in feitos]
+    ordem = {c: i for i, c in enumerate(['N01', 'N06', 'N02', 'N03', 'N04', 'N05'])}
+    creditos.sort(key=lambda c: (0, ordem[c['id']]) if c['id'] in ordem else (1, c['id']))
+    json.dump(creditos, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     resumo = f'{len(creditos)} gravações prontas, {falhas} falha(s)'
     open(os.path.join(RAIZ, 'audio', 'reais-relatorio.txt'), 'w', encoding='utf-8').write(resumo + '\n' + '\n'.join(rel) + '\n')
     print(resumo)
