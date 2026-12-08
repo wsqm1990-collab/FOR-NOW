@@ -1,0 +1,35 @@
+N01 Chuva
+  A: freesound 183162 rain in the rainforest (binaural) — tim.kahn (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/183/183162_7037-hq.ogg (253 s, bandas [-8, 0, -1, -3, -7, -11, -15])
+   pronto: 247 s, ganho +1.5 dB, -24.9 LUFS, pico -3.9 dBFS, 3117 KB
+  B: freesound 660618 Chuva no fim de tarde — jose.viana (Banco Sonoro Amazônico) (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/660/660618_7057511-hq.ogg (354 s, bandas [-7, 0, -1, -3, -1, -8, -18])
+   pronto: 300 s, ganho +5.4 dB, -27.5 LUFS, pico -3.9 dBFS, 3644 KB
+N06 Chuva vista de dentro
+  A: freesound 184628 Heavy Rain in the Night on Roof and Window Filtered — Erbsland-Music (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/184/184628_522747-hq.ogg (142 s, bandas [-1, 0, -6, -10, -20, -41, -50])
+   pronto: 136 s, ganho -8.4 dB, -25.0 LUFS, pico -8.5 dBFS, 1654 KB
+  B: freesound 824671 Rain on a porch at night — buzkill (CC0)
+   baixou https://cdn.freesound.org/previews/824/824671_17172870-hq.ogg (1016 s, bandas [-3, 0, -7, -9, -12, -15, -19])
+   pronto: 300 s, ganho +7.0 dB, -25.7 LUFS, pico -3.4 dBFS, 3753 KB
+N03 Noite no campo
+  A: freesound 195969 Night Ambience 01 - Back Yard — rgbrobot (CC0)
+   baixou https://cdn.freesound.org/previews/195/195969_3447639-hq.ogg (509 s, bandas [-6, -10, -15, -7, 0, -26, -23])
+   pronto: 270 s, ganho +12.0 dB, -25.0 LUFS, pico -13.8 dBFS, 3696 KB
+  B: freesound 700734 Insects at twilight in a pine forest (binaural) — kevp888 (Kevin Luce) (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/700/700734_9034501-hq.ogg (219 s, bandas [0, -5, -9, -8, -7, -16, -27])
+   pronto: 213 s, ganho +26.8 dB, -25.0 LUFS, pico -6.3 dBFS, 2685 KB
+N04 Riacho
+  A: freesound 577623 forest with small river birds — Garuda1982 (CC0)
+   baixou https://cdn.freesound.org/previews/577/577623_2061858-hq.ogg (221 s, bandas [-11, -7, -10, 0, 0, -13, -29])
+   pronto: 215 s, ganho +15.3 dB, -25.0 LUFS, pico -6.6 dBFS, 2717 KB
+  B: freesound 427770 Spring creek deep woods with birds — kvgarlic (CC0)
+   baixou https://cdn.freesound.org/previews/427/427770_1050391-hq.ogg (191 s, bandas [-14, -10, -5, 0, -7, -13, -22])
+   pronto: 185 s, ganho +13.2 dB, -25.0 LUFS, pico -6.8 dBFS, 2272 KB
+N05 Lareira
+  A: freesound 215658 Fireplace (logs burning indoors) — juskiddink (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/215/215658_649468-hq.ogg (115 s, bandas [0, -10, -27, -20, -23, -31, -39])
+   pronto: 109 s, ganho +2.0 dB, -26.1 LUFS, pico -2.9 dBFS, 1602 KB
+  B: freesound 58833 Fireplace — inchadney (CC BY 4.0)
+   baixou https://cdn.freesound.org/previews/58/58833_28867-hq.ogg (178 s, bandas [-6, -9, -7, -2, 0, -2, -9])
+   pronto: 172 s, ganho -1.0 dB, -36.4 LUFS, pico -2.9 dBFS, 2136 KB
