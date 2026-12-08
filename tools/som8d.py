@@ -79,3 +79,23 @@ def oito_d(x, periodo, laco):
     if pico > 0.97:
         y *= 0.97 / pico
     return y
+
+
+def oito_d_ambiente(x, periodo, laco):
+    """8D for a nature recording: the whole stereo scene drifts slowly from one side to the other
+    and back, keeping the recording's own space (a real or binaural recording already surrounds
+    you). Folding rain or a stream into one point that circles inside a room made it sound
+    artificial. For loops the drift closes at the loop point. Same loudness as the input."""
+    n = len(x)
+    t = np.arange(n) / SR
+    if laco:
+        voltas = max(1, round(n / SR / periodo))
+        periodo = n / SR / voltas
+    lado = np.sin(2 * np.pi * t / periodo)
+    pos = 0.3 * lado                          # gentle: never more than 30% toward one side
+    y = np.stack([x[:, 0] * np.cos(np.pi / 4 * (1 + pos)) * np.sqrt(2), x[:, 1] * np.sin(np.pi / 4 * (1 + pos)) * np.sqrt(2)], axis=1)
+    y *= np.sqrt(np.mean(x ** 2)) / max(1e-9, np.sqrt(np.mean(y ** 2)))
+    pico = np.max(np.abs(y))
+    if pico > 0.97:
+        y *= 0.97 / pico
+    return y
