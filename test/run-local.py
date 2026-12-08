@@ -277,9 +277,15 @@ async def main():
         g = achar(await calls(), 'guiaStart')[-1][2]
         ps = g['passos']
         ciclo = [x for x in ps if x.get('v') == 35]
-        check('box breathing: 4-second phases that vibrate, exact', len(ciclo) >= 8 and all(abs(x['s'] - 4) < 0.001 for x in ciclo), [(x['s'], x.get('v')) for x in ps[:8]])
+        primeira = [x['t'] for x in ps[2:18]]
+        check('box breathing: the voice says each phase and counts every second ("In, two, three, four")',
+              primeira == ['In.', 'Two.', 'Three.', 'Four.', 'Hold.', 'Two.', 'Three.', 'Four.', 'Out.', 'Two.', 'Three.', 'Four.', 'Pause.', 'Two.', 'Three.', 'Four.']
+              and all(abs(x['s'] - 1) < 0.001 for x in ps[2:18]), primeira)
+        check('only the start of each phase vibrates, and the counting goes on in every round', len(ciclo) >= 12 and all(x['t'] in ('In.', 'Hold.', 'Out.', 'Pause.') for x in ciclo)
+              and sum(1 for x in ps if x['t'] == 'In.') == len(ciclo) // 4, [x['t'] for x in ciclo[:6]])
+        check('every counted word plays the recorded voice, not the phone voice', all(x.get('a') for x in ps if x['t'] in ('In.', 'Hold.', 'Out.', 'Pause.', 'Two.', 'Three.', 'Four.')),
+              [x['t'] for x in ps if x['t'] and not x.get('a')][:5])
         check('breathing plays its own background quietly (real sea waves)', g['som'] == 'midia/sons/N02.ogg' and g.get('volSom') == 0.4, (g['som'], g.get('volSom')))
-        check('the voice guides only the first rounds', sum(1 for x in ciclo if x['t']) == 8, [x['t'] for x in ciclo[:10]])
         check('the circle is on screen', await page.locator('#circulo').count() == 1)
         await page.evaluate("(() => { const g = Guia.g; const e = g.dur.slice(0, 2).reduce((a, b) => a + b, 0) + 1000; g.ini = Date.now() - e; atualizarCirculo(true); })()")
         check('the circle shows the phase and the seconds left', (await page.locator('#resp-rotulo').inner_text()).strip() == 'Breathe in' and (await page.locator('#resp-seg').inner_text()).strip() == '3',
@@ -293,6 +299,15 @@ async def main():
         await tap(A('sSair'), 300)
         h = [x for x in await page.evaluate("Hist.todos()") if x['modo'] == 'respirar']
         check('breathing sessions go to the history', len(h) >= 2)
+        sus = await page.evaluate("Resp.passos('suspiro', 1, true, true).slice(3, 17).map(x => [x[0], x[1]])")
+        check('double sigh: in 2.5 s ("In, two" and a half second), "More air" in 1.2 s, then out counted to six',
+              sus[:4] == [['In.', 1], ['Two.', 1], ['', 0.5], ['More air.', 1.2]] and [x[0] for x in sus[4:10]] == ['Out.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.'], sus)
+        sem = await page.evaluate("Resp.passos('quadrada', 1, true, false).filter(x => x[2] === 35).map(x => x[0])")
+        check('with counting off, the voice guides only the first two rounds (as before)', sum(1 for x in sem if x) == 8 and len(sem) > 8, sem[:10])
+        falta = await page.evaluate("""(() => { const out = []; for (const [mapa, l] of [[VOZ_PT, 1], [VOZ_EN, 0]]) for (const voz of ['feminina', 'masculina']) {
+            const ws = [...Object.values(RESP_CONTA).map(x => x[l]), ...NUM_FALA.filter(Boolean).map(x => x[l])];
+            for (const w of ws) if (!mapa[voz][w]) out.push(voz + ' ' + w); } return out; })()""")
+        check('every count word (2 to 12 and each phase word) is recorded in both voices, in English and Portuguese', not falta, falta)
 
         # ---- music: a playlist starting from the chosen song, next track, timer
         await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")

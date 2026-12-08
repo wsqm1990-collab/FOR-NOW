@@ -96,6 +96,7 @@ const ACT = {
   respDeNovo: () => { const ex = Sessao.r && Sessao.r.extra.ex; Sessao.encerrar('fim'); Resp.comecar(ex); },
   respMin: el => { setPref('respirar.min', Number(el.dataset.v)); render(); },
   respVib: el => { setPref('respirar.vib', el.dataset.v === 'true'); render(); },
+  respContar: el => { setPref('respirar.contar', el.dataset.v === 'true'); render(); },
   respLivre: el => { Resp.ajustarLivre(el.dataset.v, Number(el.dataset.d)); render(); },
   /* músicas e sono */
   musica: () => { S.tela = 'musica'; render(); },

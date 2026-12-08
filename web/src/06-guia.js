@@ -22,7 +22,7 @@ const Guia = {
     const g = this.g = {
       id: uid(), tec: cfg.tec, passos, dur, total, ini: agora(), pausa: 0, pausadoEm: 0,
       voz: !!cfg.voz, som: somReal(cfg.som || 'silencio'), fimFadeMs: cfg.fimFadeMs || 0, volume: cfg.volume || 1, idx: -1,
-      sons: sonsCfg ? sonsCfg.map(somReal).filter(x => x !== 'silencio') : null, faixa: 0, tipo: cfg.tipo || '', fases: cfg.fases || null, titulo: cfg.titulo || null,
+      sons: sonsCfg ? sonsCfg.map(somReal).filter(x => x !== 'silencio') : null, faixa: 0, tipo: cfg.tipo || '', fases: cfg.fases || null, fk: cfg.fk || null, titulo: cfg.titulo || null,
       camadas: camadas ? JSON.parse(JSON.stringify(camadas)) : null,
       extras: (cfg.extras || []).filter(x => x && x.v && x.v !== 'silencio').map(x => ({ v: somReal(x.v), vol: x.vol })),
     };

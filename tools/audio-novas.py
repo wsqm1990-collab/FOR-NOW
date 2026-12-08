@@ -2,14 +2,17 @@
 """Adds new voice blocks to the app without touching the clips it already has.
 
 Reads audio/vozes-novas.json (for each language, block and voice: the ElevenLabs takes, best
-first), downloads the first take, cuts it into one clip per sentence by what is actually said
-(tools/audio-alinhar.py, script audio/roteiro-<lang>.json), and if a sentence was not heard well it
-tries the next take for that sentence. The clips join native/midia/voz (Portuguese) or
+first), keeps every take in audio/fontes-voz/ (the links expire), and cuts the first take into one
+clip per sentence: by its pauses when they match the script exactly (best for short words, like the
+breathing count: a speech recognizer can stretch one word's clip over the next), otherwise by what
+is actually said (tools/audio-alinhar.py). A sentence not found is taken from the next take. The clips join native/midia/voz (Portuguese) or
 native/midia/voz-<lang>/, and their map joins web/src/voz-<lang>.json; every other clip stays.
 Writes the report to audio/vozes-novas-relatorio.txt.
 Usage: python3 tools/audio-novas.py audio/vozes-novas.json"""
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +35,45 @@ def baixar(url, destino):
             ultimo = e
             time.sleep(3 * (tent + 1))
     raise ultimo
+
+
+def trechos_falados(f, ruido=-40, minimo=0.35):
+    """The spoken stretches of a file (start, end), by its silences; blips under 0.15 s are ignored."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', f'silencedetect=noise={ruido}dB:d={minimo}', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    dur = sum(float(x) * m for x, m in zip(re.search(r'Duration: (\d+):(\d+):([\d.]+)', r).groups(), (3600, 60, 1)))
+    ini = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', r)]
+    fim = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', r)]
+    partes, t = [], 0.0
+    for a, b in zip(ini, fim + [dur] * (len(ini) - len(fim))):
+        if a - t > 0.15:
+            partes.append((t, a))
+        t = b
+    if dur - t > 0.15:
+        partes.append((t, dur))
+    return partes, dur
+
+
+def cortar_pausas(lang, voz, frases, f, tmp):
+    """One clip per sentence by the pauses, if their count matches the script; {} otherwise."""
+    partes, dur = trechos_falados(f)
+    if len(partes) != len(frases):
+        rel.append(f'  {lang}/{voz}: pelas pausas achei {len(partes)} trechos para {len(frases)} frases; vou pelo que é falado')
+        return {}
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    g = min(-23.0 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]), -2.0 - float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1]))
+    out = {}
+    os.makedirs(os.path.join(tmp, 'pausas', voz), exist_ok=True)
+    for k, ((a, b), texto) in enumerate(zip(partes, frases)):
+        ini = max(0.0, a - 0.10)
+        fim = min(b + 0.20, partes[k + 1][0] - 0.05) if k + 1 < len(partes) else min(dur, b + 0.20)
+        destino = os.path.join(tmp, 'pausas', voz, hashlib.sha1(texto.strip().encode('utf-8')).hexdigest()[:12] + '.ogg')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ini:.3f}', '-to', f'{fim:.3f}', '-i', f,
+                        '-af', f'afade=t=in:d=0.03,areverse,afade=t=in:d=0.12,areverse,volume={g:.2f}dB',
+                        '-ac', '1', '-ar', '48000', '-c:a', 'libopus', '-b:a', '64k', '-application', 'audio', destino], check=True)
+        out[texto] = destino
+    rel.append(f'  {lang}/{voz}: {len(out)} frases cortadas pelas pausas (ganho {g:+.1f} dB)')
+    return out
 
 
 def cortar(lang, blocos, voz, tomada, url, tmp):
@@ -84,7 +126,8 @@ def main():
         for it in cfg['itens']:
             lang, voz, bloco = it['idioma'], it['voz'], it['bloco']
             frases = next(b['frases'] for b in json.load(open(os.path.join(RAIZ, 'audio', f'roteiro-{lang}.json'), encoding='utf-8'))['blocos'] if b['id'] == bloco)
-            achadas = {}
+            fonte = os.path.join(RAIZ, 'audio', 'fontes-voz', f"{lang}-{voz}-{bloco}-t1.mp3")
+            achadas = cortar_pausas(lang, voz, frases, fonte, tmp) if os.path.exists(fonte) else {}
             for k, url in enumerate(it['tomadas']):
                 falta = [f for f in frases if f not in achadas]
                 if not falta:

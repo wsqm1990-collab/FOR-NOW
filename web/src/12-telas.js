@@ -503,7 +503,8 @@ function viewRespirar() {
     <div class="lista-inicio">${Object.keys(RESP).map(item).join('')}</div>
     <div class="secao"><h2>${esc(t('your_times'))}</h2>${['in', 'hold', 'out', 'pausa'].map(passo).join('')}</div>
     <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('respMin', String(r.min), [1, 3, 5, 10].map(n => [String(n), t('min_x', { n })]))}</div>
-    <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.respirar !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="respirar"')}</div>
+    <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.respirar !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="respirar"')}
+      ${p.voz.respirar !== false ? `<p class="pequeno">${esc(t('count_seconds_det'))}</p>${chips('respContar', String(r.contar !== false), [['true', t('count_seconds')], ['false', t('count_phases_only')]])}` : ''}</div>
     <div class="secao"><h2>${esc(t('vibration'))}</h2>${chips('respVib', String(r.vib !== false), [['true', t('on')], ['false', t('off')]])}</div>
     <div class="secao"><h2>${esc(t('background'))}</h2>${botaoSom('respirar')}</div>
   </section>`;

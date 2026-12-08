@@ -24,7 +24,7 @@ const PADRAO = {
   vozTipo: 'feminina',          // feminina | masculina (gravadas, em português) | android (a voz do celular)
   velocidade: 0.9,
   som: { pico: 'midia/sons/N01.ogg', paz: 'midia/sons/N01.ogg', cochilo: 'silencio', madrugada: 'silencio', respirar: 'midia/sons/N02.ogg' },
-  respirar: { ex: 'quadrada', min: 3, vib: true, livre: { in: 4, hold: 2, out: 6, pausa: 0 } },
+  respirar: { ex: 'quadrada', min: 3, vib: true, contar: true, livre: { in: 4, hold: 2, out: 6, pausa: 0 } },   // contar: a voz conta os segundos
   musica: { timer: 30, vozDormir: true, ultima: 'R03', fundos: [] },   // fundos: [{ v, vol }] por baixo da música (até 4)
   oitoD: false,                 // sons e músicas em 8D (girando em volta; com fones)
   cochiloMin: 20,
