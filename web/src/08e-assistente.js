@@ -1,11 +1,12 @@
 /* ---------- o assistente de mix ----------
    Você diz o que quer ("estou ansioso, quero dormir com chuva"); ele monta um mix com as músicas e sons
-   do app, acerta o volume e a equalização de cada camada, afina os tons na nota da música, dá um nome,
+   do app, acerta o volume de cada camada, afina os tons na nota da música, dá um nome,
    salva em Mixes e explica cada escolha com o que a pesquisa diz (e quão forte ela é).
    Dois cérebros: o do celular (sempre funciona, sem internet: entende palavras) e, se houver uma chave,
    uma IA online (Claude ou Gemini) que entende qualquer frase. A IA só escolhe dentro do catálogo; o
-   app confere tudo (sons que existem, volumes, fone para binaural, frases proibidas) e mede e
-   equaliza do mesmo jeito. Se a IA falhar, o do celular faz. */
+   app confere tudo (sons que existem, volumes, fone para binaural, frases proibidas) e mede do
+   mesmo jeito. Se a IA falhar, o do celular faz. Sem equalização: no HyperOS, o equalizador do Android
+   faz o fone Bluetooth chiar e cortar com a tela desligada (ver Mix.plano). */
 
 const semAcento = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const existeSom = v => v === 'silencio' || FUNDOS.some(f => f.v === v);
@@ -264,17 +265,8 @@ function montarMix(texto, opc = {}) {
 }
 const ehTomV = v => !!TONS[v] || !!PULSOS[v] && PULSOS[v][0] === 'iso';
 
-/* volumes (dB), equalização ([graves, médios, agudos] em dB) e afinação: as regras de som, iguais para os dois cérebros */
+/* volumes (dB) e afinação: as regras de som, iguais para os dois cérebros */
 const DB_FUNDO = { dormir: -9, acalmar: -7, relaxar: -6, focar: -5 };
-function eqPadrao(v, obj, comMusica, modo) {
-  if (ehMusicaV(v)) return obj === 'dormir' ? [0, 0, -3] : obj === 'acalmar' ? [0, 0, -2] : null;
-  if (ehTomV(v)) return null;
-  const br = (FICHA[v] || {}).brilho || 2000, claro = br > 3500;
-  if (obj === 'dormir') return v === 'midia/ruidos/marrom.ogg' ? [0, 0, -2] : [0, 0, claro ? -9 : -6];
-  if (obj === 'acalmar' || obj === 'relaxar') return claro ? [0, 0, -6] : [0, 0, -3];
-  if (obj === 'focar') return comMusica ? [0, -3, claro ? -4 : -2] : (claro ? [0, 0, -3] : null);
-  return null;
-}
 function montarCamadas(o) {
   const { obj, modo, fone, musica } = o;
   const camadas = [];
@@ -282,33 +274,26 @@ function montarCamadas(o) {
   const ref = musica ? { lufs: lufsDe(musica), vol: VOL_MUSICA } : null;
   const tonica = fichaM && fichaM.tom ? fichaM.tom.tonica : 0;
   const tunar = !!(musica && tonica && o.tons.some(v => portadoraDe(v)));
-  if (musica) camadas.push({ v: musica, vol: VOL_MUSICA, eq: o.eqDe && o.eqDe[musica] !== undefined ? o.eqDe[musica] : eqPadrao(musica, obj, true, modo), db: 0, so: tunar || undefined });
+  if (musica) camadas.push({ v: musica, vol: VOL_MUSICA, db: 0, so: tunar || undefined });
   let base = ref;
   o.fundos.forEach((v, i) => {
     const db = o.dbDe && o.dbDe[v] != null ? o.dbDe[v] : musica ? (modo === 'treino' ? -10 : DB_FUNDO[obj]) - 3 * i : i === 0 ? 0 : -4 - 2 * i;
     if (!base) base = { lufs: lufsDe(v), vol: VOL_PRINCIPAL };
     const vol = !ref && i === 0 ? VOL_PRINCIPAL : volDe(v, db, base);
-    camadas.push({ v, vol, eq: o.eqDe && o.eqDe[v] !== undefined ? o.eqDe[v] : eqPadrao(v, obj, !!musica, modo), db });
+    camadas.push({ v, vol, db });
   });
   for (const v of o.tons) {
     const hz = tunar && portadoraDe(v) ? afinarEm(tonica, portadoraDe(v)) : undefined;
     const db = o.dbDe && o.dbDe[v] != null ? o.dbDe[v] : -12;
     if (!base) base = { lufs: lufsDe(v, hz), vol: VOL_PRINCIPAL };
-    camadas.push({ v, vol: camadas.length ? volDe(v, db, base, hz) : VOL_PRINCIPAL, eq: null, db, hz });
+    camadas.push({ v, vol: camadas.length ? volDe(v, db, base, hz) : VOL_PRINCIPAL, db, hz });
   }
-  for (const c of camadas) { if (!c.eq || c.eq.every(x => !x)) delete c.eq; if (c.hz === undefined) delete c.hz; if (!c.so) delete c.so; }
+  for (const c of camadas) { if (c.hz === undefined) delete c.hz; if (!c.so) delete c.so; }
   return Object.assign({}, o, { camadas, tonica: tunar ? fichaM.tom : null });
 }
 
 /* ----- explicar ----- */
 const dbTxt = db => `${Math.abs(Math.round(db))} dB`;
-function eqTxt(eq) {
-  if (!eq) return '';
-  const partes = [];
-  const nomes = [t('eq_lows'), t('eq_mids'), t('eq_highs')];
-  eq.forEach((x, i) => { if (x) partes.push(t(x < 0 ? 'eq_cut' : 'eq_boost', { b: nomes[i], n: Math.abs(x) })); });
-  return partes.join(', ');
-}
 function notaTxt(tom) { return tom ? tr(NOTAS_MUSICAIS[tom.nota] || [tom.nota, tom.nota, tom.nota]) : ''; }
 function linhaMusica(v, obj) {
   const f = FICHA[v] || {};
@@ -338,8 +323,6 @@ function notasDo(plano) {
     else if (v === 'midia/nootropicos/gama40.ogg') { add('isocronico'); add('gama40'); }
     else if (v.startsWith('midia/nootropicos/')) add('isocronico');
     else if (v.startsWith('midia/frequencias/')) add('solfeggio');
-    if (c.eq && c.eq[2] < 0 && !ehMusicaV(v)) add('agudos');
-    if (c.eq && c.eq[1] < 0) add('espaco');
     if (c.hz) add('afinado');
   }
   if (plano.camadas.length > 1 && plano.camadas.some(c => ehMusicaV(c.v))) add('nivel');
@@ -347,7 +330,7 @@ function notasDo(plano) {
   if (modo === 'estudo') add('pausas');
   return n;
 }
-/* cada camada: o que foi medido e feito (nível, equalização, afinação) e por que ela está ali (da IA, ou do texto do som) */
+/* cada camada: o que foi medido e feito (nível, afinação) e por que ela está ali (da IA, ou do texto do som) */
 function explicar(plano) {
   const { obj, camadas } = plano;
   const temM = camadas.some(c => ehMusicaV(c.v));
@@ -355,12 +338,11 @@ function explicar(plano) {
   return camadas.map((c, i) => {
     const razao = ((plano.porqueDe && plano.porqueDe[c.v]) || '').trim();
     if (ehMusicaV(c.v)) return [linhaMusica(c.v, obj), razao && ponto(razao), c.so && t('assist_one_song')].filter(Boolean).join(' ');
-    const eq = eqTxt(c.eq);
     const onde = temM ? t('assist_below_music', { n: dbTxt(c.db) }) : i === 0 ? t('assist_main_sound') : t('assist_below_main', { n: dbTxt(c.db) });
     const hz = c.hz ? t('assist_tuned', { nota: notaTxt(plano.tonica) }) : '';
     const fone = c.v.startsWith('midia/binaural/') ? t('assist_with_phones') : '';
     const praQue = razao || (praQueCurto(c.v) || '').trim();
-    return [`${nomeSom(c.v)}, ${onde}${eq ? `; ${eq}` : ''}.`, hz, fone, praQue && ponto(praQue)].filter(Boolean).join(' ');
+    return [`${nomeSom(c.v)}, ${onde}.`, hz, fone, praQue && ponto(praQue)].filter(Boolean).join(' ');
   });
 }
 function nomeDoMix(plano) {
@@ -385,7 +367,6 @@ function resumoDo(plano) {
   if (fundos.length) partes.push(t(m ? 'sum_under' : 'sum_main', { s: fundos.map(c => nomeSom(c.v).toLowerCase()).join(t('and_word')) }));
   const tons = plano.camadas.filter(c => ehTomV(c.v));
   if (tons.length) partes.push(tons.map(c => nomeSom(c.v)).join(t('and_word')));
-  if (plano.camadas.some(c => c.eq && c.eq[2] < 0 && !ehMusicaV(c.v))) partes.push(t('sum_soft_highs'));
   const txt = partes.join(', ');
   return `${tr(OBJ_PARA[plano.modo === 'treino' || plano.modo === 'estudo' ? plano.modo : plano.obj]).replace(/^./, x => x.toUpperCase())}: ${txt}.`;
 }
@@ -533,10 +514,9 @@ const ESQUEMA_MIX = {
         properties: {
           id: { type: 'string' },
           db: { type: 'number', description: 'Level in dB relative to the music (music = 0), or to the first layer if there is no music. -30 to 0.' },
-          eq: { type: 'array', items: { type: 'number' }, description: '[lows, mids, highs] in dB, -9 to 6' },
-          porque: { type: 'string', description: 'Why this layer, at this level and EQ, in the user language, max 220 characters' },
+          porque: { type: 'string', description: 'Why this layer, at this level, in the user language, max 220 characters' },
         },
-        required: ['id', 'db', 'eq', 'porque'],
+        required: ['id', 'db', 'porque'],
       },
     },
     notas: { type: 'array', items: { type: 'string' }, description: 'Keys of the research notes that support the choices' },
@@ -570,7 +550,7 @@ function validarIA(d, fone, texto) {
   const pediuTom = it.tipos.length > 0 || it.freq.length > 0;
   const obj = USOS.includes(d.objetivo) ? d.objetivo : it.objetivo;
   let musica = null;
-  const fundos = [], tons = [], dbDe = {}, eqDe = {}, porqueDe = {};
+  const fundos = [], tons = [], dbDe = {}, porqueDe = {};
   for (const c of d.camadas) {
     const v = porCodigo[String(c && c.id)];
     if (!v || v === musica || fundos.includes(v) || tons.includes(v)) continue;
@@ -581,12 +561,10 @@ function validarIA(d, fone, texto) {
     /* um fundo abaixo de -18 dB some; um tom acima de -6 dB domina: dentro disso, o que a IA pediu */
     const db = Number(c.db) || 0;
     dbDe[v] = ehMusicaV(v) ? 0 : ehTomV(v) ? Math.max(-20, Math.min(-6, db)) : Math.max(-18, Math.min(0, db));
-    const eq = Array.isArray(c.eq) && c.eq.length === 3 ? c.eq.map(x => Math.round(Math.max(-9, Math.min(6, Number(x) || 0)))) : null;
-    eqDe[v] = ehTomV(v) ? null : eq;
     if (textoOk(c.porque, 220)) porqueDe[v] = limpar(c.porque, 260);
   }
   if (!musica && !fundos.length && !tons.length) return null;
-  const o = { obj, modo: it.modo, fone, musica, fundos: fundos.slice(0, musica ? 3 : 4), tons: tons.slice(0, Math.max(0, (musica ? 3 : 4) - fundos.length)), avisos: [], it, pedido: texto, dbDe, eqDe, porqueDe };
+  const o = { obj, modo: it.modo, fone, musica, fundos: fundos.slice(0, musica ? 3 : 4), tons: tons.slice(0, Math.max(0, (musica ? 3 : 4) - fundos.length)), avisos: [], it, pedido: texto, dbDe, porqueDe };
   const plano = montarCamadas(o);
   plano.nomeIA = textoOk(d.nome, 40) ? limpar(d.nome, 40) : null;
   plano.resumoIA = textoOk(d.resumo, 200) ? limpar(d.resumo, 220) : null;
@@ -628,7 +606,7 @@ const Assist = {
     const m = {
       id: 'm' + uid(),
       nome: plano.nomeIA || nomeDoMix(plano),
-      camadas: plano.camadas.map(c => { const x = { v: c.v, vol: c.vol }; if (c.eq) x.eq = c.eq; if (c.hz) x.hz = c.hz; if (c.so) x.so = true; return x; }),
+      camadas: plano.camadas.map(c => { const x = { v: c.v, vol: c.vol }; if (c.hz) x.hz = c.hz; if (c.so) x.so = true; return x; }),
       uso: plano.obj,
       porque: { pedido: plano.pedido, resumo: plano.resumoIA || resumoDo(plano), linhas, notas, avisos, origem: plano.origem, modelo: plano.origem !== 'celular' ? LS.get('ia.modelo', '') : '', em: agora(), lang: LANG, tonica: plano.tonica ? notaTxt(plano.tonica) : '' },
     };

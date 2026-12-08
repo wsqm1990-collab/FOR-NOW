@@ -31,9 +31,10 @@ const Mix = {
   /* as camadas como o Android toca: uma música segue com as do mesmo estilo */
   plano(camadas) {
     return camadas.filter(c => c.vol > 0).map(c => {
-      /* "so": só esta música (os tons foram afinados nela); eq: [graves, médios, agudos] em dB; hz: tom afinado */
+      /* "so": só esta música (os tons foram afinados nela); hz: tom afinado.
+         Nenhuma equalização vai ao Android, nem a de mixes antigos: no HyperOS (Xiaomi/Poco), o equalizador do
+         Android preso a um som faz o fone Bluetooth chiar e cortar com a tela desligada (dez 2026). */
       const x = { sons: (c.so ? [c.v] : listaDoEstilo(c.v) || [c.v]).map(somReal), vol: Math.round(c.vol * 100) / 100 };
-      if (c.eq) x.eq = c.eq;
       if (c.hz) x.hz = c.hz;
       return x;
     });
@@ -100,7 +101,7 @@ const Mix = {
     const m = {
       id: e.id || 'm' + uid(),
       nome: (nome || '').trim().slice(0, 40) || this.nomeSugerido(),
-      camadas: e.camadas.map(c => { const x = { v: c.v, vol: Math.round(c.vol * 100) / 100 }; if (c.eq) x.eq = c.eq; if (c.hz) x.hz = c.hz; if (c.so) x.so = true; return x; }),
+      camadas: e.camadas.map(c => { const x = { v: c.v, vol: Math.round(c.vol * 100) / 100 }; if (c.hz) x.hz = c.hz; if (c.so) x.so = true; return x; }),
       uso: e.uso || 'auto',
     };
     /* um mix do assistente guarda a explicação; mexido depois, ela avisa que é da versão original */
@@ -152,7 +153,6 @@ const Secao = {
     const outros = (LS.get('mixes', []) || []).filter(x => x.id !== 'sec-' + m);
     const cs = camadas.filter(c => c && c.v && c.v !== 'silencio').slice(0, MAX_CAMADAS).map(c => {
       const x = { v: c.v, vol: Math.round(Math.max(0.05, Math.min(1, c.vol)) * 100) / 100 };
-      if (c.eq && c.eq.some(Boolean)) x.eq = c.eq;
       if (c.hz) x.hz = c.hz;
       if (c.so) x.so = true;
       return x;
@@ -186,7 +186,7 @@ const Secao = {
     this.mudou(m);
   },
   tirar(m, v) { this.salvar(m, this.camadas(m).filter(c => c.v !== v)); this.mudou(m); },
-  /* o recomendado para o objetivo desta parte: volume (pelo nível medido) e equalização de cada camada */
+  /* o recomendado para o objetivo desta parte: o volume de cada camada, pelo nível medido */
   recomendado(m, camadas = this.camadas(m)) {
     if (!camadas.length) return null;
     const musica = (camadas.find(c => c.v.startsWith('midia/musicas/')) || {}).v || null;

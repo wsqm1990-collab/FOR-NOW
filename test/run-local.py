@@ -625,14 +625,16 @@ async def main():
         m = (await page.evaluate("Mix.todos()"))[-1]
         check('the assistant saved a sleep mix with a name, a song and the rain', m['cat'] == 'dormir' and any(c['v'] == 'midia/sons/N01.ogg' for c in m['camadas']) and any(c['v'].startswith('midia/musicas/') for c in m['camadas']) and m['nome'].endswith('to sleep'), m['nome'])
         chuva = next(c for c in m['camadas'] if c['v'] == 'midia/sons/N01.ogg')
-        check('the rain sits below the song, with its highs softened for sleep', chuva['vol'] < 0.6 and chuva.get('eq') == [0, 0, -6], chuva)
+        check('the rain sits below the song, with no equalizer (on HyperOS it made Bluetooth crackle with the screen off)', chuva['vol'] < 0.6 and not chuva.get('eq'), chuva)
         tela = await page.locator('section.tela').inner_text()
         check('the result explains each layer and what research says, with how strong it is', all(x in tela for x in ['Why each layer', 'What research says', 'Strong evidence', 'below the music', "doesn't guarantee", 'Made on the phone']), tela[:400])
         check('each research note links to its source', await page.locator('.nota-ciencia ' + A('link')).count() >= 2)
         await page.screenshot(path=OUT + '/43-assistente-resultado.png', full_page=True)
         await tap(A('assistTocar'), 400)
         g = achar(await calls(), 'guiaStart')[-1][2]
-        check('playing it sends every layer to Android, the rain with its EQ', len(g['camadas']) == len(m['camadas']) and any(c.get('eq') == [0, 0, -6] for c in g['camadas']), g['camadas'])
+        check('playing it sends every layer to Android, none with an equalizer', len(g['camadas']) == len(m['camadas']) and not any(c.get('eq') for c in g['camadas']), g['camadas'])
+        p_ = await page.evaluate("() => Mix.plano([{ v: 'midia/sons/N01.ogg', vol: 0.5, eq: [0, 0, -6] }, { v: 'midia/musicas/R01.ogg', vol: 0.8, eq: [0, 0, -3] }])")
+        check('a mix saved before still plays, without its old equalizer', len(p_) == 2 and not any('eq' in c for c in p_), p_)
         await tap(A('sSair'), 300)
         p_ = await page.evaluate("() => { const p = montarMix('binaural to sleep', { fone: true }); return { c: p.camadas, plano: Guia.camadasPlano(p.camadas) }; }")
         b_ = next(c for c in p_['c'] if c['v'] == 'midia/binaural/delta.ogg')
@@ -673,7 +675,7 @@ async def main():
         check('with a Claude key the request goes to Anthropic, key in the header, with the catalog and a forced mix tool', req['url'] == 'https://api.anthropic.com/v1/messages' and req['h'].get('x-api-key') == 'sk-ant-api03-TESTE' and req['corpo']['tool_choice']['name'] == 'criar_mix' and 'Catalog' in req['corpo']['messages'][0]['content'], req['url'])
         mm = r['m']
         check('the app keeps only real sounds, and drops the binaural without headphones', [c['v'] for c in mm['camadas']] == ['midia/musicas/R08.ogg', 'midia/sons/N06.ogg'], [c['v'] for c in mm['camadas']])
-        check('levels and EQ asked by the AI are held to sensible limits', mm['camadas'][1]['eq'] == [0, 0, -9] and mm['camadas'][1]['vol'] > 0.1, mm['camadas'][1])
+        check('levels asked by the AI are held to sensible limits, and an EQ it sends is not used', not mm['camadas'][1].get('eq') and mm['camadas'][1]['vol'] > 0.1, mm['camadas'][1])
         check("a line that promises is replaced by the app's own, with the measured level", not any('guarantee' in l for l in mm['porque']['linhas']) and '18' in mm['porque']['linhas'][1] and 'below the music' in mm['porque']['linhas'][1], mm['porque']['linhas'])
         check('it records that Claude made it, and keeps only known research notes', mm['porque']['origem'] == 'claude' and 'naoexiste' not in mm['porque']['notas'] and mm['nome'] == 'Cabin in the rain', mm['porque']['notas'])
         r = await page.evaluate("""async () => {
@@ -704,9 +706,9 @@ async def main():
         req = r['p'][0]
         check('with a Gemini key the request goes to Google, key in the header, asking for JSON', 'generativelanguage.googleapis.com' in req['url'] and req['h'].get('x-goog-api-key') == 'AIzaTESTE123' and req['corpo']['generationConfig'].get('responseMimeType') == 'application/json', req['url'])
         check('and the mix is saved as made by Gemini', r['m']['porque']['origem'] == 'gemini' and r['m']['nome'] == 'Stream focus', r['m']['nome'])
-        # editing an assistant mix keeps its EQ, and the explanation says it is from the original
-        r = await page.evaluate("""() => { const m = Mix.todos().find(x => x.porque && x.camadas.some(c => c.eq)); Mix.editar(m.id); Mix.volume(Mix.edit.camadas[Mix.edit.camadas.length - 1].v, 0.2); Mix.pararDeOuvir(); const s = Mix.salvar(m.nome); return { eq: s.camadas.map(c => c.eq || null), aj: !!(s.porque && s.porque.ajustado) }; }""")
-        check('editing an assistant mix keeps its EQ and notes the explanation is from the original', any(r['eq']) and r['aj'], r)
+        # editing an assistant mix: the explanation says it is from the original
+        r = await page.evaluate("""() => { const m = Mix.todos().find(x => x.porque); Mix.editar(m.id); Mix.volume(Mix.edit.camadas[Mix.edit.camadas.length - 1].v, 0.2); Mix.pararDeOuvir(); const s = Mix.salvar(m.nome); return { eq: s.camadas.map(c => c.eq || null), aj: !!(s.porque && s.porque.ajustado) }; }""")
+        check('editing an assistant mix notes the explanation is from the original, and saves no equalizer', not any(r['eq']) and r['aj'], r)
         await page.evaluate("(() => { Sessao.ativa && Sessao.sair(); S.tela = 'musica'; S.musUso = 'dormir'; render(); })()")
         check('assistant mixes have a "why" button in My mixes', await page.locator(A('assistVer')).count() >= 1)
         # the key in Settings
@@ -794,8 +796,8 @@ async def main():
         rec = await page.evaluate("Secao.recomendado('cochilo').camadas.map(c => [c.v, c.vol, c.eq || null])")
         await tap(A('camRec', '[data-m="cochilo"]'), 300)
         cam = await page.evaluate("Secao.camadas('cochilo').map(c => [c.v, c.vol, c.eq || null])")
-        check('“Use recommended volumes” sets each layer as the science-based recommendation for sleep (second layer below the first, highs softened)',
-              [x[0] for x in cam] == [x[0] for x in rec] and all(abs(a[1] - b[1]) < 0.011 for a, b in zip(cam, rec)) and cam[1][1] < cam[0][1] and any(x[2] and x[2][2] < 0 for x in cam), [cam, rec])
+        check('“Use recommended volumes” sets each layer as the science-based recommendation for sleep (second layer below the first, no equalizer)',
+              [x[0] for x in cam] == [x[0] for x in rec] and all(abs(a[1] - b[1]) < 0.011 for a, b in zip(cam, rec)) and cam[1][1] < cam[0][1] and not any(x[2] for x in cam), [cam, rec])
         await page.evaluate("(() => { const r = document.querySelector('#camadas-cochilo input[data-in=\"camVol\"]'); r.value = '30'; r.dispatchEvent(new Event('input', { bubbles: true })); })()")
         check('moving a slider changes only that layer, right away', abs(await page.evaluate("Secao.camadas('cochilo')[0].vol") - 0.3) < 0.001)
         await tap(A('camTirar', '[data-v="midia/ruidos/marrom.ogg"]'), 300)

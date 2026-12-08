@@ -519,12 +519,12 @@ function folhaSons(modo, atual) {
 
 /* ----- as camadas de uma parte: até 5 sons, cada um no seu volume, valendo só ali ----- */
 const nomeSecao = m => m === 'treino' ? t('workout') : m === 'estudo' ? t('study') : m === 'respirar' ? t('breathe') : m === 'pico' ? t('pico_sound') : nomeModo(m);
-/* onde a camada fica em relação às outras, como o recomendado pede (e a equalização) */
+/* onde a camada fica em relação às outras, como o recomendado pede */
 function motivoNivel(plano, c, i) {
   if (c.v.startsWith('midia/musicas/')) return t('layer_main_music');
   const temM = plano.camadas.some(x => x.v.startsWith('midia/musicas/'));
   const onde = temM ? t('assist_below_music', { n: dbTxt(c.db) }) : i === 0 ? t('assist_main_sound') : t('assist_below_main', { n: dbTxt(c.db) });
-  return [onde, eqTxt(c.eq)].filter(Boolean).join('; ');
+  return onde;
 }
 function camadasSecao(m) {
   const l = Secao.camadas(m);
