@@ -407,8 +407,8 @@ async function main() {
   screen('20-assistant');
   await click(A('assistTocar'), 4000);
   const lca = logcat();
-  check('the assistant mix plays, the rain shaped by an equalizer (or played flat where the phone has none)', /som midia\/sons\/N01\.ogg/.test(lca) && /eq 0\/0\/-6 dB em \d+ bandas|eq indisponivel/.test(lca), (lca.match(/(som|eq|mix) [^\n]+/g) || []).slice(0, 8));
-  check('the equalizer works on this phone', /eq 0\/0\/-6 dB em \d+ bandas/.test(lca), (lca.match(/eq [^\n]+/g) || []).slice(0, 4), false);
+  // no equalizer any more: on HyperOS it made Bluetooth crackle and cut out with the screen off
+  check('the assistant mix plays the rain, with no equalizer on it', /som midia\/sons\/N01\.ogg/.test(lca) && !/ eq -?\d+\/-?\d+\/-?\d+ dB/.test(lca), (lca.match(/(som|eq|mix) [^\n]+/g) || []).slice(0, 8));
   await click(A('sSair'), 800);
 
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
