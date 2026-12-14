@@ -339,6 +339,6 @@ details.cartao > summary { cursor: pointer; font-weight: 550; }
 .cartao.dia .em-uso { display: flex; align-items: center; gap: 0.4rem; margin: 0.3rem 0 0; color: var(--accent); font-weight: 600; }
 
 /* o volume do For Now no tocador (para equilibrar com outro app tocando junto) */
-.vol-fn { display: flex; align-items: center; gap: 0.75rem; width: 100%; max-width: 26rem; margin: 0.2rem auto 0; }
-.vol-fn .pequeno { margin: 0; white-space: nowrap; }
-.vol-fn input[type="range"] { flex: 1; min-width: 6rem; accent-color: var(--accent); height: 2.4rem; }
+.vol-fn { display: flex; flex-direction: column; width: 100%; max-width: 26rem; margin: 0.2rem auto 0; }
+.vol-fn .pequeno { margin: 0; }
+.vol-fn input[type="range"] { width: 100%; accent-color: var(--accent); height: 2.4rem; }
