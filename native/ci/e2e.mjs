@@ -413,6 +413,22 @@ async function main() {
   check('the assistant mix plays the rain, with no equalizer on it', /som midia\/sons\/N01\.ogg/.test(lca) && !/ eq -?\d+\/-?\d+\/-?\d+ dB/.test(lca), (lca.match(/(som|eq|mix) [^\n]+/g) || []).slice(0, 8));
   await click(A('sSair'), 800);
 
+  // ---- playing along with other apps (Spotify...): no audio focus, so the other app keeps playing.
+  // The focus list in "dumpsys audio" names the app holding it (the event log after it is left out).
+  const focoAudio = () => { const d = adb('shell', 'dumpsys', 'audio'); const i = d.indexOf('Audio Focus stack entries'); if (i < 0) return null; const j = d.indexOf('focus policy', i); return d.slice(i, j > i ? j : i + 600); };
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('juntoApps', false); Mus.tocar('R03'); })()`);
+  await sleep(2500);
+  const focoNormal = focoAudio();
+  await click(A('sSair'), 800);
+  await ev(`(() => { setPref('juntoApps', true); Mus.tocar('R03'); })()`);
+  await sleep(2500);
+  const focoJunto = focoAudio();
+  const logJunto = await ev(`Nat.call('somLog').then(r => JSON.stringify((r.itens || []).slice(-12)))`);
+  check('playing along with other apps: For Now takes no audio focus, so Spotify (or another app) keeps playing', !!focoNormal && focoNormal.includes(PKG) && focoJunto != null && !focoJunto.includes(PKG) && /junto com outros apps/.test(logJunto || ''), [focoNormal && focoNormal.slice(0, 220), focoJunto && focoJunto.slice(0, 220), (logJunto || '').slice(-220)]);
+  await cabe('music playing along with other apps');
+  await click(A('sSair'), 800);
+  await ev(`setPref('juntoApps', false)`);
+
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
   await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()`); await sleep(600);
   await cabe('workout');

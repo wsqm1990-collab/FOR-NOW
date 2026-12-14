@@ -38,6 +38,8 @@ const Guia = {
       if (cfg.volSom != null) plano.volSom = cfg.volSom;
       /* o fundo misturado pelo app num só som (como os apps de música); "sistema" volta ao jeito antigo */
       plano.motor = prefs().motorSom === 'sistema' ? 'sistema' : 'app';
+      /* junto com outros apps: o Android não pede ao Spotify (ou outro) que pare, e os dois tocam juntos */
+      plano.junto = !!prefs().juntoApps;
       Nat.safe('guiaStart', plano);
     } else GuiaWeb.iniciar(g);
     this.salvar();

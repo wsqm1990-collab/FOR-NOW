@@ -183,6 +183,12 @@ const ACT = {
   mixApagar: () => abrirFolha(`<p class="pergunta">${esc(t('mix_delete_q'))}</p>${botao('mixApagarSim', t('delete'), 'alerta')}${botao('fecharFolha', t('back_word'), 'discreto')}`),
   mixApagarSim: () => { if (Mix.edit && Mix.edit.id) Mix.apagar(Mix.edit.id); fecharFolha(); S.tela = 'musica'; render(); },
   /* 8D: vale para tudo; numa sessão muda na hora, fora dela toca uma amostra */
+  togJunto: el => {
+    const v = el.dataset.v != null ? el.dataset.v === 'true' : !prefs().juntoApps;
+    setPref('juntoApps', v);
+    Guia.sync({ junto: v });
+    render();
+  },
   tog8D: el => {
     const v = el.dataset.v != null ? el.dataset.v === 'true' : !prefs().oitoD;
     setPref('oitoD', v);
@@ -473,6 +479,7 @@ async function iniciar() {
     if (!el) return;
     if (el.dataset.in === 'mixVol') { Mix.volume(el.dataset.v, Number(el.value) / 100); atualizarMixUso(); }
     else if (el.dataset.in === 'extraVol') extraVolume(el.dataset.v, Number(el.value) / 100);
+    else if (el.dataset.in === 'musVol') musVolume(Number(el.value));
     else if (el.dataset.in === 'camVol') {
       Secao.volume(el.dataset.m, el.dataset.v, Number(el.value) / 100);
       const r = el.nextElementSibling;
@@ -502,6 +509,16 @@ async function iniciar() {
   setInterval(tique, 15000);
 }
 iniciar();
+
+/* o volume do For Now no tocador: muda ao vivo (no máximo a cada 150 ms) e fica guardado */
+let volTimer = null, volUltimo = 0;
+function musVolume(pct) {
+  setPref('musica.vol', pct);
+  clearTimeout(volTimer);
+  const enviar = () => { volUltimo = Date.now(); Guia.sync({ volSom: volMusica() }); };
+  const espera = 150 - (Date.now() - volUltimo);
+  if (espera <= 0) enviar(); else volTimer = setTimeout(enviar, espera);
+}
 
 /* o volume do som por baixo: muda ao vivo (no máximo a cada 150 ms) e fica guardado */
 let extraTimer = null, extraUltimo = 0;

@@ -45,7 +45,7 @@ const Mus = {
     Guia.iniciar({
       tec: 'musica', tipo: dormir ? 'dormir' : 'musica', passos, sons, som: ehMix ? v : sons[0], voz: p.voz.musica !== false,
       extras: fundosSalvos().filter(x => x.v !== caminhoMusica(v)),
-      totalMs: totalS * 1000, fimFadeMs: minutos ? Math.min(180000, totalS * 150) : 4000, volSom: 0.6,
+      totalMs: totalS * 1000, fimFadeMs: minutos ? Math.min(180000, totalS * 150) : 4000, volSom: volMusica(),
     });
     Sessao.salvarEstado();
     if (dormir && Nat.on) Nat.safe('brilho', { nivel: 0.05 });
@@ -67,7 +67,7 @@ const Mus = {
     Treino.descansoAte = 0;
     Guia.iniciar({
       tec: 'musica', tipo: cfg.tipo, passos: cfg.passos, fases: cfg.fases || null, exato: true, sons, som: ehMix ? v : sons ? sons[0] : 'silencio',
-      voz: prefs().voz.musica !== false, totalMs: cfg.totalS * 1000, fimFadeMs: 4000, volSom: 0.6,
+      voz: prefs().voz.musica !== false, totalMs: cfg.totalS * 1000, fimFadeMs: 4000, volSom: volMusica(),
     });
     Sessao.salvarEstado();
     S.tela = 'sessao';
@@ -80,3 +80,10 @@ const Mus = {
   },
   restaMin(g = Guia.g) { return g ? Math.max(1, Math.ceil((g.total - Guia.decorrido(g)) / 60000)) : 0; },
 };
+
+/* o volume do som do For Now no tocador (5 a 100; 60 era o fixo de antes). Serve para equilibrar com
+   outro app tocando junto (o volume do celular muda os dois de uma vez) */
+function volMusica() {
+  const v = Number((prefs().musica || {}).vol);
+  return Math.max(0.05, Math.min(1, (isFinite(v) && v > 0 ? v : 60) / 100));
+}

@@ -370,7 +370,7 @@ function viewAjustes() {
       <p class="pequeno">${esc(t('voice_note'))}</p></div>
     <div class="secao"><h2>${esc(t('sounds'))}</h2>
       ${[['pico', t('pico_sound')], ['paz', nomeModo('paz')], ['cochilo', nomeModo('cochilo')], ['madrugada', nomeModo('madrugada')], ['respirar', t('breathe')]].map(([m, n]) => `<div class="item"><div class="txt">${esc(n)}</div>${botaoSom(m)}</div>`).join('')}
-      ${temMidia() ? linha8D() : ''}</div>
+      ${temMidia() ? linha8D() : ''}${linhaJunto()}</div>
     ${Nat.on ? secaoIA() : ''}
     <div class="secao"><h2>${esc(t('look'))}</h2>
       ${chips('ajTema', p.tema, [['auto', t('theme_auto')], ['claro', t('light')], ['escuro', t('dark')]])}
@@ -689,7 +689,7 @@ function viewMusica() {
       <div class="item"><div class="txt">${esc(t('plays_for'))}</div></div>
       ${chips('musTimer', String(m.timer), [['15', t('min_x', { n: 15 })], ['30', t('min_x', { n: 30 })], ['45', t('min_x', { n: 45 })], ['60', t('min_x', { n: 60 })], ['0', t('no_end')]])}
       <div class="item"><div class="txt">${esc(t('sleep_voice'))}</div>${chips('musVoz', String(m.vozDormir !== false), [['true', t('on')], ['false', t('off')]])}</div>
-      ${temMidia() ? linha8D() : ''}
+      ${temMidia() ? linha8D() : ''}${linhaJunto()}
     </div>
   </section>`;
 }
@@ -754,6 +754,7 @@ function viewMusSessao(g) {
     </div>
     ${tipo === 'treino' ? `<div class="descanso" id="descanso">${descansoHtml()}</div>` : ''}
     <p id="instr" class="instr pequena${fr.calado ? ' calado' : ''}" aria-live="polite">${esc(fr.texto)}</p>
+    ${Nat.on ? `<div class="vol-fn"><span class="pequeno">${esc(t('fn_volume'))}</span><input type="range" min="5" max="100" step="5" value="${Math.round(volMusica() * 100)}" data-in="musVol" aria-label="${esc(t('fn_volume'))}"></div>` : ''}
     ${temMidia() ? blocoExtra(g) : ''}
     <p class="estado" id="estado">${pausado ? esc(t('paused')) : ''}</p>
     <div class="barra">${pausado ? botao('sContinuar', t('resume')) : botao('sPausar', t('pause'))}${varias ? botao('musProxima', t('next_track')) : ''}${botao('sSair', t('stop'))}</div>
@@ -952,6 +953,11 @@ const ICONES = {
 const icone = nome => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
 
 /* som 8D: liga e desliga para todos os sons e músicas */
+/* tocar junto com outros apps (Spotify, YouTube…): só no app, onde o Android pausaria o outro */
+function linhaJunto() {
+  if (!Nat.on) return '';
+  return `<div class="item junto-apps"><div class="txt"><b>${esc(t('with_apps'))}</b><div class="pequeno">${esc(t('with_apps_det'))}</div></div>${chips('togJunto', String(!!prefs().juntoApps), [['false', t('off')], ['true', t('on')]])}</div>`;
+}
 function linha8D() {
   return `<div class="item oito-d"><div class="txt"><b>${esc(t('eight_d'))}</b><div class="pequeno">${esc(t('eight_d_det'))}</div></div>${chips('tog8D', String(!!prefs().oitoD), [['false', t('off')], ['true', t('on')]])}</div>`;
 }

@@ -121,7 +121,7 @@ const Diag = {
       `Alarm volume: ${st.volumeAlarme == null ? '?' : st.volumeAlarme + '/' + st.volumeAlarmeMax} · Do not disturb: ${st.naoPerturbe == null ? '?' : st.naoPerturbe}`,
       `Next phone alarm: ${st.proximo ? new Date(st.proximo).toISOString() : 'none'}`,
       `Voice for ${TTS_LANG[LANG]}: ${v.status || '?'} · engine: ${v.motor || '?'}`,
-      `Sound engine: ${prefs().motorSom === 'sistema' ? 'system players (old)' : 'mixed in the app'} · 8D: ${prefs().oitoD ? 'on' : 'off'}`,
+      `Sound engine: ${prefs().motorSom === 'sistema' ? 'system players (old)' : 'mixed in the app'} · 8D: ${prefs().oitoD ? 'on' : 'off'} · with other apps: ${prefs().juntoApps ? 'on' : 'off'}`,
       'Sound log:',
       ...(this.som.length ? this.som.slice(-40).map(x => '  ' + linhaSom(x)) : ['  none yet']),
       'Alarm log:',

@@ -25,8 +25,9 @@ const PADRAO = {
   velocidade: 0.9,
   som: { pico: 'midia/sons/N01.ogg', paz: 'midia/sons/N01.ogg', cochilo: 'silencio', madrugada: 'silencio', respirar: 'midia/sons/N02.ogg', pratica: 'silencio' },
   respirar: { ex: 'quadrada', min: 3, vib: true, contar: true, livre: { in: 4, hold: 2, out: 6, pausa: 0 } },   // contar: a voz diz cada fase em todas as voltas (sem contar os segundos)
-  musica: { timer: 30, vozDormir: true, ultima: 'R03', fundos: [] },   // fundos: [{ v, vol }] por baixo da música (até 4)
+  musica: { timer: 30, vozDormir: true, ultima: 'R03', fundos: [], vol: 60 },   // fundos: [{ v, vol }] por baixo da música (até 4)
   oitoD: false,                 // sons e músicas em 8D (girando em volta; com fones)
+  juntoApps: false,             // tocar junto com outros apps (Spotify, YouTube...) sem pausá-los (dez 2026)
   motorSom: 'app',              // 'app': o fundo misturado num só som pelo app (dez 2026); 'sistema': um player do Android por som (o antigo)
   cochiloMin: 20,
   cochiloVoz: true,

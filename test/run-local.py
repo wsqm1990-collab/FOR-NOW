@@ -1049,6 +1049,37 @@ async def main():
         await tap(A('camFolhaFechar'), 200)
         await page.evaluate("(() => { S.tela = 'inicio'; render(); })()")
 
+        # ---- playing along with other apps (Spotify...): a switch in Settings and in the music settings
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('juntoApps', false); S.tela = 'ajustes'; render(); })()")
+        await page.wait_for_timeout(200)
+        check('Settings > Sounds has "Play with other apps", off unless turned on', await page.locator(A('togJunto', '[data-v="false"][aria-pressed="true"]')).count() == 1)
+        await page.locator('.junto-apps').scroll_into_view_if_needed()
+        await page.screenshot(path=OUT + '/62-junto-ajustes.png')
+        await page.evaluate("(() => { S.tela = 'musica'; render(); })()")
+        check('the music settings have the same switch', await page.locator(A('togJunto')).count() == 2)
+        await tap(A('togJunto', '[data-v="true"]'), 300)
+        check('turning it on is kept', await page.evaluate("prefs().juntoApps") is True)
+        await page.evaluate("Mus.tocar('R03')")
+        await page.wait_for_timeout(500)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('a sound started with it on goes to Android set to play along (no audio focus)', g.get('junto') is True and abs(g.get('volSom', 0) - 0.6) < 1e-6, [g.get('junto'), g.get('volSom')])
+        check('the music player has a For Now volume slider', await page.locator('[data-in="musVol"]').count() == 1)
+        await page.screenshot(path=OUT + '/63-junto-tocador.png')
+        await page.evaluate("""(() => { const r = document.querySelector('[data-in="musVol"]'); r.value = '35'; r.dispatchEvent(new Event('input', { bubbles: true })); })()""")
+        await page.wait_for_timeout(400)
+        up = [c[2] for c in achar(await calls(), 'guiaUpdate')]
+        check('moving it changes the sound at once and is kept for next time', any(abs((u.get('volSom') or 0) - 0.35) < 1e-6 for u in up) and await page.evaluate("prefs().musica.vol") == 35, up[-3:])
+        await page.evaluate("(() => { S.tela = 'ajustes'; render(); })()")
+        await tap(A('togJunto', '[data-v="false"]'), 300)
+        up = [c[2] for c in achar(await calls(), 'guiaUpdate')]
+        check('turning it off while a sound plays tells Android at once', any(u.get('junto') is False for u in up), up[-2:])
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('musica.vol', 60); S.tela = 'inicio'; render(); })()")
+        await page.evaluate("Mus.tocar('R03')")
+        await page.wait_for_timeout(400)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('with it off, a sound goes as before (Android pauses the other app)', g.get('junto') is False, g.get('junto'))
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); S.tela = 'inicio'; render(); })()")
+
         check('no page errors', not errs, errs[:5])
         await b.close()
     falhas = [n for n, ok in resultados if not ok]

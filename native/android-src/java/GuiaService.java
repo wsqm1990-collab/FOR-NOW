@@ -87,6 +87,9 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     /* the background is mixed in the app into one stream (Mistura); "sistema" in the plan keeps one
        system player per sound, as before (kept as a way back if a phone has trouble with the mixer) */
     private boolean motorApp = true;
+    /* Playing along with other apps (Spotify, YouTube...): For Now asks for no audio focus, so the
+       other app keeps playing and For Now plays with it. Calls then come from the phone's mode. */
+    private boolean junto = false, emChamada = false, pausouPorChamada = false;
     private Mistura mistura;
     private MediaSession sessao;
     private boolean observando = false;
@@ -202,6 +205,8 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             volSom = (float) o.optDouble("volSom", VOL_AMBIENTE * volume);
             fimFade = o.optLong("fimFade", 0);
             motorApp = !"sistema".equals(o.optString("motor", "app"));
+            junto = o.optBoolean("junto", false);
+            emChamada = pausouPorChamada = false;
             java.util.ArrayList<Camada> novas = lerCamadas(o, som);
             JSONObject lb = o.optJSONObject("labels");
             if (lb != null) {
@@ -242,6 +247,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
             StringBuilder q = new StringBuilder();
             for (Camada c : novas) q.append(q.length() > 0 ? ", " : "").append(c.lista.length > 1 ? c.lista.length + " músicas" : c.lista.length == 1 ? c.lista[0].replace("midia/", "") : "-");
             SomLog.add(this, "início (" + (motorApp ? "mistura no app" : "players do sistema") + "): " + (q.length() > 0 ? q : "sem fundo"));
+            if (junto) SomLog.add(this, "junto com outros apps: sem pedir o foco do áudio (o outro app continua tocando)");
             ultimoTick = 0;
             tocarCamadas(true);
             garantirCanal();
@@ -270,6 +276,13 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
                 else if (p == 0 && pausadoEm > 0) { pausadoEm = 0; pedirFoco(); retomarAmbiente(); estadoSessao(); }
             }
             if (o.has("voz")) { voz = o.optBoolean("voz", voz); if (!voz) calar(); }
+            if (o.has("junto") && o.optBoolean("junto", junto) != junto) {
+                junto = o.optBoolean("junto", junto);
+                SomLog.add(this, junto ? "junto com outros apps: ligado (largou o foco do áudio)" : "junto com outros apps: desligado");
+                if (junto) { abandonarFoco(); focoFator = 1f; emChamada = pausouPorChamada = false; }
+                else if (pausadoEm == 0) pedirFoco();
+                ligarSessao();
+            }
             if (o.has("volSom")) volSom = (float) o.optDouble("volSom", volSom);
             if (o.has("volVoz")) { volVoz = (float) o.optDouble("volVoz", volVoz); try { if (vozMp != null) vozMp.setVolume(volVoz, volVoz); } catch (Exception ignored) { } }
             if (o.has("camadas")) {
@@ -362,11 +375,34 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
         return Math.min(i, durMs.length - 1);
     }
 
+    /**
+     * Playing along with other apps there is no audio focus to say a call came in, so the phone's mode
+     * does: ringing or in a call (phone or internet), For Now pauses; when the call ends, it plays again,
+     * like the music apps do. Only the change counts, so pressing play during a call is not fought.
+     */
+    private void conferirChamada() {
+        if (!junto || am == null) return;
+        int m;
+        try { m = am.getMode(); } catch (Exception e) { return; }
+        boolean chamada = m == AudioManager.MODE_RINGTONE || m == AudioManager.MODE_IN_CALL
+                || m == AudioManager.MODE_IN_COMMUNICATION || m == AudioManager.MODE_CALL_SCREENING;
+        if (chamada == emChamada) return;
+        emChamada = chamada;
+        if (chamada) {
+            if (pausadoEm == 0) { pausouPorChamada = true; pausarPorFora("chamada"); }
+        } else if (pausouPorChamada) {
+            pausouPorChamada = false;
+            if (pausadoEm > 0) { SomLog.add(this, "a chamada acabou: voltou a tocar"); alternarPausa(); }
+        }
+    }
+
     // ---------------------------------------------------------------- the clock
 
     private void onTick() {
         if (!running) return;
         anotarAtraso();
+        conferirChamada();
+        if (!running) return;
         long e = decorrido(), acc = 0;
         int i = 0;
         while (i < durMs.length && e >= acc + durMs[i]) { acc += durMs[i]; i++; }
@@ -914,7 +950,7 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
 
     @SuppressWarnings("deprecation")
     private void pedirFoco() {
-        if (am == null) return;
+        if (am == null || junto) return;
         try {
             if (Build.VERSION.SDK_INT >= 26) {
                 if (focusReq == null) {
@@ -955,6 +991,11 @@ public class GuiaService extends Service implements AudioManager.OnAudioFocusCha
     /* An active media session tells the phone this is music playing (some phones hold back apps that
        play without one, with the screen off), and lets the earbuds' button pause and resume. */
     private void ligarSessao() {
+        if (junto) {
+            // playing along: the earbuds' buttons stay with the other app (For Now pauses from its notification)
+            if (sessao != null) try { sessao.setActive(false); } catch (Exception ignored) { }
+            return;
+        }
         try {
             if (sessao == null) {
                 sessao = new MediaSession(this, "ForNow");
