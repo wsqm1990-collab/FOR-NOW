@@ -1,20 +1,131 @@
 {
- "nota": "Respiração, 8 Dez 2026: \"Expire.\" nas duas vozes em português (o \"Inspire.\" já existia). Depois do corte, os dois arquivos vão para web/sons/voz-pt/ (chegam pela atualização automática, sem APK) e o mapa fica em web/src/voz-web.json.",
+ "nota": "Meditação guiada, 17 dez 2026: 7 blocos (MD0 a MD6) na voz feminina em português e inglês, 2 tomadas cada. Vão com a página (web/sons/voz-<lang>/, 32 kbps; mapa em web/src/voz-web.json), sem APK.",
+ "destino": "web",
  "itens": [
   {
    "idioma": "pt",
-   "bloco": "V19",
+   "bloco": "MD0",
    "voz": "feminina",
    "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/GGx3o3wcpYd9MWxL2RIu/HzA4A0dIzw3RBZe0q16S/content.mp3?Expires=1796770800&KeyName=assets-cdn-key-1&Signature=AWUwP4nSDpeidW5aZhiBr4N7muA="
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/3qTTgoMpAtBfz6ku3PwD/fcq9MWDFWJnAoqEyxUV5/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A23.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A23.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=G0S44Adi0IHR6bd9qTqNR3uZqNI=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/MxlZZ2lERLogkBhgr25B/eMpqgZ8gnIG2dfT0pxmX/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A23.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A23.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=0pIkSCEbIr6c8ODM-3p3KxU3qYc="
    ]
   },
   {
    "idioma": "pt",
-   "bloco": "V19",
-   "voz": "masculina",
+   "bloco": "MD1",
+   "voz": "feminina",
    "tomadas": [
-    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/ujfzH7FvLzBDlzK0Jrmo/vLmpQH1PI4l7cgCPk6YB/content.mp3?Expires=1796770800&KeyName=assets-cdn-key-1&Signature=DrwOHNTIiMqrsw1kSEC9MKAs2PU="
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/vieHE6ndbM15kEKZqSGx/520cdb7b5TaGYJn388lz/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A30.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=EjH__LhyJ4uN1KYFu2Hnst0NcH8=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/UappUMEyu070j5NBCTaq/ZyTIpoDul8fE0DvS30gH/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A31.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=zGFA6y3-Fu2l6C_9hsiL3Mn5_48="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "MD2",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/dTue0XVPxMW0rfRbKg0r/dt4P5syKCK6Up4Jamfj8/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A30.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=da-YKrqx6J3sRkU1yS5TjqwGGdU=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/R5Nxr69hq6pnpknbkzJc/Zjrop7dZNKQhyh4vfFcx/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A43.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A43.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=XjD2zcw1KC7bKXTxYYwdvFdCJ4M="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "MD3",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/VGLyfEFBOXgSvsRVR9To/pnhCWmqflPi3sk7Ud0AG/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A58.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A58.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=IzdvpanIwiTBpISwPBkSNav6Xfg=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/h66vR6hyIGV9rv3WKbja/1qOPqbwimgRrBXiCrwlO/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A45.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A45.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=PvtD5yX3xX2V06mNvQuklsPgL_E="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "MD4",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/kpfzhsnj5s9hzszS4kUh/XF7MFfIPJViMF9DkMZf5/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A40.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A40.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=7owi2aqiGYLOe6QBooX_UkqJOPo=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/TQ9ETc6ceRTyPKgJ0tna/31e0pWBLLiXEqtaEo6mv/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A43.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A43.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=uDMW3Bm6KTIo_Sjo0-HL7i4qJ3s="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "MD5",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/JptrRcMez7hRff9784Ck/Tq4hMUWralgFZ5AHTIVU/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A40.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A40.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=9iOOzDde-fYiiVe7Ai6p6fpSp3A=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/zSlBjKMDHNE2dFLQt9fo/PcpaiFxv0RixnqVmkbbx/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A46.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A46.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=LcsObt2bK-HQxGyzP9efpAwTi1s="
+   ]
+  },
+  {
+   "idioma": "pt",
+   "bloco": "MD6",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/JrdrtBeo8FlVqO8iWKzu/8BPoHOksIflXbZQGGejO/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A15.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A15.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=9zzgPEpIDGI8X3XQ-eaiN5Fcaiw=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/Rf6d4553P0txz4iOiMzn/tpBJRW9uAaSzD2rZjq0s/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A11.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A11.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=29Bzh8fwCedYoSgUZ-D4H36x-UQ="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD0",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/aZgaO0EatpogIObO2Nr2/abztgawfLg7W4LejvbNI/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A55.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A55.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=246LDjwi_KKgoq_84K2QwYuHySg=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/mYLpPr9ToHyXxet7nqwS/mKaQBLdR3nWFHkQdKM11/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A17%3A56.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A17%253A56.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=3Je0usaTVeQB0v3w1t0hyj5ot4Q="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD1",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/J7uXBFajuwWEOrGataIR/Qh2ESBB6t4UwRuPurJpw/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A03.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A03.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=K6lAab5oJnT5F3u_CYNs1LXeb_I=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/YlDsw7gCjPK7lUdvyo4i/ZTvdMUqMCVXNfu5HUi9f/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A03.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A03.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=S4r5873b3L6b1G33LXvwnINHCSU="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD2",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/YuUbllDdBa2zX61kDyOS/dXLx44g0WWSGK4ZGrSmj/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A33.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A33.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=VV18exvQn6O--ack7q9AZgIWu_k=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/RvcmSbrFirpwxXiM5Gyw/FI8qJqknaChaIkpzZyMO/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A52.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A52.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=sXjd7CjjcGXvFIheDo6axL6Jujg="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD3",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/UPEwvJWeVlxCut51iVKR/z2iufM902lkVI54MnIgH/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A30.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=giMNoM5XnLMbxuyTcnllIAcXTso=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/rUhuDLeMVBOb8tMQU7R1/2wCIgyANA4FKgXn35yZf/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A08.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A08.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=TcW5_ZXVCZyE3PW4x6BEtkvMIIo="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD4",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/XC54pCKqJUWWrbrTz8zD/J8NTebHRYIE8hQgOrRVm/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A23.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A23.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=2--NX9dorvEvTcsGi3VoI-aHpxI=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/SCG2B73FcIQ7SqT8tsY4/GN5BiX4WecsodMJQMR9s/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A44.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A44.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=mlDswSgBGMVIn-Y2HDprt7tFKpQ="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD5",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/ea03WwIbpcc0wMhjMa8q/SXQEYVDl5Z7qZ7FcBjXN/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A10.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A10.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=iS-Zq2modkTIDQs_2pn63x4_LwI=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/PkeIAcXlKEI1GZN98tSU/VFMflrP6q8Wn3IIStjq1/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A13.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A13.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=FMQRSeT2vxTW-3oTG34mDHlhTDs="
+   ]
+  },
+  {
+   "idioma": "en",
+   "bloco": "MD6",
+   "voz": "feminina",
+   "tomadas": [
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/ORE17rn5rsgOUFvjsZUg/Vxxvy55TM2C4MSxbdRds/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A31.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=ZlEN5uKugAZmu139O_z4FAKfmms=",
+    "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/tlpWnCRo4vNqsHMs8ivI/s7O83AjsqkzNGXVjuP1h/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bslowl_2026-12-17T21%3A18%3A27.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bslowl_2026-12-17T21%253A18%253A27.mp3&Expires=1797552000&KeyName=assets-cdn-key-1&Signature=ykCau1JXxPhC1BM3D2YI-5k9wqk="
    ]
   }
  ]

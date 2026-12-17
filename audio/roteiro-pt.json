@@ -370,6 +370,128 @@
    "frases": [
     "Expire."
    ]
+  },
+  {
+   "id": "MD0",
+   "nome": "Meditação: começo e fim",
+   "frases": [
+    "Encontre uma posição confortável para sentar ou deitar.",
+    "Se quiser, feche os olhos, ou deixe o olhar pousar num ponto à sua frente.",
+    "Deixe o ar entrar e sair sozinho. Não há nada para consertar agora.",
+    "Se a mente se distrair, é normal. Perceba para onde ela foi e volte com calma.",
+    "Aos poucos, volte a perceber o lugar em volta.",
+    "Mexa as mãos e os pés, devagar.",
+    "Quando quiser, abra os olhos. Você pode voltar aqui sempre que precisar."
+   ]
+  },
+  {
+   "id": "MD1",
+   "nome": "Meditação: Acalmar a ansiedade",
+   "frases": [
+    "Sinta onde o corpo encosta na cadeira, na cama ou no chão. Deixe que o apoio te sustente.",
+    "Perceba o ar entrando, e o ar saindo.",
+    "Se for confortável, deixe cada saída do ar um pouco mais lenta que a entrada.",
+    "Agora perceba onde você sente a ansiedade no corpo. Talvez no peito, na barriga ou na garganta.",
+    "Você não precisa fazer ela ir embora. Só observe, como quem olha o tempo mudar.",
+    "Imagine o ar passando em volta dessa sensação, dando um pouco mais de espaço para ela.",
+    "As sensações sobem, chegam ao máximo e passam. Esta também vai passar.",
+    "Se prestar atenção no corpo ficar demais, deixe a atenção nos sons à sua volta.",
+    "Deixe os ombros descerem um pouco. Solte o maxilar.",
+    "Agora, você só precisa cuidar desta respiração.",
+    "Fique um tempo com o ritmo da respiração, em silêncio."
+   ]
+  },
+  {
+   "id": "MD2",
+   "nome": "Meditação: Pensamentos acelerados",
+   "frases": [
+    "Sua mente pode estar agitada agora. Tudo bem. Você não precisa fazer ela parar.",
+    "Cada vez que um pensamento aparecer, diga por dentro: pensando. E volte para a respiração.",
+    "Agora imagine um riacho calmo, com folhas descendo pela água.",
+    "Coloque cada pensamento numa folha e veja ele seguir com a água. Palavras, imagens, preocupações. Todos.",
+    "Você não precisa empurrar nem segurar as folhas. O riacho faz o trabalho.",
+    "Se o mesmo pensamento voltar, tudo bem. Coloque ele em outra folha.",
+    "Se um pensamento te puxar, perceba e volte com calma para o riacho.",
+    "Um pensamento é só um pensamento. Não é uma ordem, e nem sempre é verdade.",
+    "Agora deixe o riacho sumir e descanse a atenção na respiração, ou nos sons em volta.",
+    "Repare no espaço entre um pensamento e outro."
+   ]
+  },
+  {
+   "id": "MD3",
+   "nome": "Meditação: Soltar a tensão",
+   "frases": [
+    "Vamos passar pelo corpo, uma parte de cada vez: contrair um pouco e soltar. Nunca até doer.",
+    "Se alguma parte doer, pule essa parte e só descanse.",
+    "Franza o rosto de leve: a testa, os olhos, o maxilar. Segure.",
+    "E solte. Sinta o rosto amolecer.",
+    "E deixe que caiam. Repare na diferença.",
+    "Feche as mãos e aperte um pouco os braços.",
+    "Agora abra as mãos. Deixe os braços pesarem.",
+    "Contraia um pouco a barriga.",
+    "Solte, e deixe o ar chegar até a barriga.",
+    "Empurre os pés para baixo e contraia as pernas.",
+    "E solte. Sinta as pernas descansando.",
+    "Agora percorra o corpo inteiro, da cabeça aos pés. Se algum ponto ainda estiver tenso, leve o ar até ali e deixe amolecer.",
+    "Descanse um tempo nesse peso."
+   ]
+  },
+  {
+   "id": "MD4",
+   "nome": "Meditação: Pegar no sono",
+   "frases": [
+    "Deite numa posição confortável para dormir.",
+    "Deixe os olhos fecharem. Não há mais nada para fazer hoje.",
+    "Você não precisa tentar dormir. Só descanse. O sono vem sozinho.",
+    "Puxe o ar devagar, e solte bem longo.",
+    "Mais uma vez. Devagar para dentro, e longo para fora.",
+    "Agora deixe a respiração encontrar o ritmo dela.",
+    "Sinta a testa e os olhos. Deixe que amoleçam.",
+    "O maxilar, a língua, a garganta. Deixe descansar.",
+    "Os ombros afundam na cama.",
+    "Os braços estão pesados. As mãos, paradas.",
+    "O peito sobe e desce, devagar.",
+    "A barriga está solta.",
+    "As pernas estão pesadas e mornas.",
+    "Os pés descansam.",
+    "Se vierem pensamentos, deixe que passem como nuvens. O resto pode esperar até amanhã.",
+    "O corpo inteiro está pesado, apoiado na cama.",
+    "Agora só escute o som, e se deixe levar."
+   ]
+  },
+  {
+   "id": "MD5",
+   "nome": "Meditação: Foco",
+   "frases": [
+    "Sente com as costas retas, mas sem rigidez, e os pés no chão.",
+    "Faça três respirações mais lentas e deixe o corpo se acomodar.",
+    "Agora conte as respirações. Entra e sai o ar: um. Entra e sai: dois. Até dez.",
+    "Quando chegar a dez, comece de novo no um.",
+    "Se perder a conta, sem problema. O exercício é esse: perceber e recomeçar no um.",
+    "Voltar é a prática toda. Não precisa ser perfeito.",
+    "Continue contando, no seu ritmo.",
+    "Agora solte a contagem. Repare como a mente está.",
+    "Pense na primeira coisa que você vai fazer. Só o primeiro passo.",
+    "Imagine você começando, com calma.",
+    "Quando quiser, abra os olhos e comece."
+   ]
+  },
+  {
+   "id": "MD6",
+   "nome": "Meditação: Gentileza consigo",
+   "frases": [
+    "Se quiser, coloque uma mão no peito, ou onde for reconfortante.",
+    "Sinta o calor da mão. Um gesto de cuidado, para você.",
+    "Pense em algo que tem sido difícil para você ultimamente. Pode ser algo pequeno.",
+    "Diga por dentro: este é um momento difícil.",
+    "Sofrer faz parte de ser humano. Muitas pessoas sentem isso também.",
+    "Agora, por dentro, diga algumas palavras gentis para você. Que eu seja gentil comigo.",
+    "Que eu me dê o cuidado de que preciso.",
+    "Que eu me aceite como sou, agora.",
+    "Se parecer estranho, tudo bem. A intenção já conta.",
+    "Pense em como você falaria com um bom amigo no seu lugar. Fale assim com você.",
+    "Fique um tempo assim, com a mão onde está."
+   ]
   }
  ]
 }
