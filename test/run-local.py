@@ -461,6 +461,7 @@ async def main():
         check('the player offers a sound underneath', await page.locator(A('extraEscolher')).count() == 1)
         await tap(A('extraEscolher'), 300)
         await tap('#folha ' + A('extraSom', '[data-v="midia/sons/N06.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         u = achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)[-1][2]
         check('choosing rain puts it under the music, live', [c['sons'][0] for c in u['camadas']] == ['midia/musicas/R08.ogg', 'midia/sons/N06.ogg'], u['camadas'])
         await page.evaluate("(() => { const el = document.querySelector('[data-in=\"extraVol\"]'); el.value = 20; el.dispatchEvent(new Event('input', { bubbles: true })); })()")
@@ -489,6 +490,7 @@ async def main():
         await page.wait_for_timeout(150)
         await page.screenshot(path=OUT + '/36-frequencias-folha.png')
         await tap('#folha ' + A('extraSom', '[data-v="midia/frequencias/f528.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         u = achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)[-1][2]
         tom = u['camadas'][1]['sons'][0]
         check('528 Hz goes under the song as a steady tone made on the phone', u['camadas'][0]['sons'][0] == 'midia/musicas/R08.ogg' and tom.startswith('tom:528:528:') and tom.endswith(':0'), u['camadas'])
@@ -532,6 +534,7 @@ async def main():
         for v in ['midia/sons/N02.ogg', 'midia/binaural/delta.ogg', 'midia/frequencias/f528.ogg']:
             await tap(A('extraEscolher'), 300)
             await tap('#folha ' + A('extraSom', f'[data-v="{v}"]'), 400)
+            if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         u = achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)[-1][2]
         nomes = [c['sons'][0] for c in u['camadas']]
         check('Chopin with waves, a binaural beat and 528 Hz underneath: 4 layers at once', len(nomes) == 4 and nomes[0] == 'midia/musicas/R03.ogg' and nomes[1] == 'midia/sons/N02.ogg' and nomes[2].startswith('tom:149:151:') and nomes[3].startswith('tom:528:528:'), nomes)
@@ -544,9 +547,11 @@ async def main():
         await page.screenshot(path=OUT + '/38-camadas.png', full_page=True)
         await tap(A('extraEscolher'), 300)
         await tap('#folha ' + A('extraSom', '[data-v="midia/ruidos/rosa.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         check('a fourth sound underneath fits; then the add button gives way to a note', await page.locator('.extra-camada').count() == 4 and await page.locator(A('extraEscolher')).count() == 0 and 'Up to 4' in await page.locator('.extra').inner_text())
         await page.evaluate("folhaExtra()")
         await tap('#folha ' + A('extraSom', '[data-v="midia/ruidos/marrom.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         u = achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)[-1][2]
         check('no fifth sound underneath', len(u['camadas']) == 5 and all(c['sons'][0] != 'midia/ruidos/marrom.ogg' for c in u['camadas']), [c['sons'][0] for c in u['camadas']])
         await page.evaluate("fecharFolha()")
@@ -580,8 +585,10 @@ async def main():
         await noo.scroll_into_view_if_needed()
         await page.screenshot(path=OUT + '/40-folha-nootropicos.png')
         await tap('#folha ' + A('extraSom', '[data-v="midia/nootropicos/smr14.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         await tap(A('extraEscolher'), 300)
         await tap('#folha ' + A('extraSom', '[data-v="midia/nootropicos/ruido16.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         u = achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)[-1][2]
         iso, ruido = u['camadas'][1], u['camadas'][2]
         check('calm focus goes under the song as a pulsing tone made on the phone (220 Hz, 14 pulses a second)', iso['sons'][0].startswith('iso:220:14:') and iso['vol'] == 0.3, iso)
@@ -592,6 +599,7 @@ async def main():
         check('the player says what each nootropic layer is for, in one sentence, with no headphones note', 'For calm focus' in extra and 'For attention' in extra and 'get in the way' not in extra and 'headphones' not in extra.lower(), extra[:300])
         await tap(A('extraEscolher'), 300)
         await tap('#folha ' + A('extraSom', '[data-v="midia/binaural/beta.ogg"]'), 400)
+        if not await page.locator('#folha').is_hidden(): await tap('#folha ' + A('fecharFolha'), 200)  # the list stays open for more; close it
         extra = (await page.locator('.extra').inner_text()).replace('\xa0', ' ')
         check('the player says what the binaural layer is for, and asks for headphones', 'To focus and stay alert' in extra and 'Binaural: use headphones.' in extra, extra[-300:])
         await page.screenshot(path=OUT + '/41-tocador-nootropicos.png', full_page=True)
@@ -1079,6 +1087,31 @@ async def main():
         g = achar(await calls(), 'guiaStart')[-1][2]
         check('with it off, a sound goes as before (Android pauses the other app)', g.get('junto') is False, g.get('junto'))
         await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); S.tela = 'inicio'; render(); })()")
+
+        # ---- adding sounds from a list keeps the list where it was (it used to jump back to the top)
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); S.tela = 'cochilo'; render(); folhaCamada('cochilo'); })()")
+        await page.wait_for_timeout(300)
+        alvo = page.locator('#folha [data-a="camEscolher"][aria-pressed="false"]').nth(8)
+        await alvo.scroll_into_view_if_needed()
+        antes = await page.locator('#folha .painel').evaluate("p => p.scrollTop")
+        await alvo.click()
+        await page.wait_for_timeout(300)
+        depois = await page.locator('#folha .painel').evaluate("p => p.scrollTop")
+        check('choosing a layer keeps the list where it was', antes > 200 and abs(depois - antes) < 2, [antes, depois])
+        await page.evaluate("fecharFolha()")
+        await page.evaluate("Mus.tocar('R03')")
+        await page.wait_for_timeout(400)
+        await page.evaluate("folhaExtra()")
+        await page.wait_for_timeout(300)
+        alvo = page.locator('#folha [data-a="extraSom"][aria-pressed="false"]').nth(10)
+        await alvo.scroll_into_view_if_needed()
+        antes = await page.locator('#folha .painel').evaluate("p => p.scrollTop")
+        await alvo.click()
+        await page.wait_for_timeout(300)
+        aberta = await page.evaluate("!$('#folha').hidden")
+        depois = await page.locator('#folha .painel').evaluate("p => p.scrollTop") if aberta else -1
+        check('a sound put under the music keeps the list open, in the same place, for the next one', aberta and antes > 200 and abs(depois - antes) < 2 and await page.evaluate("extrasDe(Guia.g).length") == 1, [aberta, antes, depois])
+        await page.evaluate("(() => { fecharFolha(); if (Sessao.ativa) Sessao.encerrar('saiu'); salvarFundos([]); S.tela = 'inicio'; render(); })()")
 
         check('no page errors', not errs, errs[:5])
         await b.close()

@@ -1,6 +1,23 @@
 /* ---------- folha de confirmação e avisos curtos ---------- */
-function abrirFolha(html) { const f = $('#folha'); f.innerHTML = `<div class="painel" role="dialog" aria-modal="true">${html}</div>`; f.hidden = false; }
-function fecharFolha() { const f = $('#folha'); f.hidden = true; f.innerHTML = ''; try { S.folhaCam = null; S.folhaCamadas = null; } catch { /* antes de a tela carregar */ } }
+/* Uma folha que se redesenha (ex.: a lista de sons depois de escolher um) passa a mesma chave: ela
+   continua no mesmo ponto da rolagem, e o botão tocado continua em foco, em vez de voltar ao topo. */
+function abrirFolha(html, chave) {
+  const f = $('#folha');
+  const antes = f.querySelector('.painel');
+  const mesma = !!chave && !f.hidden && f.dataset.chave === chave && !!antes;
+  const rolagem = mesma ? antes.scrollTop : 0;
+  const ativo = mesma && document.activeElement && antes.contains(document.activeElement) ? document.activeElement : null;
+  const alvo = ativo && ativo.dataset.a ? `[data-a="${ativo.dataset.a}"]${ativo.dataset.v != null ? `[data-v="${CSS.escape(ativo.dataset.v)}"]` : ''}` : null;
+  f.innerHTML = `<div class="painel" role="dialog" aria-modal="true">${html}</div>`;
+  f.dataset.chave = chave || '';
+  f.hidden = false;
+  if (!mesma) return;
+  const p = f.querySelector('.painel');
+  p.scrollTop = rolagem;
+  const de = alvo && p.querySelector(alvo);
+  if (de) try { de.focus({ preventScroll: true }); } catch { /* foco é só conforto */ }
+}
+function fecharFolha() { const f = $('#folha'); f.hidden = true; f.innerHTML = ''; f.dataset.chave = ''; try { S.folhaCam = null; S.folhaCamadas = null; } catch { /* antes de a tela carregar */ } }
 let avisoTimer = null;
 function aviso(txt) {
   const a = $('#aviso-rapido');

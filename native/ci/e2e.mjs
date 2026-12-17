@@ -315,6 +315,7 @@ async function main() {
   await click(A('musTocar', '[data-v="R08"]'), 2500);
   await click(A('extraEscolher'), 800);
   await click('#folha ' + A('extraSom', '[data-v="midia/sons/N06.ogg"]'), 3000);
+  await click('#folha ' + A('fecharFolha'), 300);  // the list stays open for more sounds; close it
   let lcu = logcat();
   check('music: rain plays underneath the song, together', /som midia\/musicas\/R08\.ogg/.test(lcu) && /som midia\/sons\/N06\.ogg/.test(lcu) && /mix 2 camadas/.test(lcu),
     (lcu.match(/(som|mix) [^\n]+/g) || []).slice(0, 8));
@@ -326,6 +327,7 @@ async function main() {
   limparLog();
   await click(A('extraEscolher'), 800);
   await click('#folha ' + A('extraSom', '[data-v="midia/frequencias/f528.ogg"]'), 3000);
+  await click('#folha ' + A('fecharFolha'), 300);  // the list stays open for more sounds; close it
   await click(A('sPausar'), 1500);
   await click(A('sContinuar'), 2500);
   let lct = logcat();
@@ -341,8 +343,10 @@ async function main() {
   limparLog();
   await click(A('extraEscolher'), 800);
   await click('#folha ' + A('extraSom', '[data-v="midia/nootropicos/smr14.ogg"]'), 2500);
+  await click('#folha ' + A('fecharFolha'), 300);  // the list stays open for more sounds; close it
   await click(A('extraEscolher'), 800);
   await click('#folha ' + A('extraSom', '[data-v="midia/nootropicos/ruido16.ogg"]'), 3000);
+  await click('#folha ' + A('fecharFolha'), 300);  // the list stays open for more sounds; close it
   const lcn = logcat();
   const stN = await ev(`Nat.call('guiaState')`);
   check('music: a pulsing tone and a pulsing noise join underneath, made on the phone (5 layers)', /som iso:220:14:/.test(lcn) && /som ruido:rosa:16:0\.5:/.test(lcn) && /mix 5 camadas/.test(lcn) && stN && stN.running && !stN.pausadoEm,

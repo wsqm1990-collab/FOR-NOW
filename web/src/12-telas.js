@@ -505,7 +505,7 @@ function botaoSom(modo) {
 function abrirCamadasFolha(m) {
   S.folhaCamadas = m;
   S.folhaCam = null;
-  abrirFolha(`<p class="pergunta">${esc(t('layers_of', { s: nomeSecao(m) }))}</p>${cartaoDia(m)}${camadasSecao(m)}${botao('camFolhaFechar', t('done_word'), 'forte')}`);
+  abrirFolha(`<p class="pergunta">${esc(t('layers_of', { s: nomeSecao(m) }))}</p>${cartaoDia(m)}${camadasSecao(m)}${botao('camFolhaFechar', t('done_word'), 'forte')}`, 'camadas:' + m);
 }
 /* depois de mexer numa camada: redesenha a folha aberta ou a tela */
 function redesenharCamadas(m) {
@@ -588,7 +588,7 @@ function folhaCamada(m) {
   abrirFolha(`<p class="pergunta">${esc(t('layers_add_q', { s: nomeSecao(m) }))}</p>
     <p class="sub centro">${esc(t('layers_add_det', { n: MAX_CAMADAS }))}</p>
     ${grupos.map(([tit, c]) => { const l = de(c); return l.length ? `<div class="secao"><h2>${esc(t(tit))}</h2>${c === 'binaural' ? `<p class="pequeno">${esc(t('binaural_det'))}</p>` : c === 'musica' ? `<p class="pequeno">${esc(t('layers_one_song'))}</p>` : ''}<div class="lista-inicio">${l.map(linha).join('')}</div></div>` : ''; }).join('')}
-    ${botao('camFechar', t('done_word'), 'forte')}`);
+    ${botao('camFechar', t('done_word'), 'forte')}`, 'camada:' + m);
 }
 /* para que serve e por que funciona: um som */
 function folhaSobre(v) {
@@ -795,13 +795,13 @@ function folhaExtra() {
   const chip = (v, nome) => `<button class="chip" data-a="extraSom" data-v="${esc(v)}" aria-pressed="${tem(v)}">${esc(nome)}</button>`;
   const de = c => FUNDOS.filter(f => f.c === c && f.v.startsWith('midia/'));
   abrirFolha(`<p class="pergunta">${esc(t('bg_choose'))}</p><p class="sub centro">${esc(t('bg_choose_det'))}</p>
-    ${l.length ? `<div class="grupo">${chip('silencio', t('bg_clear'))}</div>` : ''}
+    <div class="grupo">${l.length ? chip('silencio', t('bg_clear')) : `<button class="chip" disabled>${esc(t('bg_clear'))}</button>`}</div>
     <div class="secao"><h2>${esc(t('mix_nature'))}</h2><div class="grupo">${de('natureza').map(f => chip(f.v, tr(f.n))).join('')}</div></div>
     <div class="secao"><h2>${esc(t('music_noise'))}</h2><div class="grupo">${de('ruido').map(f => chip(f.v, tr(f.n))).join('')}</div></div>
     <div class="secao por-uso"><h2>${esc(t('music_binaural'))}</h2><p class="pequeno">${esc(t('binaural_det'))}</p>${porUso(daCategoria('binaural'), chip)}</div>
     <div class="secao por-uso"><h2>${esc(t('music_nootropics'))}</h2><p class="pequeno">${esc(t('nootropic_det'))}</p>${porUso(daCategoria('nootropico'), chip)}</div>
     <div class="secao freqs por-uso"><h2>${esc(t('music_freqs'))}</h2><p class="pequeno">${esc(t('freq_det'))} ${esc(t('freq_under'))}</p>${freqPorUso(chip)}</div>
-    <button class="btn discreto" data-a="fecharFolha">${esc(t('back_word'))}</button>`);
+    ${botao('fecharFolha', t('done_word'), 'forte')}`, 'extra');
 }
 function atualizarMusica() {
   const g = Guia.g;

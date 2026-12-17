@@ -154,8 +154,9 @@ const ACT = {
     else nova = [...l, { v, vol: volFundo(v) }];
     Guia.setExtras(nova);
     salvarFundos(extrasDe(Guia.g));
-    fecharFolha();
+    /* a lista continua aberta, no mesmo ponto: dá para pôr outro som logo abaixo */
     render();
+    folhaExtra();
   },
   extraTirar: el => {
     Guia.setExtras(extrasDe(Guia.g).filter(x => x.v !== el.dataset.v));
