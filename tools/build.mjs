@@ -9,8 +9,8 @@ const src = path.join(root, 'web', 'src'), out = path.join(root, 'web', 'www');
 const build = Number(process.env.BUILD_NUMBER || process.argv[2] || 0);
 const HEAD = ['01-head.html', '01-estilo.css'];
 const BODY = ['02-body.html'];
-const JS = ['02-idioma.js', '03-nativo.js', '04-dados.js', '05-conteudo.js', '05b-ficha.js', '05c-ciencia.js', '05d-sobre.js', '05e-pratica.js', '05f-praticas.js', '06-guia.js', '07-sessao.js', '08-cochilo.js', '08b-respirar.js',
-  '08c-musica.js', '08d-mix.js', '08e-assistente.js', '08f-pratica.js', '08g-dia.js', '09-aprender.js', '10-ajustes.js', '11-atualizacao.js', '12-telas.js', '12b-pratica.js', '13-app.js'];
+const JS = ['02-idioma.js', '03-nativo.js', '04-dados.js', '05-conteudo.js', '05b-ficha.js', '05c-ciencia.js', '05d-sobre.js', '05e-pratica.js', '05f-praticas.js', '05g-meditacao.js', '06-guia.js', '07-sessao.js', '08-cochilo.js', '08b-respirar.js',
+  '08c-musica.js', '08d-mix.js', '08e-assistente.js', '08f-pratica.js', '08g-dia.js', '08h-meditar.js', '09-aprender.js', '10-ajustes.js', '11-atualizacao.js', '12-telas.js', '12b-pratica.js', '13-app.js'];
 const read = f => fs.readFileSync(path.join(src, f), 'utf8');
 const head = HEAD.map(f => (f.endsWith('.css') ? `<style>\n${read(f)}\n</style>` : read(f))).join('\n');
 const body = BODY.map(read).join('\n');
@@ -28,10 +28,28 @@ for (const [lang, mapa] of [['pt', vozPt], ['en', vozEn]]) {
     }
   }
 }
+/* quanto dura cada frase gravada que vem com a página (a meditação marca o tempo de cada frase por ela).
+   Ogg Opus: a última posição (em amostras de 48 kHz) menos o pre-skip do cabeçalho. */
+function durOgg(f) {
+  const b = fs.readFileSync(f);
+  const h = b.indexOf('OpusHead');
+  const pre = h >= 0 ? b.readUInt16LE(h + 10) : 0;
+  for (let i = b.lastIndexOf('OggS'); i >= 0; i = b.lastIndexOf('OggS', i - 1)) {
+    const g = Number(b.readBigInt64LE(i + 6));
+    if (g > 0) return Math.max(0, Math.round((g - pre) / 4800) / 10);
+  }
+  return 0;
+}
+const durVoz = {};
+for (const vozes of Object.values(vozWeb)) {
+  if (!vozes || typeof vozes !== 'object') continue;
+  for (const frases of Object.values(vozes)) for (const nome of Object.values(frases || {})) durVoz[nome] = durOgg(path.join(root, 'web', 'sons', nome + '.ogg'));
+}
 const creditos = fs.existsSync(path.join(src, 'creditos.json')) ? read('creditos.json') : '[]';
 const js = `/* ===== voz-pt.json ===== */\nconst VOZ_PT = ${JSON.stringify(vozPt)};\n`
   + `/* ===== voz-en.json ===== */\nconst VOZ_EN = ${JSON.stringify(vozEn)};\n`
   + `/* ===== creditos.json ===== */\nconst CREDITOS = ${JSON.stringify(JSON.parse(creditos))};\n`
+  + `/* ===== duração das frases gravadas da página (s) ===== */\nconst DUR_VOZ = ${JSON.stringify(durVoz)};\n`
   + JS.map(f => `/* ===== ${f} ===== */\n` + read(f)).join('\n');
 if (js.includes('</script')) throw new Error('um script contém </script>');
 

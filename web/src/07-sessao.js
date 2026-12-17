@@ -9,6 +9,7 @@ const RESPOSTAS = {
   madrugada: { pergunta: ['About the night: could you rest again?', 'Sobre a madrugada: deu para voltar a descansar?', 'Sobre la madrugada: ¿pudiste volver a descansar?'], op: [['sim', ['Yes', 'Sim', 'Sí']], ['mais_ou_menos', ['Somewhat', 'Mais ou menos', 'Más o menos']], ['nao', ['No', 'Não', 'No']]] },
 };
 RESPOSTAS.pratica = { pergunta: ['Did it help?', 'Ajudou?', '¿Te ayudó?'], op: [['sim', ['Yes', 'Sim', 'Sí']], ['um_pouco', ['A little', 'Um pouco', 'Un poco']], ['nao', ['Not really', 'Não muito', 'No mucho']]] };
+RESPOSTAS.meditar = RESPOSTAS.pratica;
 const perguntaDe = modo => tr((RESPOSTAS[modo] || RESPOSTAS.pico).pergunta);
 const opcoesDe = modo => (RESPOSTAS[modo] || RESPOSTAS.pico).op.map(([v, n]) => [v, tr(n)]);
 const nomeResp = (modo, v) => { const o = opcoesDe(modo).find(x => x[0] === v); return o ? o[1] : null; };
@@ -126,6 +127,7 @@ const Sessao = {
     else if (m === 'cochilo') this.fase = 'cochilo';
     else if (m === 'respirar') this.fase = 'respFim';
     else if (m === 'pratica') this.fase = this.r.extra.ie ? 'ieNota' : 'resposta';
+    else if (m === 'meditar') this.fase = this.r.extra.dormir ? 'quieto' : 'resposta';
     else if (m === 'musica') {
       if (this.r.extra.dormir) this.fase = 'quieto';
       else { this.encerrar('fim'); if (S.tela === 'sessao') { S.tela = 'musica'; render(); } return; }
@@ -160,17 +162,20 @@ const Sessao = {
     const m = this.r.modo, extra = this.r.extra || {};
     this.encerrar(this.r.saida || 'fim');
     if (m === 'pratica') { Pratica.concluida(extra.p, v === 'pular' ? null : v); S.prId = extra.p; S.tela = 'praticaVer'; render(); return; }
+    if (m === 'meditar' && Medita.de(extra.med)) { S.medId = extra.med; S.tela = 'medita'; render(); return; }
     S.tela = 'inicio';
     render();
   },
   sair() {
     if (!this.ativa) { S.tela = 'inicio'; render(); return; }
-    const m = this.modo, fase = this.fase, dormir = !!this.r.extra.dormir, pr = this.r.extra.p;
+    const m = this.modo, fase = this.fase, dormir = !!this.r.extra.dormir, pr = this.r.extra.p, med = this.r.extra.med;
     this.encerrar(fase === 'resposta' ? (this.r.saida || 'fim') : (fase === 'quieto' || fase === 'respFim') ? 'fim' : 'saiu');
     /* uma prática que chegou ao fim conta como feita, mesmo sem responder se ajudou */
     if (m === 'pratica' && pr) { if (fase === 'resposta') Pratica.concluida(pr, null); S.prId = pr; }
     /* respiração e música voltam para a lista (para escolher outra); prática volta para a prática; o resto vai para o início */
     S.tela = (m === 'respirar' && fase !== 'respFim') ? 'respirar' : (m === 'musica' && !dormir) ? 'musica' : m === 'pratica' ? (S.prId ? 'praticaVer' : 'pratica') : 'inicio';
+    /* uma meditação volta para a página dela */
+    if (m === 'meditar' && Medita.de(med)) { S.medId = med; S.tela = 'medita'; }
     render();
   },
   encerrar(saida) {

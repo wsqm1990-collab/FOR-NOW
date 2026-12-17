@@ -192,7 +192,7 @@ const Secao = {
     const musica = (camadas.find(c => c.v.startsWith('midia/musicas/')) || {}).v || null;
     const fundos = camadas.filter(c => !c.v.startsWith('midia/musicas/') && !ehTomV(c.v)).map(c => c.v);
     const tons = camadas.filter(c => ehTomV(c.v)).map(c => c.v);
-    return montarCamadas({ obj: OBJ_SECAO[m], modo: m === 'treino' || m === 'estudo' ? m : null, fone: true, musica, fundos, tons });
+    return montarCamadas({ obj: OBJ_SECAO[m], modo: modoDaSecao(m), fone: true, musica, fundos, tons });
   },
   aplicarRecomendado(m) {
     const p = this.recomendado(m);

@@ -114,6 +114,15 @@ const ACT = {
     abrirFolha(`<p class="pergunta">${esc(p.nome)}</p><p class="pequeno">${esc(t('day_pick_det'))}</p>${notasCiencia(p.notas)}${botao('diaFechar', t('done_word'), 'forte')}`);
   },
   diaFechar: () => { const m = S.diaVoltar; S.diaVoltar = null; fecharFolha(); if (m) abrirCamadasFolha(m); },
+  /* meditação guiada */
+  meditar: () => { S.tela = 'meditar'; render(); window.scrollTo(0, 0); },
+  medAbrir: el => { S.medId = el.dataset.v; Medita.prepararSom(S.medId); S.tela = 'medita'; render(); window.scrollTo(0, 0); },
+  medMin: el => { setPref('meditar.min.' + el.dataset.m, Number(el.dataset.v)); render(); },
+  medComecar: el => { if (Nat.on) Nat.safe('previaParar'); Secao.parar(); Medita.comecar(el.dataset.v); },
+  medPorque: el => {
+    const m = Medita.de(el.dataset.v);
+    if (m) abrirFolha(`<p class="pergunta">${esc(tr(m.nome))}</p><p class="sub centro">${esc(t('meditate_why_det'))}</p>${notasCiencia(m.notas)}<p class="pequeno">${esc(t('meditate_safe'))}</p>${botao('fecharFolha', t('done_word'), 'forte')}`);
+  },
   camFolhaFechar: () => { S.folhaCamadas = null; S.folhaCam = null; Secao.parar(); fecharFolha(); render(); },
   camTirar: el => { Secao.tirar(el.dataset.m, el.dataset.v); redesenharCamadas(el.dataset.m); },
   camOuvir: el => { const m = el.dataset.m; if (Secao.ouvindo(m)) Secao.parar(); else Secao.ouvir(m); redesenharCamadas(m); },
@@ -372,7 +381,7 @@ function madrugadaLado() {
 }
 function madrugadaFechar(saida) {
   const r = Sessao.encerrar(saida);
-  if (r) Pend.add({ id: r.id, tipo: 'madrugada', em: agora() });
+  if (r) Pend.add({ id: r.id, tipo: r.modo === 'meditar' ? 'meditar' : 'madrugada', em: agora() });
   S.tela = 'inicio';
   if (Nat.on) Nat.safe('minimizar');
   render();

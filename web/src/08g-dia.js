@@ -23,7 +23,7 @@ const Dia = {
   /* a chave: uma parte ("cochilo") ou um uso da música ("musica:dormir") */
   objetivo(chave) {
     if (chave.startsWith('musica:')) return { obj: chave.slice(7), modo: null };
-    return { obj: OBJ_SECAO[chave] || 'relaxar', modo: chave === 'treino' || chave === 'estudo' ? chave : null };
+    return { obj: OBJ_SECAO[chave] || 'relaxar', modo: modoDaSecao(chave) };
   },
   plano(chave) {
     if (!temMidia()) return null;

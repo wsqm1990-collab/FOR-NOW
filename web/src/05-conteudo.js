@@ -288,6 +288,7 @@ const ehTom = v => !!TONS[v] || (PULSOS[v] || [])[0] === 'iso';
 const temMidia = () => !!(Nat.on && window.__fnMidia !== false);
 const listaSons = () => FUNDOS.filter(f => f.c !== 'reserva' && (temMidia() || !f.v.startsWith('midia/'))).map(f => [f.v, tr(f.n)]);
 const MODOS = { pico: ['Spike', 'Pico', 'Pico'], paz: ['Peace', 'Paz', 'Paz'], cochilo: ['Nap', 'Cochilo', 'Siesta'], madrugada: ['Night', 'Madrugada', 'Madrugada'], respirar: ['Breathing', 'Respiração', 'Respiración'], musica: ['Music', 'Música', 'Música'], pratica: ['Practice', 'Prática', 'Práctica'] };
+MODOS.meditar = ['Meditation', 'Meditação', 'Meditación'];
 const nomeModo = m => tr(MODOS[m] || m);
 const rotuloPrincipal = () => t(prefs().rotulo === 'pico' ? 'btn_pico' : 'btn_dificil');
 
@@ -414,7 +415,7 @@ const TEC = {
     ],
   },
 };
-const nomeTecnica = id => (TEC[id] ? tr(TEC[id].nome) : id && id.startsWith('pr_') && typeof PRATICAS !== 'undefined' && PRATICAS[id.slice(3)] ? tr(PRATICAS[id.slice(3)].nome) : id && id.startsWith('resp_') && RESP[id.slice(5)] ? tr(RESP[id.slice(5)].nome) : id === 'musica' ? tr(MODOS.musica) : id);
+const nomeTecnica = id => (TEC[id] ? tr(TEC[id].nome) : id && id.startsWith('med_') && typeof MEDITACOES !== 'undefined' && MEDITACOES.some(m => m.id === id.slice(4)) ? tr(MEDITACOES.find(m => m.id === id.slice(4)).nome) : id && id.startsWith('pr_') && typeof PRATICAS !== 'undefined' && PRATICAS[id.slice(3)] ? tr(PRATICAS[id.slice(3)].nome) : id && id.startsWith('resp_') && RESP[id.slice(5)] ? tr(RESP[id.slice(5)].nome) : id === 'musica' ? tr(MODOS.musica) : id);
 /* os passos de uma técnica no idioma atual: [[texto, segundos], ...] */
 function passosDe(id, volta) {
   const t = TEC[id];

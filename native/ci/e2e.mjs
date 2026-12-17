@@ -433,6 +433,17 @@ async function main() {
   await click(A('sSair'), 800);
   await ev(`setPref('juntoApps', false)`);
 
+  // ---- guided meditation: its recorded voice comes with the page (no APK) and plays over its own sounds
+  limparLog();
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('vozTipo', 'feminina'); setPref('voz.meditar', true); S.medId = 'ansiedade'; Medita.comecar('ansiedade'); })()`);
+  await sleep(5000);
+  const lcMed = logcat();
+  check('meditation: the recorded voice (sent with the page) plays over the meditation\'s own sounds', /clip voz-(en|pt)\/feminina\//.test(lcMed) && /som midia\//.test(lcMed),
+    (lcMed.match(/(clip|som|mix) [^\n]+/g) || []).slice(0, 6));
+  await cabe('meditation');
+  screen('25-meditation');
+  await click(A('sSair'), 800);
+
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
   await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()`); await sleep(600);
   await cabe('workout');

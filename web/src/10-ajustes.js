@@ -31,7 +31,7 @@ function aviso(txt) {
 function ehNoite(d = new Date()) { const h = d.getHours(); return h >= 20 || h < 6; }
 function aplicarTema() {
   const p = prefs(), r = document.documentElement;
-  const dormindo = S.tela === 'sessao' && Sessao.modo === 'musica' && Sessao.r && Sessao.r.extra.dormir;
+  const dormindo = S.tela === 'sessao' && (Sessao.modo === 'musica' || Sessao.modo === 'meditar') && Sessao.r && Sessao.r.extra.dormir;
   const madrugada = ['madrugada', 'madDesperto', 'madLado', 'alarme'].includes(S.tela) || (S.tela === 'sessao' && Sessao.modo === 'madrugada') || dormindo;
   const escuro = madrugada || S.tela === 'cochiloSessao' || p.tema === 'escuro' || (p.tema === 'auto' && ehNoite());
   r.setAttribute('data-tema', escuro ? 'escuro' : 'claro');

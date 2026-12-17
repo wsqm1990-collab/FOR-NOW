@@ -6,6 +6,7 @@ const PAIS = {
   tecnicas: 'ajustes', diagnostico: 'ajustes', privacidade: 'ajustes', acesso: 'ajustes', preparar: 'ajustes',
   contato: 'apoio', ficha: 'tecnicas',
   pratica: 'inicio', praticaTeste: 'pratica', praticaPerfil: 'pratica', praticaVer: 'pratica',
+  meditar: 'inicio', medita: 'meditar',
 };
 const voltarBtn = () => `<button class="icone" data-a="voltar">${esc(t('back'))}</button>`;
 const topo = (titulo, extra = '') => `<div class="topo">${voltarBtn()}<span class="marca">${esc(titulo)}</span>${extra || '<span style="min-width:3rem"></span>'}</div>`;
@@ -47,6 +48,8 @@ function render() {
     case 'praticaTeste': html = viewPraticaTeste(); break;
     case 'praticaPerfil': html = viewPraticaPerfil(); break;
     case 'praticaVer': html = viewPraticaVer(); break;
+    case 'meditar': html = viewMeditar(); break;
+    case 'medita': html = viewMedita(); break;
     default: S.tela = 'inicio'; html = viewInicio();
   }
   app.innerHTML = html;
@@ -89,6 +92,7 @@ function viewInicio() {
     <nav class="lista-inicio">
       ${item('pratica', 'pratica', t('practice'), detPratica())}
       ${item('respirar', 'respirar', t('breathe'), t('breathe_det'))}
+      ${item('meditar', 'meditar', t('meditate'), t('meditate_det'))}
       ${item('pazAbrir', 'paz', t('peace'), t('peace_det'))}
       ${item('musica', 'musica', t('music'), t('music_det'))}
       ${item('cochilo', 'cochilo', t('nap'), t('nap_det'))}
@@ -131,7 +135,8 @@ function viewSessao() {
   if (m === 'respirar') return viewRespSessao(Guia.g);
   if (m === 'musica') return viewMusSessao(Guia.g);
   if (m === 'pratica' && f === 'ieNota') return viewIENota();
-  const titulo = m === 'pico' ? t('title_pico') : m === 'paz' ? t('peace') : m === 'pratica' ? (Guia.g && Guia.g.titulo ? tr(Guia.g.titulo) : t('practice')) : '';
+  const titulo = m === 'pico' ? t('title_pico') : m === 'paz' ? t('peace') : m === 'pratica' ? (Guia.g && Guia.g.titulo ? tr(Guia.g.titulo) : t('practice'))
+    : m === 'meditar' ? (Guia.g && Guia.g.titulo ? tr(Guia.g.titulo) : t('meditate')) : '';
   const cab = `<div class="topo"><span class="marca">${esc(titulo)}</span></div>`;
   if (f === 'escolha') {
     return `<section class="sessao">${cab}
@@ -183,6 +188,28 @@ function atualizarFrase() {
   setTimeout(() => { el.textContent = fr.texto; el.classList.toggle('calado', fr.calado); el.classList.remove('sai'); }, 350);
 }
 function atualizarEstadoSessao() { if (S.tela === 'sessao' || S.tela === 'cochiloSessao') render(); }
+
+/* ----- meditação guiada: a lista e a página de cada uma (duração, som próprio, voz) ----- */
+function viewMeditar() {
+  return `<section class="tela">${topo(t('meditate'))}
+    <p class="sub">${esc(t('meditate_intro'))}</p>
+    <div class="pilha">${MEDITACOES.map(m => `<button class="btn esq" data-a="medAbrir" data-v="${m.id}"><span><span>${esc(tr(m.nome))}</span><span class="det">${esc(tr(m.serve))}</span></span></button>`).join('')}</div>
+    <p class="pequeno">${esc(t('meditate_safe'))}</p>
+  </section>`;
+}
+function viewMedita() {
+  const m = Medita.de(S.medId);
+  if (!m) { S.tela = 'meditar'; return viewMeditar(); }
+  const k = Medita.chave(m.id), p = prefs(), min = Medita.minutos(m.id);
+  return `<section class="tela">${topo(tr(m.nome))}
+    <p class="sub">${esc(tr(m.serve))}</p>
+    <div class="secao"><h2>${esc(t('duration'))}</h2>${chips('medMin', String(min), m.duracoes.map(n => [String(n), t('min_x', { n })]), `data-m="${m.id}"`)}</div>
+    <div class="pilha">${botao('medComecar', t('start'), 'forte', `data-v="${m.id}"`)}${botao('medPorque', t('what_research_says'), 'discreto', `data-v="${m.id}"`)}</div>
+    ${cartaoDia(k)}
+    <div class="secao"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('meditate_sound_det'))}</p>${camadasSecao(k)}</div>
+    <div class="secao"><h2>${esc(t('voice'))}</h2>${chips('ajVoz', String(p.voz.meditar !== false), [['true', t('voice_on')], ['false', t('text_only')]], 'data-m="meditar"')}</div>
+  </section>`;
+}
 
 /* ----- paz ----- */
 function viewPaz() {
@@ -535,7 +562,7 @@ function folhaSons(modo, atual) {
 }
 
 /* ----- as camadas de uma parte: até 5 sons, cada um no seu volume, valendo só ali ----- */
-const nomeSecao = m => m === 'treino' ? t('workout') : m === 'estudo' ? t('study') : m === 'respirar' ? t('breathe') : m === 'pico' ? t('pico_sound') : nomeModo(m);
+const nomeSecao = m => Medita.daChave(m) ? tr(Medita.daChave(m).nome) : m === 'treino' ? t('workout') : m === 'estudo' ? t('study') : m === 'respirar' ? t('breathe') : m === 'pico' ? t('pico_sound') : nomeModo(m);
 /* onde a camada fica em relação às outras, como o recomendado pede */
 function motivoNivel(plano, c, i) {
   if (c.v.startsWith('midia/musicas/')) return t('layer_main_music');
@@ -945,6 +972,7 @@ const ICONES = {
   mix: '<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/>',
   lapis: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',
   paz: '<path d="M5 19c0-8.2 5-13.2 14-14-0.8 9-5.8 14-14 14z"/><path d="M5 19l7.5-7.5"/>',
+  meditar: '<path d="M12 17.8c-2.3-1.6-3.4-3.9-3.2-6.9 1.9 1 3 2.6 3.2 4.6.2-2 1.3-3.6 3.2-4.6.2 3-.9 5.3-3.2 6.9z"/><path d="M11.9 17.6c-2.6.4-5.4-.5-7.4-2.6 2-.7 4.2-.4 6 .9"/><path d="M12.1 17.6c2.6.4 5.4-.5 7.4-2.6-2-.7-4.2-.4-6 .9"/><path d="M6 20.2h12" opacity=".55"/>',
   musica: '<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/>',
   cochilo: '<circle cx="12" cy="13" r="7"/><path d="M12 9.6V13l2.4 1.8"/><path d="M4.6 6.2l2.3-1.8M19.4 6.2l-2.3-1.8"/>',
   noite: '<path d="M19.2 14.6A7.6 7.6 0 1 1 9.4 4.8a6.1 6.1 0 0 0 9.8 9.8z"/>',
