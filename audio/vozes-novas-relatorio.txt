@@ -1,6 +1,58 @@
-guardou pt-feminina-V19-t1.mp3 (37 KB)
-guardou pt-masculina-V19-t1.mp3 (37 KB)
-  pt/feminina: 1 frases cortadas pelas pausas (ganho +4.2 dB)
-pt/feminina V19: 1 de 1 frases
-  pt/masculina: 1 frases cortadas pelas pausas (ganho +5.4 dB)
-pt/masculina V19: 1 de 1 frases
+guardou pt-feminina-MD0-t1.mp3 (672 KB)
+guardou pt-feminina-MD0-t2.mp3 (645 KB)
+guardou pt-feminina-MD1-t1.mp3 (1140 KB)
+guardou pt-feminina-MD1-t2.mp3 (1146 KB)
+guardou pt-feminina-MD2-t1.mp3 (1149 KB)
+guardou pt-feminina-MD2-t2.mp3 (1100 KB)
+guardou pt-feminina-MD3-t1.mp3 (1117 KB)
+guardou pt-feminina-MD3-t2.mp3 (1084 KB)
+guardou pt-feminina-MD4-t1.mp3 (1285 KB)
+guardou pt-feminina-MD4-t2.mp3 (1291 KB)
+guardou pt-feminina-MD5-t1.mp3 (930 KB)
+guardou pt-feminina-MD5-t2.mp3 (1055 KB)
+guardou pt-feminina-MD6-t1.mp3 (982 KB)
+guardou pt-feminina-MD6-t2.mp3 (1021 KB)
+guardou en-feminina-MD0-t1.mp3 (627 KB)
+guardou en-feminina-MD0-t2.mp3 (626 KB)
+guardou en-feminina-MD1-t1.mp3 (1057 KB)
+guardou en-feminina-MD1-t2.mp3 (1150 KB)
+guardou en-feminina-MD2-t1.mp3 (1009 KB)
+guardou en-feminina-MD2-t2.mp3 (1053 KB)
+guardou en-feminina-MD3-t1.mp3 (1112 KB)
+guardou en-feminina-MD3-t2.mp3 (1062 KB)
+guardou en-feminina-MD4-t1.mp3 (1247 KB)
+guardou en-feminina-MD4-t2.mp3 (1180 KB)
+guardou en-feminina-MD5-t1.mp3 (886 KB)
+guardou en-feminina-MD5-t2.mp3 (906 KB)
+guardou en-feminina-MD6-t1.mp3 (1016 KB)
+guardou en-feminina-MD6-t2.mp3 (970 KB)
+  pt/feminina: 7 frases cortadas pelas pausas (ganho +3.4 dB)
+pt/feminina MD0: 7 de 7 frases
+  pt/feminina: pelas pausas achei [4, 12, 14, 17, 26] trechos para 11 frases; vou pelo que é falado
+  pt/feminina tomada 1: 11 frases cortadas pelo que foi dito; 1 problema(s)
+pt/feminina MD1: 11 de 11 frases
+  pt/feminina: 10 frases cortadas pelas pausas (ganho +3.4 dB)
+pt/feminina MD2: 10 de 10 frases
+  pt/feminina: 13 frases cortadas pelas pausas (ganho +4.1 dB)
+pt/feminina MD3: 13 de 13 frases
+  pt/feminina: 17 frases cortadas pelas pausas (ganho +3.9 dB)
+pt/feminina MD4: 17 de 17 frases
+  pt/feminina: pelas pausas achei [2, 7, 12, 15, 23] trechos para 11 frases; vou pelo que é falado
+  pt/feminina tomada 1: 11 frases cortadas pelo que foi dito; 1 problema(s)
+pt/feminina MD5: 11 de 11 frases
+  pt/feminina: 11 frases cortadas pelas pausas (ganho +3.6 dB)
+pt/feminina MD6: 11 de 11 frases
+  en/feminina: 7 frases cortadas pelas pausas (ganho +10.2 dB)
+en/feminina MD0: 7 de 7 frases
+  en/feminina: 11 frases cortadas pelas pausas (ganho +12.0 dB)
+en/feminina MD1: 11 de 11 frases
+  en/feminina: 10 frases cortadas pelas pausas (ganho +12.5 dB)
+en/feminina MD2: 10 de 10 frases
+  en/feminina: 14 frases cortadas pelas pausas (ganho +14.3 dB)
+en/feminina MD3: 14 de 14 frases
+  en/feminina: 17 frases cortadas pelas pausas (ganho +13.5 dB)
+en/feminina MD4: 17 de 17 frases
+  en/feminina: 11 frases cortadas pelas pausas (ganho +9.9 dB)
+en/feminina MD5: 11 de 11 frases
+  en/feminina: 11 frases cortadas pelas pausas (ganho +15.1 dB)
+en/feminina MD6: 11 de 11 frases
