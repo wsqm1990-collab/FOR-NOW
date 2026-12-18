@@ -1,22 +1,41 @@
 {
- "nota": "ElevenLabs Music (eleven_music_v2_5), 8 Dez 2026: duas faixas de 3 minutos com vozes sem letra (letra só de vogais, 'letra'), originais, no estilo de que o Walter gosta: uma voz nórdica etérea e vozes celtas em camadas. Os links valem algumas horas; tools/musica-nova.py as baixa e trata como as outras músicas do app. 'anteriores' guarda os pedidos já feitos (sem link, que já venceu).",
+ "nota": "ElevenLabs Music (eleven_music_v2_5), 18 Dez 2026: duas faixas instrumentais de 3 minutos de jazz ambiente, sem bateria, no estilo de 'Onde a Luz Fica' (M14). Vão com a página (\"destino\": \"web\"): chegam pela atualização automática, sem APK novo. Os links valem algumas horas; tools/musica-nova.py as baixa e trata como as outras músicas do app. 'anteriores' guarda os pedidos já feitos (sem link, que já venceu).",
+ "destino": "web",
  "faixas": [
+  {
+   "id": "M15",
+   "nome": "Jazz ambiente: piano de feltro da madrugada",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/sI7aXx7FayJAODvjPlpO/q5Y3gh0Fktj9WM5fNTPK/content.mp3?Expires=1797573600&KeyName=assets-cdn-key-1&Signature=o7QaUl8DlC0riH5cqkkN9RMuinQ=",
+   "prompt": "Instrumental ambient jazz in A minor, slow and beatless with no drums: warm felt piano playing gentle minor-seventh chords, a soft upright bass moving very slowly, and a hazy warm pad underneath. Dark and mellow, with soft rolled-off highs and steady, even volume; intimate late-night calm with long, unhurried notes. It stays calm the whole way and fades out slowly at the end."
+  },
+  {
+   "id": "M16",
+   "nome": "Jazz ambiente: Rhodes e flugelhorn",
+   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/KpY2Jf3K2L0gt1mnmMbZ/IAiV98mjieYOlH5NCrKF/content.mp3?Expires=1797573600&KeyName=assets-cdn-key-1&Signature=Q1A8kpHfuhlUWmZar0mlj9YI-8Q=",
+   "prompt": "Instrumental ambient jazz in G minor, slow and beatless with no drums: a soft Rhodes electric piano with a warm, gentle tremolo, a distant, breathy low flugelhorn playing a few long, tender phrases, a soft upright bass and a warm analog pad. Dark, smoky and mellow, with rolled-off highs and steady, even volume; calm and unhurried all the way through, fading out slowly at the end."
+  }
+ ],
+ "anteriores": [
   {
    "id": "M12",
    "nome": "Acalanto nórdico (voz etérea sem letra, no estilo que o Walter gosta)",
-   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/Wiio2Vrh7Rt6xznbIx8X/oz0IdVoJomIvi1Hkh6zq/content.mp3?Expires=1796756400&KeyName=assets-cdn-key-1&Signature=IboUIKdA-nUEIqlzp85zuLDIUUQ=",
    "prompt": "Ethereal Nordic folk-pop lullaby, very slow and dreamy, around 60 BPM: a soft, breathy female voice singing wordless melodies with gentle airy harmonies, over warm analog synth pads, sparse felt piano and a distant, soft frame-drum heartbeat, with shimmering glassy textures and long reverb. Intimate and haunting but calm, swelling slowly and settling back, no sudden changes, fading out gently at the end.",
-   "letra": "[Intro]\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Verse]\nMm... mm...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Outro]\nOoh..."
+   "letra": "[Intro]\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Verse]\nMm... mm...\nOoh... aah...\n\n[Chorus]\nAah... aah... ooh...\nAah...\n\n[Outro]\nOoh...",
+   "feita": "2026-12-08"
   },
   {
    "id": "M13",
    "nome": "Vozes celtas (celta new age, vozes em camadas sem letra)",
-   "url": "https://elevenlabsusercontent.com/database/workspace/a7364951c4f7414abc4cb03acba02293/content_generation/cI9OtdLN7TOf0gbvq19s/qzXRAJHwX6UJLEP6wljo/content.mp3?Expires=1796756400&KeyName=assets-cdn-key-1&Signature=1eIUEAlG7wt-klznwJ4e-rKzCV4=",
    "prompt": "Celtic new-age ambient, slow and serene, around 60 BPM: lush, many-layered female voices singing wordless harmonies in long overlapping waves, drenched in cathedral-like reverb, over warm synth pads, soft pizzicato strings and a gentle Celtic harp. No drums. Floating and peaceful, changing very gradually, fading out softly at the end.",
-   "letra": "[Intro]\nAah...\n\n[Verse]\nAah... aah...\nOoh... ooh...\nAah... ooh...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Outro]\nAah..."
-  }
- ],
- "anteriores": [
+   "letra": "[Intro]\nAah...\n\n[Verse]\nAah... aah...\nOoh... ooh...\nAah... ooh...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Verse]\nOoh... ooh...\nAah... aah...\n\n[Chorus]\nAah... aah... aah...\nOoh...\n\n[Outro]\nAah...",
+   "feita": "2026-12-08"
+  },
+  {
+   "id": "M14",
+   "nome": "Onde a Luz Fica (jazz ambiente instrumental)",
+   "feita": "2026-12-18",
+   "origem": "feita pelo Walter numa IA e mandada por ele para o app; tratada aqui com tools/musica-nova.py (\"arquivo\"), sem link"
+  },
   {
    "id": "T03",
    "nome": "Treino: rave ácida 136 BPM",
