@@ -1,0 +1,134 @@
+--------- beginning of main
+12-18 03:48:08.055  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:08.057  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044182, pluginId: ForNow, methodName: guiaUpdate
+12-18 03:48:08.057  4440  4440 V Capacitor: callback: 107044182, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxsg6zv86ohor","som":"midia\/musicas\/R08.ogg","camadas":[{"sons":["midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/M13.ogg","musicas\/M15","midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg"],"vol":1},{"sons":["midia\/sons\/N06.ogg"],"vol":0.45},{"sons":["tom:528:528:0.03842:0"],"vol":0.3}]}
+12-18 03:48:08.058  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:08.058  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044183, pluginId: SystemBars, methodName: setStyle
+12-18 03:48:08.059  4440  4440 V Capacitor: callback: 107044183, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:48:08.060  4440  4440 I ForNow  : mix 3 camadas
+12-18 03:48:08.064  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:08.065  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:08.096  4440  4471 D EGL_emulation: app_time_stats: avg=662.68ms min=499.52ms max=825.84ms count=2
+12-18 03:48:08.253  4440  6500 I ForNow  : som tom:528:528:0.03842:0 (1/1)
+12-18 03:48:08.265  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:48:08.265  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:48:08.287   836   914 D EGL_emulation: app_time_stats: avg=1444.59ms min=49.36ms max=4083.52ms count=3
+12-18 03:48:08.499   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:08.501   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:09.099  4440  5954 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-18 03:48:09.114  4440  6504 D BufferPoolAccessor2.0: bufferpool2 0x793eafb8c8d8 : 5(28800 size) total buffers - 4(23040 size) used buffers - 275/280 (recycle/alloc) - 6/551 (fetch/transfer)
+12-18 03:48:09.114   468  6505 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2eee18 : 4(368640 size) total buffers - 1(92160 size) used buffers - 269/273 (recycle/alloc) - 4/272 (fetch/transfer)
+12-18 03:48:09.795   468   834 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+--------- beginning of system
+12-18 03:48:10.427   516   601 D OomAdjuster: Not killing cached processes
+12-18 03:48:10.791  4440  6502 D BufferPoolAccessor2.0: bufferpool2 0x793eafb8e6e8 : 5(28800 size) total buffers - 4(23040 size) used buffers - 534/540 (recycle/alloc) - 12/1071 (fetch/transfer)
+12-18 03:48:10.791   468  6503 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2fa4c8 : 1(92160 size) total buffers - 1(92160 size) used buffers - 529/533 (recycle/alloc) - 5/532 (fetch/transfer)
+12-18 03:48:11.087  4440  4471 D EGL_emulation: app_time_stats: avg=2991.18ms min=2991.18ms max=2991.18ms count=1
+12-18 03:48:11.369  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:11.370  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044184, pluginId: ForNow, methodName: guiaUpdate
+12-18 03:48:11.370  4440  4440 V Capacitor: callback: 107044184, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxsg6zv86ohor","pausadoEm":1797565691366}
+12-18 03:48:11.370  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:11.371  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044185, pluginId: SystemBars, methodName: setStyle
+12-18 03:48:11.372  4440  4440 V Capacitor: callback: 107044185, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:48:11.374  1019  1019 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PAUSED(2), position=10962, buffered position=0, speed=0.0, updated=244695, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:11.374  1019  1019 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-18 03:48:11.374  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:48:11.374  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=10962, buffered position=0, speed=0.0, updated=244695, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:11.374  1019  1019 D AvrcpTargetJni: sendMediaUpdateNative
+12-18 03:48:11.374  1019  1019 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-18 03:48:11.375  1019  1019 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PAUSED(2), position=10962, buffered position=0, speed=0.0, updated=244695, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:11.375  1019  1019 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-18 03:48:11.375  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:48:11.375  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=10962, buffered position=0, speed=0.0, updated=244695, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:11.376  1019  1019 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+12-18 03:48:11.376  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:11.376  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:11.376  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:11.376  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:11.377  1019  1019 D MediaControlGattService: updateMediaStateChar
+12-18 03:48:11.377  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:11.378  1019  1019 D MediaControlGattService: updateMediaStateChar setting to state= 2
+12-18 03:48:11.379  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:11.379  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:11.379  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:11.379  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:11.379  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:11.382  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:11.516   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:48:11.516   395   502 D audioserver: -129
+12-18 03:48:11.581  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:48:11.581  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:48:11.587   836   914 D EGL_emulation: app_time_stats: avg=1099.80ms min=50.05ms max=3049.46ms count=3
+12-18 03:48:11.799   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:11.801   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:12.059   516   545 D ActivityManager: sync unfroze 5602 com.google.android.gms.ui for 3
+12-18 03:48:12.877  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:12.878  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044186, pluginId: ForNow, methodName: guiaUpdate
+12-18 03:48:12.878  4440  4440 V Capacitor: callback: 107044186, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxsg6zv86ohor","pausa":1509,"pausadoEm":0,"refalar":true}
+12-18 03:48:12.880  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:12.880  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044187, pluginId: SystemBars, methodName: setStyle
+12-18 03:48:12.880  4440  4440 V Capacitor: callback: 107044187, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:48:12.882   516  2624 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4440 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@8daa489com.wsqm1990.fornow.GuiaService@4c55390 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-18 03:48:12.883   395   410 D audioserver: FGS Logger Transaction failed
+12-18 03:48:12.883   395   410 D audioserver: -129
+12-18 03:48:12.883   516   940 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-18 03:48:12.888  1019  1019 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PLAYING(3), position=10970, buffered position=0, speed=1.0, updated=246205, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:12.889  1019  1019 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-18 03:48:12.889  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:12.889  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:48:12.889  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=10975, buffered position=0, speed=1.0, updated=246210, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:12.889  1019  1019 D AvrcpTargetJni: sendMediaUpdateNative
+12-18 03:48:12.889  1019  1019 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-18 03:48:12.891  1019  1019 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PLAYING(3), position=10970, buffered position=0, speed=1.0, updated=246205, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:12.892  1019  1019 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-18 03:48:12.892  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:48:12.892  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=10978, buffered position=0, speed=1.0, updated=246213, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:48:12.892  1019  1019 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-18 03:48:12.892  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:12.892  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:12.892  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:48:12.892  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+12-18 03:48:12.893  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-18 03:48:12.893  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-18 03:48:12.893  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:12.893  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:48:12.894  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:48:12.894  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-18 03:48:12.894  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:12.894  1019  1019 D MediaControlGattService: updateMediaStateChar
+12-18 03:48:12.894  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:12.894  1019  1019 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-18 03:48:12.896  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:48:12.896  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:12.896  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:12.896  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:48:12.906  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:48:12.922  4440  4471 D EGL_emulation: app_time_stats: avg=917.32ms min=320.92ms max=1513.72ms count=2
+12-18 03:48:13.092  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:48:13.092  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:48:13.104   836   914 D EGL_emulation: app_time_stats: avg=505.53ms min=50.05ms max=1266.27ms count=3
+12-18 03:48:13.316   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:13.319   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:48:14.245   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 03:48:14.250   836   914 D EGL_emulation: app_time_stats: avg=382.07ms min=50.39ms max=896.19ms count=3
+12-18 03:48:14.577  4440  6504 D BufferPoolAccessor2.0: bufferpool2 0x793eafb8c8d8 : 5(28800 size) total buffers - 4(23040 size) used buffers - 472/477 (recycle/alloc) - 9/945 (fetch/transfer)
+12-18 03:48:14.577   468  6505 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2eee18 : 4(368640 size) total buffers - 1(92160 size) used buffers - 466/470 (recycle/alloc) - 4/469 (fetch/transfer)
+--------- beginning of kernel
+12-18 03:48:15.593     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6526 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 03:48:15.399  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:48:15.400  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044188, pluginId: ForNow, methodName: guiaState
+12-18 03:48:15.400  4440  4440 V Capacitor: callback: 107044188, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-18 03:48:15.403  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mxsg6zv86ohor","ini":1797565680404,"pausa":1509,"pausadoEm":0,"running":true,"faixa":0,"faixas":6,"ended":false}
+12-18 03:48:15.486  6531  6531 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-18 03:48:15.486  6531  6531 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-18 03:48:15.491   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-18 03:48:15.491  6531  6532 I Gralloc4: mapper 4.x is not supported
+12-18 03:48:15.689     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

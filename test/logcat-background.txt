@@ -1,0 +1,6 @@
+--------- beginning of main
+12-18 03:45:32.143  4440  4440 I ForNow  : somlog tela desligou
+12-18 03:45:34.135  4440  4440 I ForNow  : fala result=0 lang=en-US text=Pick one object in front of you.
+12-18 03:45:39.122  4440  4440 I ForNow  : fala result=0 lang=en-US text=Notice a color or a detail on it.
+12-18 03:45:47.011  4440  4440 I ForNow  : fala result=0 lang=en-US text=Now notice a sound nearby.
+12-18 03:45:55.026  4440  4440 I ForNow  : fala result=0 lang=en-US text=You can just stay with that for a moment.

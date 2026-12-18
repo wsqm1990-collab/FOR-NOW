@@ -1,0 +1,1579 @@
+--------- beginning of main
+12-18 03:50:16.294  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:16.295  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044273, pluginId: ForNow, methodName: previaParar
+12-18 03:50:16.296  4440  4440 V Capacitor: callback: 107044273, pluginId: ForNow, methodName: previaParar, methodData: {}
+12-18 03:50:16.296  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:16.297  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044274, pluginId: ForNow, methodName: guiaStart
+12-18 03:50:16.299  4440  4440 V Capacitor: callback: 107044274, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mxsg9wpvrcjdz","ini":1797565816291,"voz":true,"som":"midia\/musicas\/T03.ogg","volume":1,"fimFade":4000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"Treino começou. Foco no movimento.","s":3594,"a":"","v":300},{"t":"Fim do treino. Muito bem.","s":6,"a":"","v":300}],"sons":["midia\/musicas\/T03.ogg","midia\/musicas\/T04.ogg","midia\/musicas\/T05.ogg","midia\/musicas\/T01.ogg"],"volSom":0.6,"motor":"app","junto":false}
+12-18 03:50:16.299  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:16.300  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044275, pluginId: SystemBars, methodName: setStyle
+12-18 03:50:16.301  4440  4440 V Capacitor: callback: 107044275, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+--------- beginning of system
+12-18 03:50:16.303   516  1744 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER,reasonCode:MEDIA_SESSION_CALLBACK,duration:10000,callingUid:1000>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-18 03:50:16.313   516  1744 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4440 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@2a6078com.wsqm1990.fornow.GuiaService@a75dddb callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-18 03:50:16.313   516  1744 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-18 03:50:16.316   516  1744 I MediaSessionStack: addSession to bottom of stack | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-18 03:50:16.316   516  1744 D MediaSessionService: Media button session is changed to com.wsqm1990.fornow/ForNow (userId=0)
+12-18 03:50:16.316  1019  1019 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-18 03:50:16.316  1019  1019 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-18 03:50:16.317  1019  1019 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-18 03:50:16.317  1019  1019 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-18 03:50:16.318   516  2629 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-18 03:50:16.318  4440  4440 I ForNow  : somlog início (mistura no app): 4 músicas
+12-18 03:50:16.319   516  1744 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.wsqm1990.fornow reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-18 03:50:16.320  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:50:16.320  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=28, buffered position=0, speed=1.0, updated=369641, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:50:16.320  1019  1019 D AvrcpTargetJni: sendMediaUpdateNative
+12-18 03:50:16.320  1019  1019 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-18 03:50:16.320  1019  1019 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-18 03:50:16.320  1019  1019 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-18 03:50:16.320  1019  1019 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-18 03:50:16.320  1019  1019 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-18 03:50:16.320  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:50:16.321  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=29, buffered position=0, speed=1.0, updated=369642, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:50:16.321  1019  1019 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:16.321  1019  1019 W MediaControlGattService: Feature PLAYER_NAME_NOTIFY support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.322  1019  1019 D MediaControlGattService: updateMediaStateChar
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.322  1019  1019 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-18 03:50:16.322  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER_NOTIFY support: true
+12-18 03:50:16.323  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-18 03:50:16.323  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-18 03:50:16.324  1019  1019 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-18 03:50:16.325   395   410 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-18 03:50:16.325  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.325   395   410 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-18 03:50:16.325   395   410 D AF::TrackHandle: OpPlayAudio: track:95 usage:1 not muted
+12-18 03:50:16.325  1019  1019 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-18 03:50:16.327  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:16.327  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:16.327  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:16.327  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:16.327  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-18 03:50:16.328  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:16.328  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-18 03:50:16.328  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:50:16.329  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=37, buffered position=0, speed=1.0, updated=369650, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:50:16.329  1019  1019 D AvrcpTargetJni: sendMediaUpdateNative
+12-18 03:50:16.329  1019  1019 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-18 03:50:16.329  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-18 03:50:16.329  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:16.329  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-18 03:50:16.329  1019  1019 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-18 03:50:16.329  1019  1019 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=38, buffered position=0, speed=1.0, updated=369651, actions=519, custom actions=[], active item id=-1, error=null}
+12-18 03:50:16.329  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:16.330  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:16.330  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:16.331  4440  4440 I ForNow  : guia start id=mxsg9wpvrcjdz passos=2 som=midia/musicas/T03.ogg lista=4 camadas=1 voz=true total=3600000
+12-18 03:50:16.337   395   410 D audioserver: FGS Logger Transaction failed
+12-18 03:50:16.337   395   410 D audioserver: -129
+12-18 03:50:16.339  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:16.339  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:16.341  4440  4440 I ForNow  : somlog saída: alto-falante
+12-18 03:50:16.347  4440  4440 I ForNow  : somlog saída: tipo 18 sdk_gphone64_x86_64
+12-18 03:50:16.353  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:16.360  2846  4909 I GoogleTTSServiceImpl: Synthesis request for locale por-BRA and name pt-BR-language
+12-18 03:50:16.361  4440  4440 I ForNow  : fala result=0 lang=pt-BR text=Treino começou. Foco no movimento.
+12-18 03:50:16.362  2846  4909 I GoogleTTSServiceImpl: TTS dispatch: pt-br-x-afs-lstm-embedded
+12-18 03:50:16.363  2846  4909 I PipelineReaderImpl: Initializing pt-br-x-afs-lstm-embedded from disk
+12-18 03:50:16.389  4440  6793 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-18 03:50:16.390  4440  6795 D CCodec  : allocate(c2.android.opus.decoder)
+12-18 03:50:16.390  4440  6795 I CCodec  : setting up 'default' as default (vendor) store
+12-18 03:50:16.391  4440  6795 I CCodec  : Created component [c2.android.opus.decoder]
+12-18 03:50:16.391  4440  6795 D CCodecConfig: read media type: audio/opus
+12-18 03:50:16.392  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-18 03:50:16.392  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-18 03:50:16.393  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-18 03:50:16.393  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-18 03:50:16.393  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-18 03:50:16.393  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-18 03:50:16.393  4440  6795 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-18 03:50:16.394  4440  6795 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-18 03:50:16.394  4440  6795 D CCodecConfig: c2 config diff is Dict {
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-18 03:50:16.394  4440  6795 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-18 03:50:16.394  4440  6795 D CCodecConfig: }
+12-18 03:50:16.395  4440  6795 D MediaCodec: flushMediametrics
+12-18 03:50:16.395  4440  6795 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-18 03:50:16.395  4440  6795 D CCodecConfig: no c2 equivalents for csd-1
+12-18 03:50:16.395  4440  6795 D CCodecConfig: no c2 equivalents for csd-2
+12-18 03:50:16.395  4440  6795 D CCodecConfig: no c2 equivalents for track-id
+12-18 03:50:16.395  4440  6795 D CCodecConfig: no c2 equivalents for durationUs
+12-18 03:50:16.396  4440  6795 D CCodecConfig: no c2 equivalents for flags
+12-18 03:50:16.396  4440  6795 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-18 03:50:16.396  4440  6795 W Codec2Client: query -- param skipped: index = 1107298332.
+12-18 03:50:16.396  4440  6795 D CCodec  : encoding statistics level = 0
+12-18 03:50:16.396  4440  6795 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t bitrate = 6000
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t channel-count = 2
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t max-input-size = 5760
+12-18 03:50:16.396  4440  6795 D CCodec  :   string mime = "audio/opus"
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t sample-rate = 48000
+12-18 03:50:16.396  4440  6795 D CCodec  : }
+12-18 03:50:16.396  4440  6795 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t channel-count = 2
+12-18 03:50:16.396  4440  6795 D CCodec  :   string mime = "audio/raw"
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t sample-rate = 48000
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t channel-mask = 3
+12-18 03:50:16.396  4440  6795 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-18 03:50:16.396  4440  6795 D CCodec  : }
+12-18 03:50:16.397  4440  6795 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-18 03:50:16.397  4440  6795 W Codec2Client: query -- param skipped: index = 1342179345.
+12-18 03:50:16.397  4440  6795 W Codec2Client: query -- param skipped: index = 2415921170.
+12-18 03:50:16.397  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] Created input block pool with allocatorID 16 => poolID 37 - OK (0)
+12-18 03:50:16.398   468  6424 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2ef758 : 0(0 size) total buffers - 0(0 size) used buffers - 276/284 (recycle/alloc) - 8/284 (fetch/transfer)
+12-18 03:50:16.398   468   468 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2f8da8 : 0(0 size) total buffers - 0(0 size) used buffers - 280/284 (recycle/alloc) - 4/284 (fetch/transfer)
+12-18 03:50:16.398   468  6424 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x78d3ad2ef758 cached: 0/0M, 0/0% in use; allocs: 284, 97% recycled; transfers: 284, 97% unfetched
+12-18 03:50:16.398   468   468 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x78d3ad2f8da8 cached: 0/0M, 0/0% in use; allocs: 284, 99% recycled; transfers: 284, 99% unfetched
+12-18 03:50:16.398   463  6222 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7c5d17667818 cached: 0/0M, 0/0% in use; allocs: 234, 97% recycled; transfers: 460, 97% unfetched
+12-18 03:50:16.398  4440  5955 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x793eafb8dda8 cached: 0/0M, 0/0% in use; allocs: 292, 97% recycled; transfers: 574, 98% unfetched
+12-18 03:50:16.398  4440  5955 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x793eafb8cb28 cached: 0/0M, 0/0% in use; allocs: 292, 98% recycled; transfers: 574, 99% unfetched
+12-18 03:50:16.399  4440  6795 I CCodecBufferChannel: [c2.android.opus.decoder#864] Created output block pool with allocatorID 16 => poolID 59 - OK
+12-18 03:50:16.399  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] Configured output block pool ids 59 => OK
+12-18 03:50:16.399   468  6796 D SimpleC2Component: Using output block pool with poolID 59 => got 59 - 0
+12-18 03:50:16.400   468  6796 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-18 03:50:16.509   516   516 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-18 03:50:16.511  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:50:16.511  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:50:16.520   836   914 D EGL_emulation: app_time_stats: avg=740.63ms min=17.89ms max=1463.37ms count=2
+12-18 03:50:16.535  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:50:16.535  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:50:16.568   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 03:50:16.570   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:16.573   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:16.595  4440  6792 I ForNow  : som midia/musicas/T03.ogg (1/4)
+12-18 03:50:16.623  2846  4909 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:903 tensor.data.raw != nullptr was not true.
+12-18 03:50:16.667  2846  4909 I ControllerWrapperImpl: Done initializing pt-br-x-afs-lstm-embedded
+12-18 03:50:16.734   395   408 D AudioFlinger: Client defaulted notificationFrames to 2048 for frameCount 4096
+12-18 03:50:16.735   395   408 D AF::TrackHandle: OpPlayAudio: track:96 usage:1 not muted
+12-18 03:50:16.738   395   408 D audioserver: FGS Logger Transaction failed
+12-18 03:50:16.739   395   408 D audioserver: -129
+12-18 03:50:16.768   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:16.769   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:16.857   468   834 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2fa718 : 0(0 size) total buffers - 0(0 size) used buffers - 173/177 (recycle/alloc) - 4/177 (fetch/transfer)
+12-18 03:50:16.857   468   834 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+--------- beginning of kernel
+12-18 03:50:17.194     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 03:50:17.117  4440  5954 D BufferPoolAccessor2.0: bufferpool2 0x793eafb8eb88 : 0(0 size) total buffers - 0(0 size) used buffers - 180/185 (recycle/alloc) - 5/360 (fetch/transfer)
+12-18 03:50:17.117  4440  5954 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-18 03:50:18.927  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:18.929  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044276, pluginId: ForNow, methodName: ouvintes
+12-18 03:50:18.929  4440  4440 V Capacitor: callback: 107044276, pluginId: ForNow, methodName: ouvintes, methodData: {}
+12-18 03:50:18.932  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: {"guia":true,"alarme":true,"launch":true}
+12-18 03:50:19.307  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:19.308  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044277, pluginId: ForNow, methodName: guiaUpdate
+12-18 03:50:19.308  4440  4440 V Capacitor: callback: 107044277, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxsg9wpvrcjdz","aviso":{"em":1797565827305,"texto":"Próxima série.","antesEm":0,"antes":"Dez segundos."}}
+12-18 03:50:19.309  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:19.310  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044278, pluginId: SystemBars, methodName: setStyle
+12-18 03:50:19.310  4440  4440 V Capacitor: callback: 107044278, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:50:19.310  4440  4440 I ForNow  : aviso em 7 s
+12-18 03:50:19.315  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:19.316  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:19.346  4440  4471 D EGL_emulation: app_time_stats: avg=1595.75ms min=205.96ms max=2985.54ms count=2
+12-18 03:50:19.515  1647  2052 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-18 03:50:19.515  1647  2052 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 03:50:19.537   836   914 D EGL_emulation: app_time_stats: avg=502.89ms min=14.25ms max=2733.21ms count=6
+12-18 03:50:19.718  5361  6801 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 03:50:19.719  5361  6801 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 03:50:19.719  5361  6801 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 03:50:19.719  5361  6801 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 03:50:19.720  5361  6801 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 03:50:19.720  5361  6801 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 03:50:19.720  5361  6801 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 03:50:19.721  5361  6801 I NamespaceManager: Package rkpd name not found! Using module version.
+12-18 03:50:19.721  5361  6801 I NamespaceManager: Package android.companion name not found! Using module version.
+12-18 03:50:19.721  5361  6801 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-18 03:50:19.721  5361  6801 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-18 03:50:19.722  5361  6801 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-18 03:50:19.723  5361  6801 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-18 03:50:19.723  5361  6801 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-18 03:50:19.723  5361  6801 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-18 03:50:19.724  5361  6801 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-18 03:50:19.750   516  1846 D ActivityManager: sync unfroze 1482 android.process.acore for 7
+12-18 03:50:19.751   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:19.753   836   911 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-18 03:50:19.755   516   601 D ActivityManager: sync unfroze 2751 com.google.android.dialer for 6
+12-18 03:50:19.763   516   601 W ProcessStats: Tracking association SourceState{e68a01c com.google.android.gms/10132 ImpBg #12323} whose proc state 6 is better than process ProcessState{45eb189 android.process.acore/10086 pkg=com.android.providers.contacts (sub)} proc state 8 (15 skipped)
+12-18 03:50:19.766  1747  1747 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-18 03:50:19.776  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.776  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.777  1747  6807 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 03:50:19.777  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.777  1747  2779 I A       : Merging legacy hotword config map with new proto.
+12-18 03:50:19.777  1747  2779 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 03:50:19.777  1747  2779 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 03:50:19.777  1747  2779 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 03:50:19.777  1747  2779 I A       : Skipping. Expected model: 2 Found: 1
+12-18 03:50:19.777  1747  2779 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 03:50:19.777  1747  2762 I A       : [Upload] Connected
+12-18 03:50:19.778  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.778  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.778  1747  2779 I A       : Using proto config with mendel
+12-18 03:50:19.779  1747  2779 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 03:50:19.780  1747  2997 W LocationOracle: getBestLocation(): no location is available
+12-18 03:50:19.786  1747  2341 W LocationOracle: No location returned by GMS core getLastLocation()
+12-18 03:50:19.787  1747  1747 E A       : onError
+12-18 03:50:19.787  1747  1747 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 03:50:19.787  1747  1747 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 03:50:19.787  1747  1747 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 03:50:19.787  1747  1747 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 03:50:19.787  1747  1747 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 03:50:19.787  1747  1747 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 03:50:19.787  1747  1747 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-18 03:50:19.787  1747  1747 E A       : 	... 15 more
+12-18 03:50:19.787  1747  1747 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-18 03:50:19.787  1747  1747 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-18 03:50:19.787  1747  1747 E A       : 	... 12 more
+12-18 03:50:19.787  1747  2762 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 03:50:19.788  1747  2352 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 03:50:19.788  1747  2998 I A       : [Upload] Connected
+12-18 03:50:19.797  1747  1747 W A       : Failed to sync device settings.
+12-18 03:50:19.797  1747  1747 I A       : Retrying to sync device settings.
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: Exception in upload method
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.b(PG:1)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.o.read(PG:2)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at org.chromium.net.impl.r.run(PG:5)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.al.run(Unknown Source:2)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 03:50:19.805  1747  2396 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 03:50:19.806  1747  2393 W A       : Failed to get connectivityLock in 4000 ms
+12-18 03:50:19.806  1747  2393 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 03:50:19.812  2751  2751 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-18 03:50:19.813   516  1846 W JobScheduler: Job didn't exist in JobStore: f92b982 #u0a131/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 03:50:19.815  2751  2751 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-18 03:50:19.828  2751  2751 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-18 03:50:19.830  2751  2961 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ec48558f-79e6-44d3-ba6f-03e70614421b, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-18 03:50:19.836  5461  6803 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-18 03:50:19.848   516   614 I RescueParty: Starting to observe: [com.google.android.ext.services, com.google.android.providers.media.module, android], updated namespace: storage_native_boot
+12-18 03:50:19.849   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:19.852   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.ext.services, com.google.android.providers.media.module, android]
+12-18 03:50:19.852   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:19.852   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:19.855  1669  1900 I MediaProvider: Changed PhotoPickerGetContentActivity component state to STATE_ENABLED ( 1 )
+12-18 03:50:19.855  1669  1900 I MediaProvider: Changed PhotoPickerUserSelectActivity component state to STATE_ENABLED ( 1 )
+12-18 03:50:19.856  1669  1900 I TranscodeHelper: Empty transcode compat stale
+12-18 03:50:19.857   516   614 I RescueParty: Starting to observe: [android], updated namespace: surface_flinger_native_boot
+12-18 03:50:19.858  1669  1900 I TranscodeHelper: Parsed 0 packages from resource
+12-18 03:50:19.858  1669  1900 I TranscodeHelper: Parsed 8 packages from device config
+12-18 03:50:19.858   468   834 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2f7438 : 0(0 size) total buffers - 0(0 size) used buffers - 161/163 (recycle/alloc) - 2/163 (fetch/transfer)
+12-18 03:50:19.858   468   834 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-18 03:50:19.859  1669  1900 I MediaApplication: PhotoPickerSettingsActivity is now disabled.
+12-18 03:50:19.861  5361  5921 V NFC     : this device does not have NFC support
+12-18 03:50:19.861  5361  5921 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-18 03:50:19.861  5361  5921 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:19.861  5361  5921 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 03:50:19.872   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:19.872   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:19.872   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:19.872   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:19.872   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:19.872   516   614 I RescueParty: Starting to observe: [android], updated namespace: activity_manager_native_boot
+12-18 03:50:19.879  5461  6803 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-18 03:50:19.880   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:19.880   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:19.880   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:19.880   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:19.880   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:19.881  5361  6460 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 373 [CONTEXT service_id=218 ]
+12-18 03:50:19.887   516   582 E SettingsToPropertiesMapper: key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+12-18 03:50:19.891  5361  6110 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:4 exec_start_elapsed_seconds: 373 [CONTEXT service_id=218 ]
+12-18 03:50:19.893  5461  6803 I GmsDebugLogger: [73] 1801
+12-18 03:50:19.896   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.896   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:19.898  5461  6803 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-18 03:50:19.898  5461  6803 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-18 03:50:19.899   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:19.899  2751  2981 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-18 03:50:19.899  2751  2981 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-18 03:50:19.902   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.902   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:19.902   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:19.904  5461  6803 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-18 03:50:19.904  5461  6803 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-18 03:50:19.904  5461  6802 W Vision  : Request for optional module download of ocr failed. Request again.
+12-18 03:50:19.905  5461  6802 W Vision  : Would have logged:
+12-18 03:50:19.905  5461  6802 W Vision  : # dsae@37884fe7
+12-18 03:50:19.905  5461  6802 I Vision  : Schedule retrying download ocr at 373226 with backoff 160 seconds
+12-18 03:50:19.906   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:19.906   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:19.906   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.906   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:19.907   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:19.907   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:19.907   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:19.907   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:19.907   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:19.907  5361  6460 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 73 uptime_millis: 73 exec_start_elapsed_seconds: 373 [CONTEXT service_id=218 ]
+12-18 03:50:19.907   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:19.912  2751  2957 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=6133a9bf-5fd1-42c9-a5cd-10233be183da, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-18 03:50:19.918   516   614 I RescueParty: Starting to observe: [android], updated namespace: runtime_native_boot
+12-18 03:50:19.918   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:19.918   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:19.918   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:19.918   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:19.918   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:19.921  5361  6801 I bwir    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-18 03:50:19.927  5361  6801 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 03:50:19.927  5361  6801 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 03:50:19.927  5361  6801 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 03:50:19.927  5361  6801 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 03:50:19.928  5361  6801 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 03:50:19.928  5361  6801 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 03:50:19.928  5361  6801 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 03:50:19.928  5361  6801 I NamespaceManager: Package rkpd name not found! Using module version.
+12-18 03:50:19.929  5361  6801 I NamespaceManager: Package android.companion name not found! Using module version.
+12-18 03:50:19.929  5361  6801 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-18 03:50:19.929  5361  6801 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-18 03:50:19.929  5361  6801 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-18 03:50:19.929  5361  6801 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-18 03:50:19.930  5361  6801 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-18 03:50:19.931  5361  6801 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-18 03:50:19.931  5361  6801 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-18 03:50:19.931  5361  6801 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-18 03:50:19.950   516  2435 D ActivityManager: sync unfroze 3247 com.google.android.gms.unstable for 6
+12-18 03:50:19.956   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.957   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:19.958   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:19.969   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:19.969   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:19.969   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.969   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:19.972   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:19.972   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:19.972   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:19.973   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:19.973   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:19.974   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:19.986  3247  3639 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-18 03:50:19.997   516   614 I RescueParty: Starting to observe: [android], updated namespace: accessibility
+12-18 03:50:19.997   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:19.997   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:19.998   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:19.998   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:19.998   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:19.999   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:19.999   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.000   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.000   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.000   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.000   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.001   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.001   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.001   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.001   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.001   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.001   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.002   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.004   516   614 I RescueParty: Starting to observe: [android], updated namespace: netd_native
+12-18 03:50:20.004   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.004   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.004   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.004   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.004   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.007   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.007   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.008   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.012  3247  6817 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-18 03:50:20.012  3247  6817 W libc    : Access denied finding property "service.adb.tls.port"
+12-18 03:50:20.013   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.013   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.013   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.013   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.006  3247  3247 W binder:3247_C: type=1400 audit(0.0:53): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 03:50:20.018   516   614 I RescueParty: Starting to observe: [android], updated namespace: clipboard
+12-18 03:50:20.018   516   614 I RescueParty: Starting to observe: [android], updated namespace: nearby
+12-18 03:50:20.018   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.018   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.018   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.018   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.018   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.018   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.018   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.018   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.018   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.018   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.018   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.018   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.018   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.019   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.019   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.010  3247  3247 W binder:3247_C: type=1400 audit(0.0:54): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 03:50:20.021   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.022   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.022   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.024   334  6821 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10132 0}
+12-18 03:50:20.025   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.025   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.025   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.025   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.025   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.025   516  2629 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.025   516  2629 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.025   516  2629 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.026  2846  4911 D AudioTrack: stop(56): called with 78120 frames delivered
+12-18 03:50:20.027   516  2629 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.027   516  2629 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.027   516  2629 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.029  3247  6817 D TrafficStats: tagSocket(100) with statsTag=0x1809, statsUid=-1
+12-18 03:50:20.039  5361  5853 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-18 03:50:20.041   334  6822 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10132 0}
+12-18 03:50:20.042   334  6823 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 03:50:20.042   334  6824 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 03:50:20.043   516   614 I RescueParty: Starting to observe: [android, com.google.android.networkstack], updated namespace: connectivity
+12-18 03:50:20.043   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.043   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.networkstack]
+12-18 03:50:20.043   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.043   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.043   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.045   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.045   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.047   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.049   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.050   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.050   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.050   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.051   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.051   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.051   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.051   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.051   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.052   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.055   516   614 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
+12-18 03:50:20.056   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.056   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
+12-18 03:50:20.056   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.056   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.056   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.056   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.056   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.058   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.059   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.059   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.059   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.059   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.059   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.059   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.059   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.059   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.059   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.059   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.060   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.060   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.060   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.062   334  6823 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-18 03:50:20.062   334  6823 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 03:50:20.083   516   614 I RescueParty: Starting to observe: [android], updated namespace: wifi
+12-18 03:50:20.084   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.084   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.084   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.084   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.084   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.086   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.086   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.088   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.088   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.088   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.089   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.089   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.089   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.089   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.089   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.089   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.089   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.089   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.096   516   614 I RescueParty: Starting to observe: [android], updated namespace: edgetpu_native
+12-18 03:50:20.096   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.096   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.096   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.097   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.097   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.099   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.099   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.100   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.100   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.100   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.100   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.100   516   614 I RescueParty: Starting to observe: [android], updated namespace: appsearch
+12-18 03:50:20.101   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.101   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.101   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.101   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.101   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.103   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.103   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.103   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.103   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.103   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.103   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.103   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.104   516  2629 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.104   516  2629 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.104   516  2629 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.104   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.105   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.105   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.116   516   614 I RescueParty: Starting to observe: [com.google.android.apps.nexuslauncher, com.android.settings, com.android.systemui], updated namespace: interaction_jank_monitor
+12-18 03:50:20.116   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.116   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.apps.nexuslauncher, com.android.settings, com.android.systemui]
+12-18 03:50:20.116   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.116   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.116   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.118  4440  5954 D BufferPoolAccessor2.0: bufferpool2 0x793eafb71618 : 0(0 size) total buffers - 0(0 size) used buffers - 166/171 (recycle/alloc) - 6/332 (fetch/transfer)
+12-18 03:50:20.118  4440  5954 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-18 03:50:20.119   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.119   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.120   516   614 I RescueParty: Starting to observe: [android], updated namespace: wearable_sensing
+12-18 03:50:20.120   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.120   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.121   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.121   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.122   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.123   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.123   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.124   516   614 I RescueParty: Starting to observe: [android], updated namespace: runtime_native
+12-18 03:50:20.124   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.124   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.124   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.125   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.126   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.126   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.126   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.127   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.127   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.127   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.127   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.127   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.127   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.127   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.128   516  2629 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.128   516  2629 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.128   516  2629 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.128   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.128   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.128   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.130   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.130   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.132   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:20.132   395   502 D audioserver: -129
+12-18 03:50:20.132   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.135   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.135   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.136   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.136   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.138   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.138   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.138   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.139   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.139   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.139   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.154   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:20.154   395   502 D audioserver: -129
+12-18 03:50:20.162   516   614 I RescueParty: Starting to observe: [android], updated namespace: adservices
+12-18 03:50:20.163   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.163   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.163   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.163   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.163   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.164   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.164   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.165   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.165   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.165   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.167   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.167   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.169   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.169   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.169   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.169   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.169   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.170   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.170   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.171   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.179   516   614 I RescueParty: Starting to observe: [android], updated namespace: tare
+12-18 03:50:20.180   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.180   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.181   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.181   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.181   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.181   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.181   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.182   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.185   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.185   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.185   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.186   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.186   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.186   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.186   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.186   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.186   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.186   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.187   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.187   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.187   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.199   516   614 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-18 03:50:20.199   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.199   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.199   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.199   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.199   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.202   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.202   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.205   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.206   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.206   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.206   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.207   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.207   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.207   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.207   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.402     0     0 I init    : processing action (persist.device_config.lmkd_native.thrashing_limit_critical=*) from (/system/etc/init/lmkd.rc:44)
+12-18 03:50:20.404     0     0 I init    : processing action (lmkd.reinit=1) from (/system/etc/init/lmkd.rc:10)
+12-18 03:50:20.405     0     0 I init    : starting service 'exec 24 (/system/bin/lmkd --reinit)'...
+12-18 03:50:20.208   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.208   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.208   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.225   516   614 I RescueParty: Starting to observe: [android], updated namespace: display_manager
+12-18 03:50:20.226   516   562 W BrightnessThrottler: DeviceConfig ThermalBrightnessThrottlingData is null
+12-18 03:50:20.422     0     0 I init    : ... started service 'exec 24 (/system/bin/lmkd --reinit)' has pid 6829
+12-18 03:50:20.226   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.227   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.227   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.227   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.227   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.229   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.229   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.229   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.229   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.230   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.231   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.231   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.235   132   132 I lowmemorykiller: lmkd data connection established
+12-18 03:50:20.236   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.236   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.236   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.236   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.236   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.236   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.236   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.237   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.242   516   614 I RescueParty: Starting to observe: [android, com.android.settings], updated namespace: activity_manager
+12-18 03:50:20.243   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.243   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.settings]
+12-18 03:50:20.244   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.244   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.244   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.244   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.244   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.245   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.246   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.246   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.246   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.247   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.247   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.247   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.247   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.247   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.247   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.247   516  2435 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.247   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.248   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.248   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.252   516   516 I AutofillManagerService: Ignoring change on package_deny_list_for_unimportant_view
+12-18 03:50:20.253   516   536 D AutofillUI: destroySaveUiUiThread(): already destroyed
+12-18 03:50:20.254   516   516 D AutofillManagerServiceImpl: Set component for user 0 as ComponentInfo{com.google.android.gms/com.google.android.gms.autofill.service.AutofillService} and info as ServiceInfo{8a1c768 com.google.android.gms.autofill.service.AutofillService}
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on trigger_fill_request_on_filtered_important_views
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on package_and_activity_allowlist_for_triggering_fill_request
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on multiline_filter_enabled
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on augmented_autofill_mode
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on autofill_dialog_hints
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on include_all_views_in_assist_structure
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on should_enable_autofill_on_all_view_types
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on autofill_save_dialog_landscape_body_height_max_percent
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on non_autofillable_ime_action_ids
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on autofill_save_dialog_portrait_body_height_max_percent
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on include_all_autofill_type_not_none_views_in_assist_structure
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on trigger_fill_request_on_unimportant_view
+12-18 03:50:20.254   516   516 I AutofillManagerService: Ignoring change on autofill_dialog_enabled
+12-18 03:50:20.254   516   516 W ServiceConnector.Impl: mayInterruptIfRunning not supported - ignoring
+12-18 03:50:20.255  1647  2661 I AiAiAutofill: Disconnected AiAiAugmentedAutofillService.
+12-18 03:50:20.257  1647  1647 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-18 03:50:20.259  1647  2661 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-18 03:50:20.267   132   132 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-18 03:50:20.267   132   132 I lowmemorykiller: Properties reinitilized
+12-18 03:50:20.267  6829  6829 I lowmemorykiller: lmkd updated properties successfully
+12-18 03:50:20.267   132   132 I lowmemorykiller: lmkd data connection dropped
+12-18 03:50:20.267   132   132 I lowmemorykiller: closing lmkd data connection
+12-18 03:50:20.467     0     0 I init    : Service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6829) exited with status 0 oneshot service took 0.059000 seconds in background
+12-18 03:50:20.469     0     0 I init    : Sending signal 9 to service 'exec 24 (/system/bin/lmkd --reinit)' (pid 6829) process group...
+12-18 03:50:20.471     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 6829 in 0ms
+12-18 03:50:20.287   516   614 I RescueParty: Starting to observe: [com.google.android.as, com.google.android.as.oss], updated namespace: device_personalization_services
+12-18 03:50:20.288   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.288   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.as, com.google.android.as.oss]
+12-18 03:50:20.288   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.288   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.288   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.291   516   614 I RescueParty: Starting to observe: [android, com.android.systemui], updated namespace: app_compat
+12-18 03:50:20.292   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.292   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.systemui]
+12-18 03:50:20.292   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.292   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.293   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.293   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.295   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.296   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.297   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.297   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.298   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.298   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.298   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.298   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.299   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.299   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.299   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.300   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.301   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.303   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.327   516   614 I RescueParty: Starting to observe: [android], updated namespace: credential_manager
+12-18 03:50:20.328   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.328   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.328   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.328   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.328   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.330   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.330   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.331   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.332   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.333   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.333   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.334   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.334   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.334   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.335   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.335   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.335   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.335   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.341   516   614 I RescueParty: Starting to observe: [android], updated namespace: remote_key_provisioning_native
+12-18 03:50:20.342   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.342   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.342   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.342   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.343   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.343   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.345   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.347   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.347   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.347   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.347   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.347   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.348   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.348   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.348   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.348   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.348   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.348   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.348   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.349   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.350   516   614 I RescueParty: Starting to observe: [android, com.android.phone], updated namespace: telephony
+12-18 03:50:20.352   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.352   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.352   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.353   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.353   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.353   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.353   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.353   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.354   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.354   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.354   516  2435 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.354   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.354   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.354   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.354   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.phone]
+12-18 03:50:20.354   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.354  1647  1684 I ogle.android.as: JIT allocated 56KB for compiled code of fjb fjd.d()
+12-18 03:50:20.354  1647  1684 I ogle.android.as: JIT allocated 52KB for stack maps of fjb fjd.d()
+12-18 03:50:20.355   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.355  1647  1684 I ogle.android.as: Compiler allocated 16MB to compile fjb fjd.d()
+12-18 03:50:20.355   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.355   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.357   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.357   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.357   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.357   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.357   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.357   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.357   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.358   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.358   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.358   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.358   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.367   516   614 I RescueParty: Starting to observe: [android], updated namespace: media_better_together
+12-18 03:50:20.367   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.367   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.368   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.368   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.368   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.368   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.368   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.369   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.369   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.369   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.369   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.369   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.371   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.371   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.371   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.371   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.371   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.371   516   614 I RescueParty: Starting to observe: [android], updated namespace: health_fitness
+12-18 03:50:20.371   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.371   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.371   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.371   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.371   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.371   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.371   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.372   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.373   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.373   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.374   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.374   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.374   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.374   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.374   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.374   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.374   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.374   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.375   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.375   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.375   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.378   516   614 I RescueParty: Starting to observe: [android], updated namespace: app_standby
+12-18 03:50:20.378   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.378   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.378   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.378   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.378   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.380   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.380   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.381   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.381   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.381   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.381   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.382   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.382   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.382   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.382   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.382   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.382   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.382   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.384   516   601 D CompatibilityChangeReporter: Compat change id reported: 262645982; UID 10132; state: ENABLED
+12-18 03:50:20.387   516   614 I RescueParty: Starting to observe: [com.google.android.apps.nexuslauncher], updated namespace: launcher
+12-18 03:50:20.388   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.388   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.apps.nexuslauncher]
+12-18 03:50:20.388   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.388   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.388   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.389  1088  1088 I ActivityThread: Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+12-18 03:50:20.389   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.389   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.391   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.391   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.391  1088  1088 D b/254119092: clearActivity
+12-18 03:50:20.391  1088  1088 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-18 03:50:20.391   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.391   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.391   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.392   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.392   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.392   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.392   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.392   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.393   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.393  1088  1088 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c98837f
+12-18 03:50:20.393   516  2442 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:cbe749d9-5084-475f-abf8-e110a5d14e3e,0 and callback=android.os.BinderProxy@ebab942
+12-18 03:50:20.394   516  2435 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:cbe749d9-5084-475f-abf8-e110a5d14e3e,0 and 0 callbacks.
+12-18 03:50:20.394   516   587 D CoreBackPreview: Window{68a2e9a u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-18 03:50:20.396   516  2442 W InputManager-JNI: Input channel object '68a2e9a com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-18 03:50:20.401   516   614 I RescueParty: Starting to observe: [android], updated namespace: configuration
+12-18 03:50:20.401   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.401   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.401   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.402   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.402   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.404   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.404   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.405   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.407   516   614 I RescueParty: Starting to observe: [android], updated namespace: companion
+12-18 03:50:20.408   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.408   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.408   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.408   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.409   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.409   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.409   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.409   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.410   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.410   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.415   516   614 I RescueParty: Starting to observe: [android], updated namespace: package_manager_service
+12-18 03:50:20.416  1088  1088 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-18 03:50:20.416  1088  1088 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-18 03:50:20.418   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.420   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.420   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.420   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.421   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.421   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.421   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.423   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.423   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.423   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.423   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.423   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.423   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.423   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.424   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.425   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.425   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.425   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.426   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.427   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.434   516   614 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-18 03:50:20.436   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.436   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-18 03:50:20.436   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.436   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.436   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.437   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.437   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.438   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.439   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.439   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.439   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.439   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.440   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.440   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.441   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.441   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.441   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.441   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.442  1088  1134 I AiAiSuggestUi: Connecting to system intelligence module.
+12-18 03:50:20.444  1088  2065 I AiAiSuggestUi: Successfully connected to system intelligence: 
+12-18 03:50:20.444   516   614 I RescueParty: Starting to observe: [android, com.google.android.as, com.android.systemui], updated namespace: systemui
+12-18 03:50:20.445   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.446   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.as, com.android.systemui]
+12-18 03:50:20.446   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.446   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.447   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.447   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.448   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.448   516  2442 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10132; state: DISABLED
+12-18 03:50:20.449   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.449   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.450   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.450   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.450   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.450   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.450   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.451   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.451   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.451   516  2435 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.451  1647  1689 I AiAiEcho: Settings changed for uri: content://settings/secure/show_qr_code_scanner_setting
+12-18 03:50:20.452  1647  1931 I AiAiEcho: Predicting[0]: 
+12-18 03:50:20.452  1647  1931 I AiAiEcho: EchoTargets: 
+12-18 03:50:20.452  1647  1931 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 03:50:20.453  1647  1931 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 03:50:20.453   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.453   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.453   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.454  1647  1931 I AiAiEcho: Predicting[0]: 
+12-18 03:50:20.454  1647  1931 I AiAiEcho: EchoTargets: 
+12-18 03:50:20.454  1647  1931 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 03:50:20.454  1647  1931 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 03:50:20.455  1647  1931 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 03:50:20.455  1647  1931 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 03:50:20.456   516   614 I RescueParty: Starting to observe: [android], updated namespace: media
+12-18 03:50:20.458   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.458   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.458   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.458   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.458   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.460  5361  6801 I bwir    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-18 03:50:20.461  1088  1088 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-18 03:50:20.462  1088  1088 D DeviceSearchAlg: search timeout = %d200
+12-18 03:50:20.463   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.463   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.463   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.464  1088  1088 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 03:50:20.464  1088  1088 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-18 03:50:20.464   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.464   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.465   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.465   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.465   516   614 I RescueParty: Starting to observe: [android], updated namespace: alarm_manager
+12-18 03:50:20.465   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.465   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.466   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.466   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 03:50:20.466   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.466   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.466   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.466   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.466   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.466   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.466   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.468  1088  1088 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-18 03:50:20.468   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.468   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.468   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.469   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.470   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.470   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.471   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.471   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.471   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.471   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.472   516  2435 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.472   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.472   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.472   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.478   516  2435 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:25dbb6dc-58b0-436b-b18f-d977bfa8db12,0
+12-18 03:50:20.478  1647  1647 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[mParcelledData.dataSize=684]] sessionId=[com.google.android.apps.nexuslauncher:25dbb6dc-58b0-436b-b18f-d977bfa8db12,0]
+12-18 03:50:20.479   516  2435 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:25dbb6dc-58b0-436b-b18f-d977bfa8db12,0 and callback=android.os.BinderProxy@1074170
+12-18 03:50:20.479  1088  1134 D SearchTargetUtil:  query= size=1
+12-18 03:50:20.480  1088  1134 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{icon_container_enabled=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,key_ipc_start=373801,hide_subtitle=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-18 03:50:20.484   516   614 I RescueParty: Starting to observe: [android, com.android.settings], updated namespace: app_hibernation
+12-18 03:50:20.484  1088  1088 I ContentCaptureHelper: Setting logging level to DEBUG
+12-18 03:50:20.484  1088  1088 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-18 03:50:20.484  1088  1088 D ContentCaptureManager: updateWindowAttributes(): window flags=-2137980672
+12-18 03:50:20.485   516   516 D AppHibernationService: App hibernation changed to enabled=true
+12-18 03:50:20.486   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.486   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.486   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.487   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.488   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.settings]
+12-18 03:50:20.488   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.488   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.489   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.489   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.490   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.490   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.490   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.490   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.490   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.491   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.491   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.491   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.493  1088  1088 D MainContentCaptureSession: Destroying session (ctx=com.google.android.apps.nexuslauncher.NexusLauncherActivity@4ae1dad, id=-449290037) with 0 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false]
+12-18 03:50:20.505   516   614 I RescueParty: Starting to observe: [android, com.android.systemui], updated namespace: window_manager
+12-18 03:50:20.505   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.506   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.systemui]
+12-18 03:50:20.506   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.506   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.507   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.507   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.507   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.507   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.507   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.507   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.507   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.507   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.508  1088  1088 D AutofillManager: view is not autofillable - activity denied for autofill
+12-18 03:50:20.509  1088  1134 I ImeTracker: com.google.android.apps.nexuslauncher:c237aec7: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-18 03:50:20.509  1088  1134 I ImeTracker: com.google.android.apps.nexuslauncher:c237aec7: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-18 03:50:20.510   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.510   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.510   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.510   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.510   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.511   516  2435 D CoreBackPreview: Window{f4b0e07 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4cac391, mPriority=0, mIsAnimationCallback=false}
+12-18 03:50:20.511   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.511   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.512   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.512  1088  1088 D TISBindHelper: TIS service connected
+12-18 03:50:20.512  1088  1088 D b/254119092: Set mActivity=com.google.android.apps.nexuslauncher.NexusLauncherActivity@4e53c2
+12-18 03:50:20.512  1088  1088 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-18 03:50:20.512  1088  1088 D MainContentCaptureSession: handleScheduleFlush(act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=1 (WAITING_FOR_SERVER), disabled=false], reason=FORCE_FLUSH): not a timeout reason because mDirectServiceInterface is not ready yet
+12-18 03:50:20.513   516  2578 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{cd8b76b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-18 03:50:20.528  1747  1747 I ImeTracker: com.google.android.googlequicksearchbox:search:9becd80e: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-18 03:50:20.528  1747  1747 I ImeTracker: com.google.android.googlequicksearchbox:search:9becd80e: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-18 03:50:20.530  1747  1747 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b15b33c
+12-18 03:50:20.530   516  2578 D CoreBackPreview: Window{2af6c68 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-18 03:50:20.530   516   587 W InputManager-JNI: Input channel object '2af6c68 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-18 03:50:20.535   516  2442 D CoreBackPreview: Window{fcbe964 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7699b93, mPriority=0, mIsAnimationCallback=false}
+12-18 03:50:20.548   516   614 I RescueParty: Starting to observe: [android, com.google.android.bluetooth], updated namespace: bluetooth
+12-18 03:50:20.548   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.549   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.bluetooth]
+12-18 03:50:20.549   516   516 D BluetoothDeviceConfigChangeTracker: shouldRestartWhenPropertiesUpdated: INIT_gd_hal_snoop_logger_filtering='true',scan_timeout_millis='300000',location_denylist_name='',audio_policy_hf_enabled='true',INIT_gd_hal_snoop_logger_socket='true',location_denylist_advertising_data='⊈0016AAFE40/00FFFFFFF0,⊆0016AAFE/00FFFFFF,⊆00FF4C0002/00FFFFFFFF',le_audio_enabled_by_default='false',location_denylist_mac='',audio_policy_ag_enabled='true'
+12-18 03:50:20.549   516   516 D BluetoothDeviceConfigListener: All properties unchanged, skipping restart
+12-18 03:50:20.552   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.552   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.555   516   614 I RescueParty: Starting to observe: [android, com.google.android.apps.nexuslauncher, com.android.systemui], updated namespace: latency_tracker
+12-18 03:50:20.556   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.556   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.556   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.556   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.556   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.556   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.557   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.557   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.557   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.557   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.557   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.apps.nexuslauncher, com.android.systemui]
+12-18 03:50:20.557   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.557   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.557   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.557   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.557   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.559   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.560   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.560   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.560   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.560   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.560   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.560   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.560   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.560   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.560   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.562   516   614 I RescueParty: Starting to observe: [android], updated namespace: battery_saver
+12-18 03:50:20.562   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.562   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.562   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.562   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.562   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.564   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.564   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.565   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.565   516   516 E DeviceConfig: Parsing int failed for location_mode
+12-18 03:50:20.566   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.566   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.566   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.566   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.567   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.567   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.568   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.568   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.568   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.568   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.569   516   614 I RescueParty: Starting to observe: [android], updated namespace: constrain_display_apis
+12-18 03:50:20.569   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.570   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.570   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.570   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.570   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.571  4440  4471 D EGL_emulation: app_time_stats: avg=245.06ms min=224.41ms max=253.72ms count=5
+12-18 03:50:20.572   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.572   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.573   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.574   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.574   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.574   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.574   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.574   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.574   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.574   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.574   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.574   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.574   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.576   516   614 I RescueParty: Starting to observe: [android], updated namespace: backup_and_restore
+12-18 03:50:20.576   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.576   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.576   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.576   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.576   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.577   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.577   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.577   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.577   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.577   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.577   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.578   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.578   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.578   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.578   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.578   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.578   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.579   516  2435 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.579   516  2435 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.579   516  2435 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.579   516  2435 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.582   516   614 I RescueParty: Starting to observe: [android], updated namespace: nnapi_native
+12-18 03:50:20.582   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.582   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.582   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.582   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.582   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.586   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.586   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.587   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.587   516   614 I RescueParty: Starting to observe: [android, com.google.android.networkstack], updated namespace: tethering
+12-18 03:50:20.588   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.588   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.588   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.588   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.588   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.588   516  2578 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.588   516  2578 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.588   516  2578 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.588   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.588   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.589   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.networkstack]
+12-18 03:50:20.589   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.589   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.589   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.589   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.589   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.590   516  2578 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.590   516  2578 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.590   516  2435 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.590   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.590   516  2578 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.591   516  2435 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.591   516  2435 I ExplicitHealthCheckController: Service not ready to get health check requested packages. Binding...
+12-18 03:50:20.591   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.592   516  2435 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.592   516   587 I ExplicitHealthCheckController: Service not ready to get health check requested packages. Binding...
+12-18 03:50:20.592   516   587 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.593   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.593   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.593   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.593   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.593   516   587 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.593   516   587 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.593   516   587 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.593   516   587 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.593   516   587 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.593   516   587 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:20.597   516   614 I RescueParty: Starting to observe: [android], updated namespace: location
+12-18 03:50:20.598   516   544 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 03:50:20.598   516   544 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 03:50:20.598   516   544 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 03:50:20.598   516   544 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 03:50:20.598   516   544 I PackageWatchdog: Saving observer state to file
+12-18 03:50:20.599   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.599   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.600   516   516 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 03:50:20.600   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.600   516   516 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 03:50:20.600   516   516 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 03:50:20.600   516   516 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 03:50:20.601   516   516 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 03:50:20.601   516   516 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 03:50:20.601   516   516 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 03:50:20.601   516  2442 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.601   516  2442 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 03:50:20.601   516  2442 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 03:50:20.601   516  2442 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 03:50:20.601   516  2442 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 03:50:20.602   516  2442 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 03:50:21.399   463  4945 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-18 03:50:21.491  4440  6795 D BufferPoolAccessor2.0: bufferpool2 0x793eafb92308 : 5(28800 size) total buffers - 4(23040 size) used buffers - 275/280 (recycle/alloc) - 6/551 (fetch/transfer)
+12-18 03:50:21.491   468  6796 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2f8da8 : 3(276480 size) total buffers - 1(92160 size) used buffers - 270/273 (recycle/alloc) - 5/272 (fetch/transfer)
+12-18 03:50:21.587  4440  4471 D EGL_emulation: app_time_stats: avg=253.83ms min=249.28ms max=265.74ms count=4
+12-18 03:50:21.814   516  2442 D ConnectivityService: requestNetwork for uid/pid:10131/1747 activeRequest: null callbackRequest: 141 [NetworkRequest [ REQUEST id=141, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 03:50:21.815   334   367 I netd    : networkSetPermissionForNetwork(101, 0) <0.97ms>
+12-18 03:50:21.817   516   763 D ConnectivityService: NetReassign [141 : null → 101] [c 0] [a 3] [i 1]
+12-18 03:50:21.817   516   763 D ConnectivityService: reportNetworkConnectivity(100, false) by 10131
+12-18 03:50:21.818   995  2775 D NetworkMonitor/100: Forcing reevaluation for UID 10131. Dns signal count: 0
+12-18 03:50:21.820   995  6839 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.820   995  6840 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.820   995  6840 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.821   995  6839 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.821   334  6841 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 03:50:21.822   334  6842 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 03:50:21.824   334  6843 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 03:50:21.824   334  6844 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 03:50:21.824   334  6843 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de9a900e390
+12-18 03:50:21.826   334  6842 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-18 03:50:21.826   334  6844 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-18 03:50:21.827   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.827   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.828   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.828   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.829   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.829   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.829   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.830   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.831   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.831   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.832   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.834   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.835   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.835   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.836   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.836   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.837   995  6839 D NetworkMonitor/100: PROBE_DNS www.google.com 17ms OK 142.251.152.119,142.251.151.119,142.251.155.119,142.251.156.119,142.251.154.119,142.251.157.119,142.251.150.119,142.251.153.119,2001:4860:4828:7700::,2001:4860:4826:7700::,2001:4860:482c:7700::,2001:4860:482b:7700::,2001:4860:4827:7700::,2001:4860:482d:7700::,2001:4860:4829:7700::,2001:4860:482a:7700::
+12-18 03:50:21.838   334  6845 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 03:50:21.838   334  6846 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 03:50:21.838   334  6846 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7dea390031d0
+12-18 03:50:21.839   334  6846 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 03:50:21.839   334  6847 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 03:50:21.839   334  6847 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de899007f50
+12-18 03:50:21.839   334  6847 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 03:50:21.840   995  6839 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.843   334  6841 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-18 03:50:21.844   995   995 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.844   995   995 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 03:50:21.845   995  6840 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 24ms OK 142.251.150.120,2001:4860:4826:7800::
+12-18 03:50:21.846   334  6848 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 03:50:21.846   334  6849 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 03:50:21.846   334  6850 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 03:50:21.846   334  6850 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de9a900e390
+12-18 03:50:21.846   334  6850 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 03:50:21.847   334  6849 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de9a900e710
+12-18 03:50:21.847   334  6849 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-18 03:50:21.847   995  6840 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 03:50:21.858   468   834 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-18 03:50:21.875   995  6840 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=30ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 03:50:22 GMT], X-Android-Received-Millis=[1797565821875], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797565821857]}
+12-18 03:50:21.892   995  6839 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=54ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 03:50:22 GMT], X-Android-Received-Millis=[1797565821891], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797565821876]}
+12-18 03:50:21.892   995  6838 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=73ms
+12-18 03:50:21.893   516   763 D ConnectivityService: [100 WIFI] validation passed
+12-18 03:50:22.118  4440  5954 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-18 03:50:22.565   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 03:50:22.589  4440  4471 D EGL_emulation: app_time_stats: avg=250.44ms min=248.72ms max=251.91ms count=4
+12-18 03:50:23.367  1747  2997 W A       : [Download] response code: 400
+12-18 03:50:23.837  4440  4471 D EGL_emulation: app_time_stats: avg=249.67ms min=248.17ms max=250.84ms count=5
+12-18 03:50:24.247   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 03:50:24.250   836   914 D EGL_emulation: app_time_stats: avg=1570.85ms min=67.98ms max=4442.75ms count=3
+12-18 03:50:24.761   516  2442 D OomAdjuster: Not killing cached processes
+12-18 03:50:25.050   334  6824 I resolv  : res_nsend: used send_dg 0 terrno: 110
+12-18 03:50:25.073   334  6824 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-18 03:50:25.073   334  6824 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 03:50:25.075  5361  5698 D TrafficStats: tagSocket(144) with statsTag=0x401, statsUid=10132
+12-18 03:50:25.087  4440  4471 D EGL_emulation: app_time_stats: avg=249.94ms min=249.40ms max=250.60ms count=5
+12-18 03:50:25.138  5361  5853 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-18 03:50:25.138  5361  5853 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 03:50:25.138  5361  5853 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	... 6 more
+12-18 03:50:25.138  5361  5853 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 03:50:25.138  5361  5853 W GLSUser : 	... 9 more
+12-18 03:50:25.141  5361  6812 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 5289 uptime_millis: 5289 exec_start_elapsed_seconds: 373 [CONTEXT service_id=218 ]
+12-18 03:50:26.336  4440  4471 D EGL_emulation: app_time_stats: avg=249.84ms min=249.46ms max=250.31ms count=5
+12-18 03:50:26.931  4440  6795 D BufferPoolAccessor2.0: bufferpool2 0x793eafb92308 : 5(28800 size) total buffers - 4(23040 size) used buffers - 547/552 (recycle/alloc) - 7/1095 (fetch/transfer)
+12-18 03:50:26.932   468  6796 D BufferPoolAccessor2.0: bufferpool2 0x78d3ad2f8da8 : 3(276480 size) total buffers - 1(92160 size) used buffers - 542/545 (recycle/alloc) - 8/544 (fetch/transfer)
+12-18 03:50:27.327  4440  4440 I ForNow  : fala result=0 lang=pt-BR text=Próxima série.
+12-18 03:50:27.328  4440  4440 I ForNow  : aviso tocou
+12-18 03:50:27.328  2846  4909 I GoogleTTSServiceImpl: Synthesis request for locale por-BRA and name pt-BR-language
+12-18 03:50:27.328  2846  4909 I GoogleTTSServiceImpl: TTS dispatch: pt-br-x-afs-lstm-embedded
+12-18 03:50:27.338  4440  4471 D EGL_emulation: app_time_stats: avg=250.28ms min=248.84ms max=251.34ms count=4
+12-18 03:50:27.357   395   408 D AudioFlinger: Client defaulted notificationFrames to 2048 for frameCount 4096
+12-18 03:50:27.357   395   408 D AF::TrackHandle: OpPlayAudio: track:97 usage:1 not muted
+12-18 03:50:27.359   395   408 D audioserver: FGS Logger Transaction failed
+12-18 03:50:27.359   395   408 D audioserver: -129
+12-18 03:50:28.571   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 03:50:28.754  2846  4911 D AudioTrack: stop(57): called with 33000 frames delivered
+12-18 03:50:28.858   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:28.858   395   502 D audioserver: -129
+12-18 03:50:28.881   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:28.881   395   502 D audioserver: -129
+12-18 03:50:29.523     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6854 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 03:50:29.395  6859  6859 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-18 03:50:29.396  6859  6859 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-18 03:50:29.401   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-18 03:50:29.401  6859  6860 I Gralloc4: mapper 4.x is not supported
+12-18 03:50:29.599     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-18 03:50:29.482  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:29.485  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044279, pluginId: ForNow, methodName: guiaStop
+12-18 03:50:29.485  4440  4440 V Capacitor: callback: 107044279, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mxsg9wpvrcjdz"}
+12-18 03:50:29.486  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:29.488  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044280, pluginId: ForNow, methodName: brilho
+12-18 03:50:29.488  4440  4440 V Capacitor: callback: 107044280, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-18 03:50:29.489  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:29.490  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044281, pluginId: SystemBars, methodName: setStyle
+12-18 03:50:29.491  4440  4440 V Capacitor: callback: 107044281, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:50:29.494  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.494  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.495  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.495  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.495  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.495  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.495  4440  6795 D CCodecBufferChannel: [c2.android.opus.decoder#864] MediaCodec discarded an unknown buffer
+12-18 03:50:29.496  4440  4440 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-18 03:50:29.497  4440  6795 D MediaCodec: flushMediametrics
+12-18 03:50:29.498  4440  6795 D MediaCodec: flushMediametrics
+12-18 03:50:29.498  4440  6795 W MediaCodec: no metrics handle found
+12-18 03:50:29.498  4440  6861 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-18 03:50:29.498   468  6424 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-18 03:50:29.498   468  6424 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-18 03:50:29.499  4440  4440 I ForNow  : guia finish complete=false by=app id=mxsg9wpvrcjdz
+12-18 03:50:29.499  4440  4440 I ForNow  : somlog fim (app)
+12-18 03:50:29.508   516  2578 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4440 clientId=android.media.AudioManager@2a6078com.wsqm1990.fornow.GuiaService@a75dddb
+12-18 03:50:29.509  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.509  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.509  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.509  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.510   516  2578 I MediaSessionStack: removeSession | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-18 03:50:29.510   516  2578 D MediaSessionService: Media button session is changed to null
+12-18 03:50:29.511  1019  1019 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-18 03:50:29.511  1019  1019 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-18 03:50:29.511  1019  1019 D MediaPlayerList: sendMediaUpdate state=null
+12-18 03:50:29.511  1019  1019 D AvrcpTargetJni: sendMediaUpdateNative
+12-18 03:50:29.511  1019  1019 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-18 03:50:29.511  1019  1019 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-18 03:50:29.511  1019  1019 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-18 03:50:29.511  1019  1019 D MediaPlayerList: sendMediaUpdate state=null
+12-18 03:50:29.511  1019  1019 D MediaControlGattService: updatePlayerState: playbackState= INACTIVE
+12-18 03:50:29.511  1019  1019 D MediaControlGattService: updateMediaStateChar
+12-18 03:50:29.511  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:29.511  1019  1019 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature CURRENT_GROUP_OBJ_ID(BIT 13) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PARENT_GROUP_OBJ_ID(BIT 14) support: false
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateObjectID
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature SEARCH_RESULT_OBJ_ID(BIT 20) support: false
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateMediaStateChar
+12-18 03:50:29.512  1019  1019 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-18 03:50:29.512  1019  1019 D MediaControlGattService: updateMediaStateChar setting to state= 0
+12-18 03:50:29.512  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.512  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.513  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.513  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.513  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.513  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.513  1019  1019 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-18 03:50:29.513  1019  1019 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-18 03:50:29.523  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:29.523  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mxsg9wpvrcjdz","ini":1797565816291,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1797565829491,"complete":false}
+12-18 03:50:29.524  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:29.525  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:29.540   836   914 D EGL_emulation: app_time_stats: avg=5290.42ms min=5290.42ms max=5290.42ms count=1
+12-18 03:50:29.542  4440  4471 D EGL_emulation: app_time_stats: avg=2203.80ms min=2203.80ms max=2203.80ms count=1
+12-18 03:50:29.606   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:29.606   395   502 D audioserver: -129
+12-18 03:50:29.618   395   502 D audioserver: FGS Logger Transaction failed
+12-18 03:50:29.618   395   502 D audioserver: -129
+12-18 03:50:29.981   516   608 D ActivityManager: freezing 2751 com.google.android.dialer
+12-18 03:50:30.142   516  2578 D OomAdjuster: Not killing cached processes
+12-18 03:50:30.299  4440  4440 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-18 03:50:30.300  4440  4440 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 107044282, pluginId: SystemBars, methodName: setStyle
+12-18 03:50:30.300  4440  4440 V Capacitor: callback: 107044282, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-18 03:50:30.310  4440  4440 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-18 03:50:30.515   516   608 D ActivityManager: freezing 1642 com.google.process.gservices
+12-18 03:50:31.120     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6862 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

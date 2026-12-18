@@ -1,0 +1,13 @@
+✔ Adding native android project in android in 35.98ms
+✔ add in 36.75ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 24.31ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 492.67μs
+✔ copy android in 30.14ms
+✔ Updating Android plugins in 735.47μs
+[info] Found 1 Capacitor plugin for android:
+       @capacitor/app@8.1.2
+✔ update android in 14.04ms
+✔ Syncing Gradle in 172.77μs
+[success] android platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
