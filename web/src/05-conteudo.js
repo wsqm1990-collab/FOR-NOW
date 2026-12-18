@@ -98,6 +98,11 @@ const MUSICAS = [
   ['M13', ['Celtic voices', 'Vozes celtas', 'Voces celtas'], 'canticos'],
   ['M10', ['Soft guitar', 'Violão suave', 'Guitarra suave'], 'violao'],
   ['M11', ['Gentle morning', 'Manhã suave', 'Mañana suave'], 'manha'],
+  /* jazz ambiente, sem bateria: "Onde a Luz Fica", que o Walter fez numa IA (o título fica o mesmo nos três
+     idiomas), e duas no mesmo estilo feitas com ElevenLabs. Vêm com a página (web/sons/musicas), não com o APK */
+  ['M14', ['Onde a Luz Fica', 'Onde a Luz Fica', 'Onde a Luz Fica'], 'jazz'],
+  ['M15', ['When the House Sleeps', 'Quando a Casa Dorme', 'Cuando la Casa Duerme'], 'jazz'],
+  ['M16', ['Smoke and Velvet', 'Fumaça e Veludo', 'Humo y Terciopelo'], 'jazz'],
   /* feitas com ElevenLabs para as seções Treino e Estudo */
   ['T01', ['Workout: electronic', 'Treino: eletrônica', 'Entrenamiento: electrónica'], 'treino'],
   ['T03', ['Workout: acid rave', 'Treino: rave ácida', 'Entrenamiento: rave ácida'], 'treino'],
@@ -111,6 +116,7 @@ const CATEGORIAS = [
   ['celta', ['Celtic', 'Celta', 'Celta']],
   ['canticos', ['Voices', 'Vozes', 'Voces']],
   ['violao', ['Guitar', 'Violão', 'Guitarra']],
+  ['jazz', ['Ambient jazz', 'Jazz ambiente', 'Jazz ambiental']],
   ['manha', ['Morning', 'Manhã', 'Mañana']],
   ['treino', ['Workout', 'Treino', 'Entrenamiento']],
   ['estudo', ['Study', 'Estudo', 'Estudio']],
@@ -170,6 +176,14 @@ const SUBSTITUI = {
 };
 const ID_SUBSTITUI = { M01: 'R01', M02: 'R03', M05: 'M08', M06: 'R08', M09: 'R05', T02: 'T03' };
 const caminhoMusica = id => `midia/musicas/${id}.ogg`;
+/* uma música que vem com a página (MUSICA_WEB, montada pelo build a partir de web/sons/musicas) continua
+   "midia/musicas/<id>.ogg" no app; só o nome que vai ao Android muda para o arquivo da página
+   ("musicas/<id>" ou "8d/musicas/<id>"), que o Fontes.java procura em sons/<nome>.ogg */
+const daPagina = v => {
+  const m = /^midia\/(8d\/)?musicas\/([A-Z]\d\d)\.ogg$/.exec(v || '');
+  return m && typeof MUSICA_WEB !== 'undefined' && MUSICA_WEB.includes(m[2]) ? `${m[1] || ''}musicas/${m[2]}` : v;
+};
+const ehDaPagina = id => /^(8d\/)?musicas\/[A-Z]\d\d$/.test(id || '');
 /* tudo o que pode tocar ao fundo, com o nome e a categoria */
 const FUNDOS = [...SONS.map(([v, n, c]) => ({ v, n, c })), ...MUSICAS.map(([id, n, c]) => ({ v: caminhoMusica(id), n, c, musica: id }))];
 /* o mix não tem mais instrumentos feitos em código (soavam sintéticos) */
@@ -242,6 +256,9 @@ const PERFIL = {
   'midia/musicas/M13.ogg': [[0.25, 0.00, 0.30, 0.45], ['Many voices in layers, without words, floating slowly', 'Muitas vozes em camadas, sem letra, flutuando devagar', 'Muchas voces en capas, sin letra, flotando despacio']],
   'midia/musicas/M10.ogg': [[0.30, 0.55, 0.10, 0.05], ['Gentle guitar, no words, steady pace', 'Violão dedilhado, sem palavras, ritmo constante', 'Guitarra punteada, sin palabras, ritmo constante']],
   'midia/musicas/M11.ogg': [[0.25, 0.65, 0.05, 0.05], ['Light and bright, to start or keep going', 'Leve e clara, para começar ou seguir em frente', 'Ligera y clara, para empezar o seguir adelante']],
+  'midia/musicas/M14.ogg': [[0.45, 0.05, 0.30, 0.20], ['Slow ambient jazz with no beat and no words: warm, low and even', 'Jazz ambiente lento, sem batida e sem letra: quente, grave e constante', 'Jazz ambiental lento, sin pulso marcado y sin letra: cálido, grave y constante']],
+  'midia/musicas/M15.ogg': [[0.25, 0.05, 0.20, 0.50], ['Muffled piano and a slow bass, very dark and quiet, for late at night', 'Piano abafado e baixo lento, bem escuro e quieto, para tarde da noite', 'Piano apagado y bajo lento, muy oscuro y tranquilo, para muy de noche']],
+  'midia/musicas/M16.ogg': [[0.50, 0.05, 0.25, 0.20], ['Warm electric piano and a soft horn, slow and smoky', 'Piano elétrico quente e um sopro suave, lento e enfumaçado', 'Piano eléctrico cálido y un viento suave, lento y ahumado']],
   'midia/musicas/T01.ogg': [[0.05, 0.85, 0.05, 0.05], ['Upbeat electronic, about 128 beats a minute, no words: rhythm and energy for a workout.', 'Eletrônica animada, cerca de 128 batidas por minuto, sem letra: ritmo e energia para o treino.', 'Electrónica animada, unos 128 pulsos por minuto, sin letra: ritmo y energía para entrenar.']],
   'midia/musicas/T03.ogg': [[0.05, 0.85, 0.05, 0.05], ['Dark acid techno, about 136 beats a minute, no words: a fast, steady beat for cardio and heavy sets.', 'Techno ácido sombrio, cerca de 136 batidas por minuto, sem letra: batida rápida e firme para cardio e séries pesadas.', 'Techno ácido oscuro, unos 136 pulsos por minuto, sin letra: un ritmo rápido y firme para cardio y series pesadas.']],
   'midia/musicas/T04.ogg': [[0.05, 0.85, 0.05, 0.05], ['Hard industrial techno, about 140 beats a minute, no words: a hammering beat for intense training.', 'Techno industrial pesado, cerca de 140 batidas por minuto, sem letra: batida martelando para treino intenso.', 'Techno industrial duro, unos 140 pulsos por minuto, sin letra: un ritmo que martillea para entrenar fuerte.']],
@@ -275,7 +292,7 @@ const nativo = (v, hz) => {
     return `ruido:rosa:${p[1]}:${d}:${Math.sqrt(pot / (1.081 * 2 * (1 - d + 3 * d * d / 8))).toFixed(5)}`;
   }
   const t = TONS[v];
-  if (!t) return com8D(v);
+  if (!t) return daPagina(com8D(v));
   /* um binaural afinado: a mesma batida em volta da nota da música */
   if (hz && v.startsWith('midia/binaural/')) { const b = (t[1] - t[0]) / 2; return `tom:${(hz - b).toFixed(2)}:${(hz + b).toFixed(2)}:${Math.pow(10, (t[2] + 0.691) / 20).toFixed(5)}:${t[3]}`; }
   const nivel = Math.pow(10, (t[2] + 0.691) / 20);      /* pico de um seno que dá esses LUFS nos dois ouvidos */

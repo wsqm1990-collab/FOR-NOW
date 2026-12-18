@@ -47,7 +47,10 @@ const PALAVRAS_MUSICA = [
   [/\b(chopin|noturnos?|nocturnes?|nocturnos?)\b/, ['R01', 'R02', 'R03', 'R04', 'R05', 'R06']],
   [/\b(satie|gymnop\w*)\b/, ['R08']],
   [/\b(bach|goldberg)\b/, ['R07']],
-  [/\b(piano)\b/, ['R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08']],
+  [/\b(piano)\b/, ['R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08', 'M15']],
+  /* jazz ambiente: "Onde a Luz Fica" (a do Walter) e as duas no mesmo estilo */
+  [/\b(jazz\w*|lounge|rhodes|flugelhorn)\b/, ['M14', 'M16', 'M15']],
+  [/\b(onde a luz fica|where the light stays)\b/, ['M14']],
   [/\b(cordas?|strings?|violin\w*|violino\w*|orquest\w*|orchestr\w*|cuerdas?)\b/, ['M03']],
   [/\b(classic\w*|classica)\b/, ['M03', 'R01', 'R04', 'R07', 'R08']],
   [/\b(harpa|harp|arpa)\b/, ['M04']],

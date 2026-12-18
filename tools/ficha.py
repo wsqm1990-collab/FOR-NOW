@@ -167,7 +167,8 @@ def medir(f, musica):
 
 def main():
     ficha = {}
-    for f in sorted((MIDIA / 'musicas').glob('*.ogg')):
+    musicas = list((MIDIA / 'musicas').glob('*.ogg')) + list((RAIZ / 'web' / 'sons' / 'musicas').glob('*.ogg'))   # as da página também
+    for f in sorted(musicas, key=lambda f: f.name):
         ficha['midia/musicas/' + f.name] = medir(f, True)
         print(f.name, ficha['midia/musicas/' + f.name], file=sys.stderr)
     for pasta in ('sons', 'ruidos'):

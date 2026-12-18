@@ -45,11 +45,17 @@ for (const vozes of Object.values(vozWeb)) {
   if (!vozes || typeof vozes !== 'object') continue;
   for (const frases of Object.values(vozes)) for (const nome of Object.values(frases || {})) durVoz[nome] = durOgg(path.join(root, 'web', 'sons', nome + '.ogg'));
 }
+/* músicas que vêm com a página (web/sons/musicas, a versão 8D em web/sons/8d/musicas), não com o APK:
+   chegam pela atualização automática. A lista sai dos arquivos; cada uma precisa da sua versão 8D. */
+const pastaMus = path.join(root, 'web', 'sons', 'musicas');
+const musicaWeb = fs.existsSync(pastaMus) ? fs.readdirSync(pastaMus).filter(f => /^[A-Z]\d\d\.ogg$/.test(f)).map(f => f.slice(0, -4)).sort() : [];
+for (const id of musicaWeb) if (!fs.existsSync(path.join(root, 'web', 'sons', '8d', 'musicas', id + '.ogg'))) throw new Error(`falta web/sons/8d/musicas/${id}.ogg`);
 const creditos = fs.existsSync(path.join(src, 'creditos.json')) ? read('creditos.json') : '[]';
 const js = `/* ===== voz-pt.json ===== */\nconst VOZ_PT = ${JSON.stringify(vozPt)};\n`
   + `/* ===== voz-en.json ===== */\nconst VOZ_EN = ${JSON.stringify(vozEn)};\n`
   + `/* ===== creditos.json ===== */\nconst CREDITOS = ${JSON.stringify(JSON.parse(creditos))};\n`
   + `/* ===== duração das frases gravadas da página (s) ===== */\nconst DUR_VOZ = ${JSON.stringify(durVoz)};\n`
+  + `/* ===== músicas que vêm com a página (web/sons/musicas) ===== */\nconst MUSICA_WEB = ${JSON.stringify(musicaWeb)};\n`
   + JS.map(f => `/* ===== ${f} ===== */\n` + read(f)).join('\n');
 if (js.includes('</script')) throw new Error('um script contém </script>');
 

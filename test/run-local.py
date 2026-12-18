@@ -388,10 +388,37 @@ async def main():
         await page.evaluate("fecharFolha()")
         await tap(A('sSair'), 300)
         await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', false); S.tela = 'inicio'; render(); })()")
-        faltam8d = [v for v in await page.evaluate("FUNDOS.map(f => f.v).filter(tem8D).map(v => (setPref('oitoD', true), com8D(v)))")
-                    if not os.path.exists(os.path.join(ROOT, 'native', v))]
+        faltam8d = [v for v in await page.evaluate("FUNDOS.map(f => f.v).filter(tem8D).map(v => (setPref('oitoD', true), daPagina(com8D(v))))")
+                    if not os.path.exists(os.path.join(ROOT, 'native', v) if v.startswith('midia/') else os.path.join(ROOT, 'web', 'www', 'sons', v + '.ogg'))]
         await page.evaluate("setPref('oitoD', false)")
-        check('every 8D file the app can ask for exists', not faltam8d, faltam8d)
+        check('every 8D file the app can ask for exists (in the APK or with the page)', not faltam8d, faltam8d)
+
+        # ---- the ambient jazz songs come with the page (no new APK): Android gets the page's file names
+        mw = await page.evaluate("MUSICA_WEB")
+        check('the three ambient jazz songs come with the page, each with its 8D version', mw == ['M14', 'M15', 'M16']
+              and all(os.path.exists(os.path.join(ROOT, 'web', 'www', 'sons', d, i + '.ogg')) for i in mw for d in ('musicas', '8d/musicas'))
+              and await page.evaluate("MUSICA_WEB.every(id => (MUSICAS.find(m => m[0] === id) || [])[2] === 'jazz' && !!FICHA[caminhoMusica(id)])"), mw)
+        await page.evaluate("Mus.tocar('M14')")
+        await page.wait_for_timeout(300)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('playing "Onde a Luz Fica" sends the page file to Android, then the other songs for relaxing (the other jazz one next)',
+              g['sons'][:2] == ['musicas/M14', 'musicas/M16'] and any(x.startswith('midia/musicas/') for x in g['sons']) and g['som'] == 'musicas/M14', g['sons'][:4])
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', true); })()")
+        await page.evaluate("Mus.tocar('M15', true)")
+        await page.wait_for_timeout(300)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('to sleep, the jazz plays only jazz, in 8D from the page when 8D is on', g['sons'] == ['8d/musicas/M15', '8d/musicas/M16', '8d/musicas/M14'], g['sons'])
+        await page.evaluate("(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', false); ouvirSom('midia/musicas/M16.ogg'); })()")
+        await page.wait_for_timeout(200)
+        check('the preview of a song that came with the page plays through Android', bool(achar(await calls(), 'previa', lambda o: o.get('nome') == 'musicas/M16')))
+        await page.evaluate("(() => { S.tela = 'musica'; S.musUso = 'relaxar'; render(); })()")
+        relax = await page.locator('section.tela').inner_text()
+        await page.evaluate("(() => { S.musUso = 'dormir'; render(); })()")
+        dorme = await page.locator('section.tela').inner_text()
+        check('Music: "Onde a Luz Fica" and "Smoke and Velvet" are under Relax, "When the House Sleeps" under Sleep, each saying what it is like',
+              'Onde a Luz Fica' in relax and 'Slow ambient jazz with no beat and no words' in relax and 'Smoke and Velvet' in relax and 'When the House Sleeps' not in relax
+              and 'When the House Sleeps' in dorme and 'Muffled piano and a slow bass' in dorme)
+        await page.evaluate("(() => { S.musUso = null; S.tela = 'inicio'; render(); })()")
 
         # ---- every sound says what it is for; the music screen is organized by that
         await page.evaluate("(() => { S.tela = 'musica'; render(); })()")
@@ -650,7 +677,7 @@ async def main():
         b_ = next(c for c in p_['c'] if c['v'] == 'midia/binaural/delta.ogg')
         rec = next(x for x in p_['plano'] if x['sons'][0].startswith('tom:'))['sons'][0]
         e_, d_ = float(rec.split(':')[1]), float(rec.split(':')[2])
-        musp = next(x for x in p_['plano'] if x['sons'][0].startswith('midia/musicas/'))
+        musp = next(x for x in p_['plano'] if x['sons'][0].startswith(('midia/musicas/', 'musicas/')))   # a song in the APK or with the page
         check('with headphones the binaural is tuned to the song (a 2 Hz beat around its key note) and that song plays alone', b_.get('hz') and abs((e_ + d_) / 2 - b_['hz']) < 0.02 and abs(d_ - e_ - 2) < 0.02 and len(musp['sons']) == 1, [b_, rec])
         p_ = await page.evaluate("() => { const p = montarMix('binaural to sleep', { fone: false }); return { c: p.camadas.map(c => c.v), a: p.avisos }; }")
         check('without headphones there is no binaural, and it says why', not any(v.startswith('midia/binaural/') for v in p_['c']) and any('headphones' in a for a in p_['a']), p_)

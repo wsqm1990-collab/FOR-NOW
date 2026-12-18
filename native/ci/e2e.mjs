@@ -444,6 +444,19 @@ async function main() {
   screen('25-meditation');
   await click(A('sSair'), 800);
 
+  // ---- ambient jazz: songs that come with the page (no APK); Android opens them from the page's files, also in 8D
+  limparLog();
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', false); Mus.tocar('M14'); })()`);
+  await sleep(3000);
+  const lcJazz = logcat();
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', true); Mus.tocar('M16'); })()`);
+  await sleep(3000);
+  const lcJazz8 = logcat();
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', false); S.tela = 'musica'; render(); })()`); await sleep(500);
+  check('ambient jazz: "Onde a Luz Fica" plays from the page\'s file, and in 8D too', /som (laço )?musicas\/M14 \(\d+\/\d+\)/.test(lcJazz) && /som (laço )?8d\/musicas\/M16 \(\d+\/\d+\)/.test(lcJazz8)
+    && !/(asset sons|extrator) (8d\/)?musicas\/M1[46]/.test(lcJazz + lcJazz8),
+    [(lcJazz.match(/som [^\n]+/g) || []).slice(0, 3), (lcJazz8.match(/som [^\n]+/g) || []).slice(0, 3)]);
+
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
   await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()`); await sleep(600);
   await cabe('workout');

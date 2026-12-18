@@ -120,6 +120,9 @@ const PQ_MUSICA_SONO = ['Slow, soft piano with no words. Slow music tends to slo
 const PQ_MUSICA_CALMA = ['Slow, steady music with no words to follow. Listening to music lowered stress, in the body and in how people felt, across more than 100 studies.',
   'Música lenta e estável, sem letra para acompanhar. Ouvir música baixou o estresse, no corpo e na sensação, em mais de 100 estudos.',
   'Música lenta y estable, sin letra que seguir. Escuchar música bajó el estrés, en el cuerpo y en la sensación, en más de 100 estudios.'];
+const PQ_JAZZ = ['Slow jazz with no drums and no words: warm, low sounds at an even volume, with nothing sudden. Listening to music lowered stress, in the body and in how people felt, across more than 100 studies.',
+  'Jazz lento, sem bateria e sem letra: sons quentes e graves, num volume constante, sem nada brusco. Ouvir música baixou o estresse, no corpo e na sensação, em mais de 100 estudos.',
+  'Jazz lento, sin batería y sin letra: sonidos cálidos y graves, a un volumen constante, sin nada brusco. Escuchar música bajó el estrés, en el cuerpo y en la sensación, en más de 100 estudios.'];
 const PQ_MUSICA_TREINO = ['A fast, steady beat you can move to. Music during exercise improved mood and performance and made the effort feel lighter, across 139 studies; fast music had the biggest effect.',
   'Batida rápida e regular, que dá para acompanhar com o movimento. Música no exercício melhorou o ânimo e o desempenho e deixou o esforço mais leve, em 139 estudos; música rápida teve o maior efeito.',
   'Ritmo rápido y regular, que se puede seguir con el movimiento. La música durante el ejercicio mejoró el ánimo y el rendimiento e hizo el esfuerzo más ligero, en 139 estudios; la música rápida tuvo el mayor efecto.'];
@@ -167,6 +170,9 @@ Object.assign(SOBRE, {
     notas: ['musicaSono', 'mascara'],
   },
   'midia/musicas/M10.ogg': { serve: SERVE_FOCAR, porque: PQ_MUSICA_CALMA, notas: ['musicaLeitura', 'musicaEstresse'] },
+  'midia/musicas/M14.ogg': { serve: SERVE_RELAXAR, porque: PQ_JAZZ, notas: ['musicaEstresse', 'andamento'] },
+  'midia/musicas/M15.ogg': { serve: SERVE_SONO, porque: PQ_MUSICA_SONO, notas: ['musicaSono', 'andamento'] },
+  'midia/musicas/M16.ogg': { serve: SERVE_RELAXAR, porque: PQ_JAZZ, notas: ['musicaEstresse', 'andamento'] },
   'midia/musicas/M11.ogg': {
     serve: ['Wake up gently or get going with a light mood.', 'Acordar com calma ou seguir em frente com leveza.', 'Despertar con calma o seguir adelante con ligereza.'],
     porque: ['Light, clear music at a medium pace: enough to lift the mood without rushing. Listening to music lowered stress across more than 100 studies.',
