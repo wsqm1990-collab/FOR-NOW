@@ -22,10 +22,11 @@ const Medita = {
     const c = clipe(txt), d = c && typeof DUR_VOZ !== 'undefined' ? DUR_VOZ[c] : 0;
     return d ? Math.ceil(d + 1.5) : Math.ceil(txt.length / 9) + 2;
   },
-  /* as frases e quanto dura cada uma: as pausas crescem ou encolhem para caber nos minutos escolhidos */
-  passos(id, min) {
+  /* as frases e quanto dura cada uma: as pausas crescem ou encolhem para caber nos minutos escolhidos.
+     semFechar: antes de um cochilo ou de dormir, sem as frases que mandam abrir os olhos e voltar */
+  passos(id, min, opts = {}) {
     const m = this.de(id);
-    const segs = m.roteiro.filter(s => !(s[2] || '').includes('longo') || min > m.duracoes[0]);
+    const segs = m.roteiro.filter(s => (!(s[2] || '').includes('longo') || min > m.duracoes[0]) && !(opts.semFechar && /^fechar/.test(typeof s[1] === 'string' ? s[1] : '')));
     const txt = segs.map(s => this.frase(s[1]));
     const fixo = segs.map(s => (s[2] || '').includes('fixo'));
     const ler = txt.map(x => this.leitura(x));

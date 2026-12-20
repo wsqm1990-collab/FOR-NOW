@@ -53,7 +53,7 @@ function render() {
     default: S.tela = 'inicio'; html = viewInicio();
   }
   app.innerHTML = html;
-  if (S.tela === 'sessao' && Sessao.modo === 'respirar') requestAnimationFrame(() => atualizarCirculo(true));
+  if ($('#circulo')) requestAnimationFrame(() => atualizarCirculo(true));
   /* o som do mix sendo montado só toca enquanto se está na tela dele */
   if (S.tela !== 'mix' && Mix.ouvindo()) Mix.pararDeOuvir();
   if (Secao.ouvindo() && S.tela !== Secao.tela) Secao.parar();
@@ -189,6 +189,41 @@ function atualizarFrase() {
 }
 function atualizarEstadoSessao() { if (S.tela === 'sessao' || S.tela === 'cochiloSessao') render(); }
 
+/* ----- começar com uma respiração ou meditação (cochilo, treino, estudo, música) ----- */
+/* a escolha numa página: nada, uma respiração ou uma meditação, e quanto tempo */
+function secaoAntes(parte, det) {
+  const a = Antes.de(parte), c = ANTES[parte];
+  if (!a) return '';
+  const ex = `data-p="${parte}"`;
+  let mais = '';
+  if (a.tipo === 'resp') {
+    mais = `${chips('antesResp', a.resp, c.resps.map(x => [x, tr(RESP[x].nome)]), ex)}
+      <p class="rotulo-uso">${esc(t('duration'))}</p>${chips('antesRMin', String(a.rmin), ANTES_RMIN.map(n => [String(n), t('min_x', { n })]), ex)}`;
+  } else if (a.tipo === 'med') {
+    mais = `${chips('antesMed', a.med, c.meds.map(x => [x, tr(Medita.de(x).nome)]), ex)}
+      <p class="rotulo-uso">${esc(t('duration'))}</p>${chips('antesMMin', String(a.mmin), ANTES_MMIN.map(n => [String(n), t('min_x', { n })]), ex)}`;
+  }
+  return `<div class="secao comecar-com"><h2>${esc(t('start_with'))}</h2>
+    <p class="pequeno">${esc(det)}</p>
+    ${chips('antesTipo', a.tipo, [['nada', t('sw_nothing')], ['resp', t('sw_breath')], ['med', t('sw_med')]], ex)}${mais}</div>`;
+}
+/* a preparação acontecendo: o círculo da respiração (ou a frase da meditação) e o que vem depois */
+function viewAntes(g) {
+  const a = g.antes, pausado = !!g.pausadoEm, fr = Guia.frase(g), resp = a.tipo === 'resp';
+  const sair = Sessao.modo === 'cochilo' ? botao('cochiloCancelar', t('cancel_nap_btn')) : botao('sSair', t('leave'));
+  const meio = resp
+    ? `<div class="resp-caixa"><div class="circulo-halo" aria-hidden="true"></div><div class="circulo" id="circulo"></div><div class="resp-texto"><span id="resp-rotulo"></span><span id="resp-seg"></span></div></div>
+    <p id="instr" class="instr pequena${fr.calado ? ' calado' : ''}" aria-live="polite">${esc(fr.texto)}</p>`
+    : `<div class="instr-caixa"><p id="instr" class="instr${fr.calado ? ' calado' : ''}" aria-live="polite">${esc(fr.texto)}</p></div>`;
+  return `<section class="sessao antes${resp ? ' resp' : ''}">
+    <div class="topo"><span class="marca">${esc(tr(a.titulo))}</span><button class="chip" data-a="sVoz" aria-pressed="${g.voz}">${esc(g.voz ? t('voice_on') : t('text_only'))}</button></div>
+    ${meio}
+    <p class="antes-depois">${esc(t('then_x', { x: Antes.depois(g) }))}</p>
+    <p class="estado" id="estado">${pausado ? esc(t('paused')) : ''}</p>
+    <div class="barra">${pausado ? botao('sContinuar', t('resume')) : botao('sPausar', t('pause'))}${botao('antesPular', t('skip'))}${sair}</div>
+  </section>`;
+}
+
 /* ----- meditação guiada: a lista e a página de cada uma (duração, som próprio, voz) ----- */
 function viewMeditar() {
   return `<section class="tela">${topo(t('meditate'))}
@@ -252,6 +287,7 @@ function viewCochilo() {
     <p class="centro sub" id="cochilo-hora">${t('wake_at', { h: hhmm(alvo) })}</p>
     <div class="linha"><button class="btn" data-a="cochiloMenos" aria-label="${esc(t('less_n', { n: Coch.passo(-1) }))}">− ${Coch.passo(-1)} min</button><button class="btn" data-a="cochiloMais" aria-label="${esc(t('more_n', { n: Coch.passo(1) }))}">+ ${Coch.passo(1)} min</button></div>
     <div class="grupo atalhos">${[20, 45, 60, 90, 120].map(m => `<button class="chip" data-a="cochiloDur" data-v="${m}" aria-pressed="${Coch.min === m}">${esc(fmtDur(m))}</button>`).join('')}</div>
+    ${secaoAntes('cochilo', t('sw_det_nap'))}
     ${painel}
     ${cartaoDia('cochilo')}
     <div class="secao"><h2>${esc(t('sound_while_resting'))}</h2>${camadasSecao('cochilo')}</div>
@@ -262,6 +298,7 @@ function viewCochilo() {
 function viewCochiloSessao() {
   const r = Sessao.r;
   if (!r || r.modo !== 'cochilo') { S.tela = 'inicio'; return viewInicio(); }
+  if (Guia.naPreparacao()) return viewAntes(Guia.g);
   const tipo = r.extra.alarme, fim = Coch.quandoTermina();
   const rot = tipo === 'proprio' ? t('alarm_confirmed') : tipo === 'relogio' ? t('alarm_in_clock') : t('no_alarm');
   const hora = tipo === 'proprio' ? hhmm(fim) : (tipo === 'relogio' && r.extra.alvo ? hhmm(r.extra.alvo) : '');
@@ -703,12 +740,15 @@ function viewMusica() {
     ['my_mixes', lista.filter(x => x.mix)],
   ].filter(([, l]) => l.length);
   const tile = u => `<button class="uso-tile uso-${u}" data-a="musUso" data-v="${u}" aria-pressed="${uso === u}">${icone('uso_' + u)}<span class="t">${esc(tr(USO_NOME[u]))}</span></button>`;
+  const ad = Antes.de('mus-dormir');
+  const antesDormir = ad.tipo === 'resp' ? tr(RESP[ad.resp].nome) : ad.tipo === 'med' ? tr(Medita.de(ad.med).nome) : '';
   return `<section class="tela">${topo(t('music'))}
-    <button class="btn dormir-agora" data-a="musDormir"><span>${esc(t('sleep_now'))}</span><small>${esc(t('sleep_det'))}</small></button>
+    <button class="btn dormir-agora" data-a="musDormir"><span>${esc(t('sleep_now'))}</span><small>${esc(antesDormir ? t('sleep_det_first', { x: antesDormir }) : t('sleep_det'))}</small></button>
     ${temMidia() ? `<button class="linha-item assist-cta" data-a="assistAbrir">${icone('assistente')}<span class="txt"><span class="t">${esc(t('assist_cta'))}</span><span class="d">${esc(t('assist_cta_det'))}</span></span><span aria-hidden="true">›</span></button>` : ''}
     <p class="pergunta-uso">${esc(t('music_what_for'))}</p>
     <div class="usos">${USOS.map(tile).join('')}</div>
     <p class="sub centro uso-det">${esc(tr(USO_DET[uso]))}</p>
+    ${secaoAntes('mus-' + uso, uso === 'dormir' ? t('sw_det_sleep') : t('sw_det_music'))}
     ${cartaoDia('musica:' + uso)}
     ${grupos.map(([k, l, d]) => `<div class="secao"><h2>${esc(t(k))}</h2>${d ? `<p class="pequeno">${esc(t(d))}</p>` : ''}<div class="lista-inicio">${l.map(linhaFundo).join('')}</div></div>`).join('')}
     ${temMidia() ? `<button class="linha-item criar-mix" data-a="mixNovo">${icone('mix')}<span class="txt"><span class="t">${esc(t('mix_create'))}</span><span class="d">${esc(t('mix_create_det'))}</span></span></button>` : ''}
@@ -768,6 +808,7 @@ function viewMusSessao(g) {
     return `<section class="sessao"><div class="instr-caixa"><p class="instr calado">…</p></div>
       <div class="barra">${botao('sSair', t('end'), 'discreto')}</div></section>`;
   }
+  if (Guia.naPreparacao(g)) return viewAntes(g);
   const pausado = !!g.pausadoEm, fr = Guia.frase(g), varias = !!(g.sons && g.sons.length > 1);
   const timer = Sessao.r.extra.min;
   return `<section class="sessao musica${dormir ? ' noturna' : ''}">
@@ -929,6 +970,7 @@ function viewTreino() {
     <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('layers_quick'))}</p>${temAnimada ? '' : `<p class="pequeno">${esc(t('workout_no_music'))}</p>`}${listaSecao(TREINO_SONS, 'treinoSom', v => Secao.tem('treino', v))}</div>
     ${cartaoDia('treino')}
     <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('treino')}</div>
+    ${secaoAntes('treino', t('sw_det_workout'))}
     ${botao('treinoComecar', t('workout_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('workout_assist'), 'discreto', `data-v="${esc(t('workout_ask'))}"`) : ''}
     <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['musicaTreino', 'focoExterno', 'musicaPesada'])}</div>
@@ -944,6 +986,7 @@ function viewEstudo() {
     <div class="secao por-uso"><h2>${esc(t('sound'))}</h2><p class="pequeno">${esc(t('study_tip'))} ${esc(t('layers_quick'))}</p>${listaSecao(ESTUDO_SONS, 'estudoSom', v => v === 'silencio' ? !Secao.camadas('estudo').length : Secao.tem('estudo', v))}</div>
     ${cartaoDia('estudo')}
     <div class="secao"><h2>${esc(t('layers_title'))}</h2>${camadasSecao('estudo')}</div>
+    ${secaoAntes('estudo', t('sw_det_study'))}
     ${botao('estudoComecar', t('study_start'), 'forte')}
     ${temMidia() ? botao('assistAbrir', t('study_assist'), 'discreto', `data-v="${esc(t('study_ask'))}"`) : ''}
     <div class="secao"><h2>${esc(t('assist_science'))}</h2>${notasCiencia(['mascara', 'musicaLeitura', 'ruidoFoco', 'pausas'])}</div>

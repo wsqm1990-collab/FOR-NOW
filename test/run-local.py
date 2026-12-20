@@ -164,6 +164,99 @@ async def main():
         h = [x for x in await page.evaluate("Hist.todos()") if x['modo'] == 'cochilo']
         check('nap answer saved', h[-1]['resp'] == 'disposto')
 
+        # ---- Start with: a breathing exercise or a meditation before the nap, workout, study and music
+        await tap(A('cochilo'), 400)
+        check('the nap page offers "Start with", off by default', await page.locator('.comecar-com ' + A('antesTipo', '[data-v="nada"][aria-pressed="true"]')).count() == 1)
+        alvo0 = await page.evaluate('Coch.alvo()')
+        await tap(A('antesTipo', '[data-v="resp"]'), 200)
+        ops = await page.locator('.comecar-com ' + A('antesResp')).all_inner_texts()
+        pre_ms = await page.evaluate("Antes.ms('cochilo')")
+        alvo1 = await page.evaluate('Coch.alvo()')
+        check('Breathing suggests Long exhale first for a nap, 3 min, and the wake-up time counts it', ops[:2] == ['Long exhale', '4-7-8 breathing']
+              and await page.locator('.comecar-com ' + A('antesRMin', '[data-v="3"][aria-pressed="true"]')).count() == 1
+              and 150000 < pre_ms < 240000 and abs((alvo1 - alvo0) - pre_ms) < 3000, [ops[:2], pre_ms, alvo1 - alvo0])
+        await page.screenshot(path=OUT + '/16b-cochilo-comecar-com.png', full_page=True)
+        await tap(A('cochiloComecar'), 500)
+        cs = await calls()
+        ag = achar(cs, 'alarmeAgendar', lambda o: o.get('tipo') == 'cochilo')[-1][2]
+        g = achar(cs, 'guiaStart')[-1][2]
+        ts = [x['t'] for x in g['passos']]
+        agora_ = await page.evaluate('Date.now()')
+        check('the nap starts with the breathing: its steps first, then the nap voice, all in one plan for Android', ts[0].startswith('Long exhale.')
+              and ts.index('Your alarm is set.') > 10 and ts.index('Your alarm is set.') == await page.evaluate('Guia.g.antes.n'), ts[:2])
+        check('the alarm is set for the breathing plus the 20 min nap', abs(ag['at'] - (agora_ + pre_ms + 20 * 60000)) < 6000, (ag['at'] - agora_) / 60000)
+        check('the screen shows the breathing circle, what comes next and Skip', await page.locator('#circulo').count() == 1
+              and (await page.locator('.antes-depois').inner_text()).strip() == 'Then: Nap · 20 min' and await page.locator(A('antesPular')).count() == 1)
+        await page.screenshot(path=OUT + '/16c-cochilo-respirando.png')
+        await tap(A('antesPular'), 400)
+        cs = await calls()
+        up = achar(cs, 'guiaUpdate', lambda o: 'pausa' in o)[-1][2]
+        ag2 = achar(cs, 'alarmeAgendar', lambda o: o.get('tipo') == 'cochilo')[-1][2]
+        check('Skip jumps the clock to the nap (the sound goes on) and brings the alarm earlier', up['pausa'] < -100000 and 100000 < ag['at'] - ag2['at'] < pre_ms + 1000
+              and await page.locator('#circulo').count() == 0 and (await page.locator('#instr').inner_text()).strip() == 'Your alarm is set.', [up['pausa'], ag['at'] - ag2['at']])
+        check('history: the breathing, then the nap', await page.evaluate("Sessao.r.passos.map(p => p.tec)") == ['resp_longa', 'cochilo'])
+        await tap(A('cochiloCancelar'))
+        await tap('#folha ' + A('cochiloCancelarSim'), 300)
+        # a meditation before the nap ends without telling you to open your eyes
+        await page.evaluate("(() => { setPref('antes.cochilo', { tipo: 'med', med: 'ansiedade', mmin: 5 }); Coch.iniciarSessao('sem', null); })()")
+        await page.wait_for_timeout(300)
+        ts = [x['t'] for x in achar(await calls(), 'guiaStart')[-1][2]['passos']]
+        check('a meditation before the nap ends without "open your eyes", then the nap voice follows', ts[0].startswith('Find a comfortable position') and not any('open your eyes' in x for x in ts)
+              and 'This rest has no alarm.' in ts, ts[-4:])
+        await page.evaluate("(() => { Sessao.encerrar('saiu'); setPref('cochiloVoz', false); Coch.iniciarSessao('sem', null); })()")
+        await page.wait_for_timeout(200)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        n_antes = await page.evaluate('Guia.g.antes.n')
+        check('with the nap voice off, the meditation still speaks and the nap lines only show on screen', g['voz'] is True and g['passos'][0]['t'] != ''
+              and all(x['t'] == '' and x['a'] == '' for x in g['passos'][n_antes:]) and await page.evaluate('Guia.g.passos[Guia.g.antes.n][0]') == 'This rest has no alarm.')
+        await page.evaluate("(() => { Sessao.encerrar('saiu'); setPref('cochiloVoz', true); setPref('antes.cochilo', { tipo: 'nada' }); S.tela = 'inicio'; render(); })()")
+
+        # workout: a meditation first, with its own sound; the workout music comes in when it ends
+        await page.evaluate("(() => { S.tela = 'treino'; render(); })()")
+        await tap(A('antesTipo', '[data-v="med"]'), 200)
+        meds = await page.locator('.comecar-com ' + A('antesMed')).all_inner_texts()
+        check('before a workout the meditations start with Focus, and "Fall asleep" is not offered', meds[0] == 'Focus' and 'Fall asleep' not in meds, meds)
+        await tap(A('treinoComecar'), 500)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        check('the workout starts with the Focus meditation and its own sound, not the workout music', g['passos'][0]['t'].startswith('Sit up straight')
+              and not any('midia/musicas/T' in json.dumps(x) for x in [g.get('sons'), g.get('camadas'), g.get('som')]), [g.get('som'), g.get('camadas')])
+        check('then: the workout', (await page.locator('.antes-depois').inner_text()).strip() == 'Then: Workout · 60 min')
+        await page.screenshot(path=OUT + '/16d-treino-meditando.png')
+        await page.evaluate("(() => { const g = Guia.g; g.ini -= g.antes.ms + 500; Guia.tick(); })()")
+        await page.wait_for_timeout(300)
+        up = [c[2] for c in achar(await calls(), 'guiaUpdate', lambda o: 'camadas' in o)]
+        check('when the meditation ends, the workout music comes in (at its own volume) and the workout screen shows', bool(up) and 'midia/musicas/T0' in json.dumps(up[-1]['camadas'])
+              and up[-1].get('volSom') == 0.6 and await page.locator('#descanso').count() == 1 and await page.evaluate("Sessao.r.passos.map(p => p.tec)") == ['med_foco', 'musica'], up[-1] if up else None)
+        # starting the Focus meditation saved its sound for the first time (a hidden mix): undo it, so the later checks start clean
+        await page.evaluate("(() => { Sessao.encerrar('saiu'); setPref('antes.treino', { tipo: 'nada' }); LS.set('mixes', (LS.get('mixes', []) || []).filter(m => m.id !== 'sec-med-foco')); const p = LS.get('prefs', {}); if (p.som) delete p.som['med-foco']; LS.set('prefs', p); })()")
+
+        # study: box breathing, then the focus blocks (the block on screen counts from after it)
+        await page.evaluate("(() => { setPref('antes.estudo', { tipo: 'resp', resp: 'quadrada', rmin: 1 }); Estudo.comecar(); })()")
+        await page.wait_for_timeout(300)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        n_antes = await page.evaluate('Guia.g.antes.n')
+        check('study starts with box breathing, then the first focus block', g['passos'][0]['t'].startswith('Box breathing.') and g['passos'][n_antes]['t'].startswith('Time to focus:'), g['passos'][n_antes]['t'])
+        await page.evaluate("(() => { const g = Guia.g; g.ini -= g.antes.ms + 60000; Guia.tick(); })()")
+        await page.wait_for_timeout(200)
+        fase = await page.locator('#mus-fase').inner_text()
+        foco = await page.evaluate('prefs().estudo.foco')
+        check('after the breathing, the study screen counts the focus block from its own start', fase.startswith('Focus 1 of ') and fase.endswith(f'{foco - 1} min left'), fase)
+        await page.evaluate("(() => { Sessao.encerrar('saiu'); setPref('antes.estudo', { tipo: 'nada' }); })()")
+
+        # sleep now: 4-7-8 breathing first, in place of the voice guiding at the start
+        await page.evaluate("(() => { S.tela = 'musica'; S.musUso = 'dormir'; render(); })()")
+        await tap(A('antesTipo', '[data-v="resp"]'), 200)
+        check('for sleep, 4-7-8 comes first and the Sleep now button says it', (await page.locator('.comecar-com ' + A('antesResp')).first.inner_text()) == '4-7-8 breathing'
+              and '4-7-8 breathing first' in await page.locator(A('musDormir')).inner_text())
+        await page.screenshot(path=OUT + '/16e-musica-dormir-comecar-com.png', full_page=True)
+        await tap(A('musDormir'), 500)
+        g = achar(await calls(), 'guiaStart')[-1][2]
+        ts = [x['t'] for x in g['passos']]
+        check('Sleep now: the breathing first, with the sleep music already underneath, and no second guiding voice', ts[0].startswith('Four, seven, eight breathing')
+              and not any(x.startswith('Lie down in the way') for x in ts) and (g.get('sons') or [''])[0].startswith('midia/musicas/'), ts[0])
+        await page.screenshot(path=OUT + '/16f-dormir-respirando.png')
+        await page.evaluate("(() => { Sessao.encerrar('saiu'); setPref('antes.mus-dormir', { tipo: 'nada' }); S.musUso = null; S.tela = 'inicio'; render(); })()")
+
         # ---- night
         await tap(A('madrugada'), 300)
         check('night screen is dark and dim', await page.evaluate("document.documentElement.dataset.noite") == '1' and bool(achar(await calls(), 'brilho', lambda o: o.get('nivel') == 0.05)))
@@ -428,7 +521,7 @@ async def main():
         sono = (await page.locator('section').first.inner_text()).replace('\xa0', ' ')
         check('each sound and song says why (real rain and Satie, under Sleep)', 'Forest rain' in sono and 'Real rain in a tropical forest, recorded in 3D: best with headphones' in sono and 'Satie: Gymnopédie No. 1' in sono and 'Binaural delta, 2 Hz' in sono, sono[:300])
         grupos = [x.strip() for x in await page.locator('section .secao h2').all_inner_texts()]
-        check('inside a purpose, songs, real nature, tones and frequencies are apart', grupos[:4] == ['Music', 'Nature, recorded live', 'Noise and binaural tones', 'Frequencies'], grupos)
+        check('inside a purpose, "Start with" comes first, then songs, real nature, tones and frequencies apart', grupos[:5] == ['Start with', 'Music', 'Nature, recorded live', 'Noise and binaural tones', 'Frequencies'], grupos)
         check('the frequencies say what tradition uses them for, and that it is tradition', '174 Hz' in sono and 'Traditionally: safety and relief' in sono and 'not from studies' in sono, sono[-400:])
         await page.screenshot(path=OUT + '/32-musicas-por-uso.png', full_page=True)
 
@@ -457,7 +550,7 @@ async def main():
         check('the category can be changed by hand', 'You chose it' in await page.locator('#mix-uso').inner_text())
         await page.fill('#mix-nome', 'Noturno com chuva')
         await tap(A('mixSalvar'), 400)
-        mixes = await page.evaluate("Mix.todos()")
+        mixes = await page.evaluate("Mix.todos().filter(m => !m.secao)")   # the sounds of each part (a meditation's, the nap's) are kept as hidden mixes
         check('the mix is saved with its category', len(mixes) == 1 and mixes[0]['nome'] == 'Noturno com chuva' and mixes[0]['cat'] == 'acalmar' and [c['v'] for c in mixes[0]['camadas']] == ['midia/sons/N01.ogg', 'midia/binaural/delta.ogg', 'midia/musicas/R06.ogg'], mixes)
         check('leaving the mixer stops its sound', bool(achar(await calls(), 'guiaStop')) and await page.evaluate("Guia.g") is None)
         await tap(A('musUso', '[data-v="acalmar"]'), 300)
@@ -476,7 +569,7 @@ async def main():
         check('a saved mix can be edited (and plays while editing)', await page.evaluate("S.tela") == 'mix' and await page.evaluate("Mix.ouvindo()"))
         await tap(A('mixApagar'), 200)
         await tap('#folha ' + A('mixApagarSim'), 300)
-        check('a mix can be deleted, and the nap goes back to silence', await page.evaluate("Mix.todos().length") == 0 and await page.evaluate("prefs().som.cochilo") == 'silencio')
+        check('a mix can be deleted, and the nap goes back to silence', await page.evaluate("Mix.todos().filter(m => !m.secao).length") == 0 and await page.evaluate("prefs().som.cochilo") == 'silencio')
         # an old mix with the instruments that left the app keeps its other sounds
         await page.evaluate("LS.set('mixes', [{ id: 'velho', nome: 'Antigo', cat: 'dormir', camadas: [{ v: 'midia/camadas/pad.ogg', vol: 0.6 }, { v: 'midia/musicas/M02.ogg', vol: 0.8 }, { v: 'midia/sons/N01.ogg', vol: 0.5 }] }])")
         check('old mixes drop the removed instruments and get the new songs', [c['v'] for c in await page.evaluate("Mix.de('mix:velho').camadas")] == ['midia/musicas/R03.ogg', 'midia/sons/N01.ogg'])

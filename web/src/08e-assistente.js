@@ -625,8 +625,9 @@ const Assist = {
 const Treino = {
   descansoAte: 0,
   comecar() {
-    const p = prefs().treino, totalS = p.min * 60;
-    Mus.sessao(p.som, { tipo: 'treino', totalS, passos: [[t('workout_go'), totalS - 6, 300], [t('workout_done'), 6, 300]] });
+    const p = prefs().treino, totalS = p.min * 60, antes = Antes.preparar('treino');
+    /* com uma respiração ou meditação antes, ela toca com o som dela; a música do treino entra depois */
+    Mus.sessao(p.som, { tipo: 'treino', totalS, passos: [[t('workout_go'), totalS - 6, 300], [t('workout_done'), 6, 300]], antes, fundoAntes: Antes.fundo(antes) });
   },
   descanso() {
     const s = prefs().treino.descanso;
@@ -647,5 +648,5 @@ const Estudo = {
     passos.push([t('study_done'), 6, 300]); fases.push('fim');
     return { passos, fases, totalS: passos.reduce((a, x) => a + x[1], 0) };
   },
-  comecar() { const e = this.passos(); Mus.sessao(prefs().estudo.som, { tipo: 'estudo', totalS: e.totalS, passos: e.passos, fases: e.fases }); },
+  comecar() { const e = this.passos(); Mus.sessao(prefs().estudo.som, { tipo: 'estudo', totalS: e.totalS, passos: e.passos, fases: e.fases, antes: Antes.preparar('estudo') }); },
 };

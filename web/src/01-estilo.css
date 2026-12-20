@@ -190,6 +190,8 @@ label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.95rem;
 
 /* frequências: um rótulo pequeno para cada uso, com os tons dele embaixo */
 .rotulo-uso { font-size: 0.92rem; font-weight: 600; color: var(--muted); margin: 0.7rem 0 0.35rem; }
+/* começar com uma respiração ou meditação: o que vem depois dela */
+.antes-depois { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 0.7rem 0 0; }
 .por-uso .grupo + .rotulo-uso { margin-top: 0.9rem; }
 
 /* som por baixo da música, no tocador */

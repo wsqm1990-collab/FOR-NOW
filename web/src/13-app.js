@@ -147,7 +147,7 @@ const ACT = {
   respLivre: el => { Resp.ajustarLivre(el.dataset.v, Number(el.dataset.d)); render(); },
   /* músicas e sono */
   musica: () => { S.tela = 'musica'; render(); },
-  musTocar: el => { if (Nat.on) Nat.safe('previaParar'); Mus.tocar(el.dataset.v, false); },
+  musTocar: el => { if (Nat.on) Nat.safe('previaParar'); Mus.tocar(el.dataset.v, false, 'mus-' + (S.musUso || prefs().musica.uso || 'relaxar')); },
   musDormir: () => { if (Nat.on) Nat.safe('previaParar'); Mus.dormir(); },
   musTimer: el => { setPref('musica.timer', Number(el.dataset.v)); render(); },
   musUso: el => { S.musUso = el.dataset.v; setPref('musica.uso', el.dataset.v); render(); },
@@ -221,6 +221,13 @@ const ACT = {
   cochiloMais: () => Coch.ajustar(1),
   cochiloDur: el => Coch.definir(el.dataset.v),
   cochiloComecar: () => Coch.comecar(),
+  /* começar com uma respiração ou meditação: a escolha de cada parte, e Pular durante ela */
+  antesTipo: el => { setPref(`antes.${el.dataset.p}.tipo`, el.dataset.v); render(); },
+  antesResp: el => { setPref(`antes.${el.dataset.p}.resp`, el.dataset.v); render(); },
+  antesRMin: el => { setPref(`antes.${el.dataset.p}.rmin`, Number(el.dataset.v)); render(); },
+  antesMed: el => { setPref(`antes.${el.dataset.p}.med`, el.dataset.v); render(); },
+  antesMMin: el => { setPref(`antes.${el.dataset.p}.mmin`, Number(el.dataset.v)); render(); },
+  antesPular: () => Antes.pular(),
   cochiloAutorizar: () => Nat.safe('alarmePermitir'),
   cochiloNotif: async () => {
     const r = await Nat.safe('askNotif');
@@ -482,6 +489,7 @@ async function iniciar() {
   Guia.aoMudar = () => { atualizarFrase(); atualizarCirculo(); };
   Guia.aoTique = () => { atualizarCirculo(); atualizarMusica(); };
   Guia.aoTerminar = () => Sessao.guiaTerminou();
+  Guia.aoPrincipal = g => Antes.entrou(g);
   document.addEventListener('click', onClick);
   /* controles deslizantes e campos de texto: mudam o estado sem redesenhar a tela */
   document.addEventListener('input', e => {

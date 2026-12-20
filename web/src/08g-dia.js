@@ -95,6 +95,6 @@ const Dia = {
     const outros = (LS.get('mixes', []) || []).filter(x => x.id !== id);
     outros.push({ id, nome: p.nome, camadas: this.camadas(p), uso: p.obj, cat: p.obj, secao: 'dia' });
     LS.set('mixes', outros);
-    Mus.tocar('mix:' + id);
+    Mus.tocar('mix:' + id, false, 'mus-' + chave.slice(7));
   },
 };

@@ -457,6 +457,24 @@ async function main() {
     && !/(asset sons|extrator) (8d\/)?musicas\/M1[46]/.test(lcJazz + lcJazz8),
     [(lcJazz.match(/som [^\n]+/g) || []).slice(0, 3), (lcJazz8.match(/som [^\n]+/g) || []).slice(0, 3)]);
 
+  // ---- Start with: a breathing before the workout plays with its own sound; Skip goes to the workout and its music comes in
+  limparLog();
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('oitoD', false); setPref('antes.treino', { tipo: 'resp', resp: 'quadrada', rmin: 1 }); S.tela = 'treino'; render(); })()`);
+  await sleep(600);
+  await click(A('treinoComecar'), 3000);
+  const naPrep = await ev(`!!(Guia.naPreparacao() && document.querySelector('#circulo'))`);
+  const lcPre = logcat();
+  screen('26-start-with-breathing');
+  await cabe('start with breathing');
+  await click(A('antesPular'), 3500);
+  const lcPos = logcat();
+  const noTreino = await ev(`!!(!Guia.naPreparacao() && document.querySelector('#descanso'))`);
+  const musTreino = /som (laço )?midia\/musicas\/T0\d\.ogg \(\d+\/\d+\)/;
+  check('Start with: a breathing comes first with its own sound; Skip goes to the workout and its music comes in', naPrep && noTreino && !musTreino.test(lcPre) && musTreino.test(lcPos),
+    [naPrep, noTreino, (lcPre.match(/som [^\n]+/g) || []).slice(0, 2), (lcPos.match(/som [^\n]+/g) || []).slice(-2)]);
+  await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('antes.treino', { tipo: 'nada' }); S.tela = 'inicio'; render(); })()`);
+  await sleep(500);
+
   // ---- Workout: the rest cue comes from Android, so it works with the screen off
   await ev(`(() => { if (Sessao.ativa) Sessao.encerrar('saiu'); setPref('treino.descanso', 8); setPref('treino.som', 'midia/musicas/T02.ogg'); S.tela = 'treino'; render(); })()`); await sleep(600);
   await cabe('workout');

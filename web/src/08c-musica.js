@@ -26,7 +26,8 @@ const Mus = {
     const k = Math.max(0, ids.indexOf(desde));
     return [...ids.slice(k), ...ids.slice(0, k)].map(caminhoMusica);
   },
-  tocar(v, dormir) {
+  /* parte: de onde veio ("mus-relaxar", "mus-dormir"...), para começar com a respiração ou meditação dela */
+  tocar(v, dormir, parte) {
     const p = prefs(), m = p.musica;
     v = ID_SUBSTITUI[v] || v;
     const ehMusica = /^[A-Z]\d\d$/.test(v), ehMix = v.startsWith('mix:');
@@ -34,16 +35,18 @@ const Mus = {
     const sons = ehMix ? null : ehMusica ? this.lista(v, dormir ? 'estilo' : 'uso') : [v];
     const minutos = Number(m.timer) || 0;            /* 0 = sem fim (8 horas) */
     const totalS = minutos ? minutos * 60 : 8 * 3600;
+    const antes = parte ? Antes.preparar(parte) : null;
     const passos = [];
-    if (dormir && m.vozDormir) DORMIR.forEach((f, i) => passos.push([tr(f), i === DORMIR.length - 1 ? 12 : 26]));
+    /* uma respiração ou meditação antes fica no lugar da voz que guia o começo do Dormir agora */
+    if (dormir && m.vozDormir && !antes) DORMIR.forEach((f, i) => passos.push([tr(f), i === DORMIR.length - 1 ? 12 : 26]));
     passos.push(['', 2]);
-    Sessao.novo('musica', { som: v, dormir: !!dormir, min: minutos });
+    Sessao.novo('musica', { som: v, dormir: !!dormir, min: minutos, antes: Antes.resumo(antes) });
     Sessao.tec = 'musica';
     Sessao.fase = 'guia';
-    Sessao.r.passos.push({ tec: 'musica', ini: agora(), fim: null });
+    Antes.passoInicial('musica', antes);
     Hist.salvar(Sessao.r);
     Guia.iniciar({
-      tec: 'musica', tipo: dormir ? 'dormir' : 'musica', passos, sons, som: ehMix ? v : sons[0], voz: p.voz.musica !== false,
+      tec: 'musica', tipo: dormir ? 'dormir' : 'musica', passos, sons, som: ehMix ? v : sons[0], voz: p.voz.musica !== false, antes,
       extras: fundosSalvos().filter(x => x.v !== caminhoMusica(v)),
       totalMs: totalS * 1000, fimFadeMs: minutos ? Math.min(180000, totalS * 150) : 4000, volSom: volMusica(),
     });
@@ -52,22 +55,22 @@ const Mus = {
     S.tela = 'sessao';
     render();
   },
-  dormir() { this.tocar(prefs().musica.ultima || 'R03', true); },
+  dormir() { this.tocar(prefs().musica.ultima || 'R03', true, 'mus-dormir'); },
   /* Treino e Estudo: o mesmo tocador, com passos que falam (foco, pausa…) no tempo exato e o próprio título */
   sessao(v, cfg) {
     v = SUBSTITUI[v] || v;   /* uma música que saiu do app vira a que ficou no lugar */
     if (v !== 'silencio' && !v.startsWith('mix:') && !disponivel(v)) v = 'silencio';
     const ehMix = v.startsWith('mix:');
     const sons = ehMix || v === 'silencio' ? null : listaDoEstilo(v) || [v];
-    Sessao.novo('musica', { som: v, tipo: cfg.tipo, min: Math.round(cfg.totalS / 60) });
+    Sessao.novo('musica', { som: v, tipo: cfg.tipo, min: Math.round(cfg.totalS / 60), antes: Antes.resumo(cfg.antes) });
     Sessao.tec = 'musica';
     Sessao.fase = 'guia';
-    Sessao.r.passos.push({ tec: 'musica', ini: agora(), fim: null });
+    Antes.passoInicial('musica', cfg.antes);
     Hist.salvar(Sessao.r);
     Treino.descansoAte = 0;
     Guia.iniciar({
       tec: 'musica', tipo: cfg.tipo, passos: cfg.passos, fases: cfg.fases || null, exato: true, sons, som: ehMix ? v : sons ? sons[0] : 'silencio',
-      voz: prefs().voz.musica !== false, totalMs: cfg.totalS * 1000, fimFadeMs: 4000, volSom: volMusica(),
+      voz: prefs().voz.musica !== false, totalMs: cfg.totalS * 1000, fimFadeMs: 4000, volSom: volMusica(), antes: cfg.antes, fundoAntes: cfg.fundoAntes,
     });
     Sessao.salvarEstado();
     S.tela = 'sessao';

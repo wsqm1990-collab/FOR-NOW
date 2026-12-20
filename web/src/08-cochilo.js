@@ -24,7 +24,8 @@ const Coch = {
     if (S.tela === 'cochilo' || S.tela === 'preparar' || S.tela === 'diagnostico') render();
     return this.st;
   },
-  alvo() { return agora() + this.min * 60000; },
+  /* a hora de acordar: com uma respiração ou meditação antes, o cochilo começa depois dela */
+  alvo() { return agora() + Antes.ms('cochilo') + this.min * 60000; },
   pronto(st = this.st) { return !!(st && st.exato && st.notif); },
   /* o que impede o despertador de ser garantido */
   problemas(st = this.st) {
@@ -74,14 +75,16 @@ const Coch = {
   },
   iniciarSessao(tipo, alvo) {
     this.painel = null;
-    Sessao.novo('cochilo', { alarme: tipo, alvo: alvo || null, min: this.min });
+    const antes = Antes.preparar('cochilo');
+    Sessao.novo('cochilo', { alarme: tipo, alvo: alvo || null, min: this.min, antes: Antes.resumo(antes) });
     const p = prefs();
     const som = p.som.cochilo;
     const voz = p.cochiloVoz && p.voz.cochilo !== false;
     let totalMs = 0;
     const margem = tipo === 'sem' ? 0 : 2 * 60000;   /* passa um pouco da hora: quem para o som é o despertador */
-    if (som !== 'silencio') totalMs = (alvo ? Math.max(30000, alvo - agora()) : this.min * 60000) + margem;
-    Sessao.tocarCochilo(roteiroCochilo(tipo, alvo), voz, som, totalMs);
+    /* o tempo do som depois da preparação (ela vem antes, no mesmo plano) */
+    if (som !== 'silencio') totalMs = (alvo ? Math.max(30000, alvo - agora() - (antes ? antes.ms : 0)) : this.min * 60000) + margem;
+    Sessao.tocarCochilo(roteiroCochilo(tipo, alvo), voz, som, totalMs, antes);
     S.tela = 'cochiloSessao';
     render();
   },
@@ -113,7 +116,7 @@ const Coch = {
   quandoTermina() {
     const r = Sessao.r;
     if (!r || r.modo !== 'cochilo') return null;
-    return r.extra.alvo || (r.ini + (r.extra.min || 20) * 60000);
+    return r.extra.alvo || (r.ini + ((r.extra.antes && r.extra.antes.ms) || 0) + (r.extra.min || 20) * 60000);
   },
   finalizar(saida) {
     const r = Sessao.encerrar(saida || 'acordou');

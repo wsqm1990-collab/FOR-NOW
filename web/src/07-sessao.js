@@ -91,12 +91,12 @@ const Sessao = {
     S.tela = 'sessao';
     render();
   },
-  tocarCochilo(passos, voz, som, totalMs) {
+  tocarCochilo(passos, voz, som, totalMs, antes) {
     this.tec = 'cochilo';
     this.fase = 'cochilo';
-    this.r.passos.push({ tec: 'cochilo', ini: agora(), fim: null });
+    Antes.passoInicial('cochilo', antes);
     Hist.salvar(this.r);
-    Guia.iniciar({ tec: 'cochilo', passos, voz, som, totalMs, fimFadeMs: 8000, volume: 0.8 });
+    Guia.iniciar({ tec: 'cochilo', passos, voz, som, totalMs, fimFadeMs: 8000, volume: 0.8, antes });
     this.salvarEstado();
   },
 

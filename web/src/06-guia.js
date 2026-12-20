@@ -7,35 +7,71 @@ const Guia = {
   timer: null,
   aoMudar: null,     // (g, i) => a tela troca a frase
   aoTerminar: null,  // (g) => a sessão decide o que vem depois
+  aoPrincipal: null, // (g) => a preparação acabou e começou a parte principal
 
+  /* quanto dura cada frase: na respiração o tempo é exato; nas outras, pelo menos o tempo de ser dita com calma */
+  duracoes(passos, exato) {
+    return passos.map(([t, s]) => exato ? Math.max(300, s * 1000) : Math.max(1000, s * 1000, t ? (Math.ceil(t.length / 11) + 2) * 1000 : 0));
+  },
+  /* o fundo de uma configuração: um mix (salvo, ou sendo montado) toca em camadas; o resto é um som ou uma lista */
+  fundoDe(c) {
+    const mix = c.camadas ? null : Mix.de(c.som && c.som.startsWith('mix:') ? c.som : '');
+    const camadas = c.camadas || (mix ? mix.camadas : null);
+    const sons = camadas ? null : (c.sons || listaDoEstilo(c.som));
+    return {
+      som: c.camadas ? 'mix:' : somReal(c.som || 'silencio'),
+      sons: sons ? sons.map(somReal).filter(x => x !== 'silencio') : null,
+      camadas: camadas ? JSON.parse(JSON.stringify(camadas)) : null,
+    };
+  },
+
+  /* cfg.antes: uma preparação (respiração ou meditação, de Antes.preparar) que vem antes das frases da
+     sessão, no mesmo plano do Android (segue com a tela bloqueada). O som da sessão já toca por baixo
+     dela, a não ser que cfg.fundoAntes dê outro (o treino): aí o da sessão entra quando ela acaba. */
   iniciar(cfg) {
     this.parar();
-    const passos = cfg.passos.filter(Boolean);
-    // cada frase tem pelo menos o tempo de ser dita com calma (na respiração o tempo é exato)
-    const dur = passos.map(([t, s]) => cfg.exato ? Math.max(300, s * 1000) : Math.max(1000, s * 1000, t ? (Math.ceil(t.length / 11) + 2) * 1000 : 0));
+    const ant = cfg.antes || null;
+    const principais = cfg.passos.filter(Boolean);
+    const passos = ant ? [...ant.passos, ...principais] : principais;
+    const durAntes = ant ? this.duracoes(ant.passos, ant.exato) : [];
+    const dur = [...durAntes, ...this.duracoes(principais, cfg.exato)];
+    const msAntes = durAntes.reduce((a, b) => a + b, 0);
     let total = dur.reduce((a, b) => a + b, 0);
-    /* um mix (salvo, ou sendo montado) toca em camadas; o resto é um som ou uma lista */
-    const mix = cfg.camadas ? null : Mix.de(cfg.som && cfg.som.startsWith('mix:') ? cfg.som : '');
-    const camadas = cfg.camadas || (mix ? mix.camadas : null);
-    const sonsCfg = camadas ? null : (cfg.sons || listaDoEstilo(cfg.som));
-    if (cfg.totalMs && cfg.totalMs > total) { dur[dur.length - 1] += cfg.totalMs - total; total = cfg.totalMs; }
+    /* totalMs é o tempo da parte principal (depois da preparação) */
+    if (cfg.totalMs && cfg.totalMs > total - msAntes) { dur[dur.length - 1] += cfg.totalMs - (total - msAntes); total = msAntes + cfg.totalMs; }
+    const principal = this.fundoDe(cfg);
+    const extras = (cfg.extras || []).filter(x => x && x.v && x.v !== 'silencio').map(x => ({ v: somReal(x.v), vol: x.vol }));
+    const proprio = !!(ant && cfg.fundoAntes);
+    const fundo = proprio ? this.fundoDe(cfg.fundoAntes) : principal;
+    const nA = ant ? ant.passos.length : 0;
+    const junta = (a, b, vazio) => (a || b) ? [...(a || Array(nA).fill(vazio)), ...(b || principais.map(() => vazio))] : null;
     const g = this.g = {
       id: uid(), tec: cfg.tec, passos, dur, total, ini: agora(), pausa: 0, pausadoEm: 0,
-      voz: !!cfg.voz, som: somReal(cfg.som || 'silencio'), fimFadeMs: cfg.fimFadeMs || 0, volume: cfg.volume || 1, idx: -1,
-      sons: sonsCfg ? sonsCfg.map(somReal).filter(x => x !== 'silencio') : null, faixa: 0, tipo: cfg.tipo || '', fases: cfg.fases || null, fk: cfg.fk || null, titulo: cfg.titulo || null,
-      camadas: camadas ? JSON.parse(JSON.stringify(camadas)) : null,
-      extras: (cfg.extras || []).filter(x => x && x.v && x.v !== 'silencio').map(x => ({ v: somReal(x.v), vol: x.vol })),
+      voz: !!cfg.voz || !!(ant && ant.fala), som: fundo.som, fimFadeMs: cfg.fimFadeMs || 0, volume: cfg.volume || 1, idx: -1,
+      sons: fundo.sons, faixa: 0, tipo: cfg.tipo || '', titulo: cfg.titulo || null,
+      fases: ant ? junta(ant.fases, cfg.fases, null) : (cfg.fases || null),
+      fk: ant ? (ant.fk ? [...ant.fk, ...principais.map((_, i) => 100000 + i)] : null) : (cfg.fk || null),
+      camadas: fundo.camadas,
+      extras: proprio ? [] : extras,
     };
-    if (cfg.camadas) g.som = 'mix:';
+    if (ant) {
+      g.antes = {
+        n: nA, ms: msAntes, tipo: ant.tipo, id: ant.id, min: ant.min, tec: ant.tec, titulo: ant.titulo, parte: ant.parte, principal: cfg.tec, feito: false,
+        /* cada parte fala (ou não) conforme a voz dela */
+        mudo: [!ant.fala, !cfg.voz],
+        troca: proprio ? Object.assign({}, principal, { extras, volSom: cfg.volSom != null ? cfg.volSom : null }) : null,
+      };
+    }
     if (Nat.on) {
       const plano = {
         id: g.id, ini: g.ini, voz: g.voz, som: nativo(g.som), volume: g.volume, fimFade: g.fimFadeMs, rate: prefs().velocidade, lang: TTS_LANG[LANG],
         labels: { title: 'For Now', text: t('n_text'), paused: t('paused'), pause: t('pause'), resume: t('resume'), end: t('end'), channel: t('n_channel') },
-        passos: passos.map((x, i) => ({ t: x[0], s: dur[i] / 1000, a: clipe(x[0]), v: x[2] || 0 })),
+        passos: passos.map((x, i) => this.mudo(g, i) ? { t: '', s: dur[i] / 1000, a: '', v: x[2] || 0 } : { t: x[0], s: dur[i] / 1000, a: clipe(x[0]), v: x[2] || 0 }),
       };
       if (g.sons) plano.sons = g.sons.map(nativo);
       if (g.camadas || g.extras.length) plano.camadas = this.camadasDe(g);
-      if (cfg.volSom != null) plano.volSom = cfg.volSom;
+      const volSom = proprio ? cfg.fundoAntes.volSom : cfg.volSom;
+      if (volSom != null) plano.volSom = volSom;
       /* o fundo misturado pelo app num só som (como os apps de música); "sistema" volta ao jeito antigo */
       plano.motor = prefs().motorSom === 'sistema' ? 'sistema' : 'app';
       /* junto com outros apps: o Android não pede ao Spotify (ou outro) que pare, e os dois tocam juntos */
@@ -45,6 +81,24 @@ const Guia = {
     this.salvar();
     this.tick();
     return g;
+  },
+  /* uma frase que não é dita: a da parte cuja voz está desligada (só aparece na tela) */
+  mudo(g, i) { return !!(g && g.antes && g.antes.mudo && (i < g.antes.n ? g.antes.mudo[0] : g.antes.mudo[1])); },
+  /* a preparação está acontecendo agora (e não a sessão em si) */
+  naPreparacao(g = this.g) { return !!(g && g.antes && !g.antes.feito && this.indice(g) < g.antes.n); },
+  /* a preparação acabou: no treino entra a música dele; a sessão anota e mostra a parte principal */
+  entrarNaPrincipal(g) {
+    if (!g || !g.antes || g.antes.feito) return;
+    g.antes.feito = true;
+    const x = g.antes.troca;
+    if (x) {
+      g.antes.troca = null;
+      g.som = x.som; g.sons = x.sons; g.camadas = x.camadas; g.extras = x.extras || []; g.faixa = 0;
+      if (Nat.on) { const o = { som: nativo(g.som), camadas: this.camadasDe(g) }; if (x.volSom != null) o.volSom = x.volSom; this.sync(o); }
+      else GuiaWeb.som(g.som, g);
+    }
+    this.salvar();
+    if (this.aoPrincipal) this.aoPrincipal(g);
   },
   salvar() { const g = this.g; if (!g) return; const { idx, ...resto } = g; LS.set('guia', resto); },
   decorrido(g = this.g) { return Math.max(0, (g.pausadoEm || agora()) - g.ini - g.pausa); },
@@ -67,6 +121,7 @@ const Guia = {
     if (!g) return;
     const i = this.indice(g);
     if (i >= g.passos.length) { this.fim(); return; }
+    if (g.antes && !g.antes.feito && i >= g.antes.n) this.entrarNaPrincipal(g);
     if (i !== g.idx) {
       g.idx = i;
       if (!Nat.on) GuiaWeb.passo(g, i);
@@ -172,6 +227,7 @@ const Guia = {
   fim() {
     clearTimeout(this.timer);
     const g = this.g;
+    if (g && g.antes && !g.antes.feito) this.entrarNaPrincipal(g);
     this.g = null;
     LS.del('guia');
     if (!Nat.on) GuiaWeb.parar();
@@ -261,7 +317,7 @@ const GuiaWeb = {
   },
   passo(g, i) {
     const t = g && g.passos[i] && g.passos[i][0];
-    if (!g || !g.voz || !t || g.pausadoEm || !('speechSynthesis' in window)) return;
+    if (!g || !g.voz || !t || g.pausadoEm || Guia.mudo(g, i) || !('speechSynthesis' in window)) return;
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
