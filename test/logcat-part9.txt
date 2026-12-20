@@ -1,0 +1,175 @@
+--------- beginning of main
+12-20 17:04:45.033  1737  2477 I WorkerManager: dispose()
+12-20 17:04:45.034  1737  2477 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+--------- beginning of system
+12-20 17:04:45.311   518   610 D ActivityManager: freezing 3780 com.google.android.rkpdapp
+12-20 17:04:45.533  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:45.541  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946684, pluginId: ForNow, methodName: guiaUpdate
+12-20 17:04:45.542  4445  4445 V Capacitor: callback: 86946684, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxw3j5xhfccf5","som":"midia\/musicas\/R08.ogg","camadas":[{"sons":["midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/M13.ogg","musicas\/M15","midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg"],"vol":1},{"sons":["midia\/sons\/N06.ogg"],"vol":0.45},{"sons":["tom:528:528:0.03842:0"],"vol":0.3}]}
+12-20 17:04:45.561  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:45.563  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946685, pluginId: SystemBars, methodName: setStyle
+12-20 17:04:45.563  4445  4445 V Capacitor: callback: 86946685, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:04:45.564  4445  4445 I ForNow  : mix 3 camadas
+12-20 17:04:45.569  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:45.572  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:45.583  4445  4470 D EGL_emulation: app_time_stats: avg=669.56ms min=500.73ms max=838.39ms count=2
+12-20 17:04:45.770  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:04:45.770  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:04:45.777   518   610 D ActivityManager: freezing 3339 com.google.android.gms.unstable
+12-20 17:04:45.777   834   899 D EGL_emulation: app_time_stats: avg=1461.09ms min=50.13ms max=4131.92ms count=3
+12-20 17:04:45.821  4445  6531 I ForNow  : som tom:528:528:0.03842:0 (1/1)
+12-20 17:04:45.934   156  6516 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-20 17:04:45.990   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:45.991   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:46.288  2367  3439 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.289  2367  2367 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.289  2367  2367 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.290  2367  2367 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-20 17:04:46.291   518   546 D OomAdjuster: Not killing cached processes
+12-20 17:04:46.291  2367  2367 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.291  2367  2367 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.291  2367  2367 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.291  2367  2367 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #3 for com.android.voicemail.impl.ActivationTask@94bcd91 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.293  2367  2367 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@94bcd91 added [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.293  2367  2367 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4998 [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.293  2367  2367 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4998 millis [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:46.563  4445  5766 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-20 17:04:46.622   465   832 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-20 17:04:46.684  4445  6535 D BufferPoolAccessor2.0: bufferpool2 0x73d4d3784f28 : 5(28800 size) total buffers - 4(23040 size) used buffers - 282/287 (recycle/alloc) - 5/565 (fetch/transfer)
+12-20 17:04:46.684   465  6536 D BufferPoolAccessor2.0: bufferpool2 0x79adf70433a8 : 4(368640 size) total buffers - 1(92160 size) used buffers - 276/280 (recycle/alloc) - 5/279 (fetch/transfer)
+12-20 17:04:48.427  4445  6533 D BufferPoolAccessor2.0: bufferpool2 0x73d4d37add98 : 5(28800 size) total buffers - 4(23040 size) used buffers - 544/550 (recycle/alloc) - 11/1091 (fetch/transfer)
+12-20 17:04:48.428   465  6534 D BufferPoolAccessor2.0: bufferpool2 0x79adf70400c8 : 2(184320 size) total buffers - 1(92160 size) used buffers - 539/543 (recycle/alloc) - 4/542 (fetch/transfer)
+12-20 17:04:48.594  4445  4470 D EGL_emulation: app_time_stats: avg=3010.89ms min=3010.89ms max=3010.89ms count=1
+12-20 17:04:48.874  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:48.876  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946686, pluginId: ForNow, methodName: guiaUpdate
+12-20 17:04:48.877  4445  4445 V Capacitor: callback: 86946686, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxw3j5xhfccf5","pausadoEm":1797786288871}
+12-20 17:04:48.877  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:48.880  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946687, pluginId: SystemBars, methodName: setStyle
+12-20 17:04:48.880  4445  4445 V Capacitor: callback: 86946687, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:04:48.885  1022  1022 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PAUSED(2), position=11042, buffered position=0, speed=0.0, updated=245362, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:48.885  1022  1022 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-20 17:04:48.885  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:04:48.886  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=11042, buffered position=0, speed=0.0, updated=245362, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:48.886  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+12-20 17:04:48.887  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:48.887  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:48.887  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:48.887  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+12-20 17:04:48.888  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:04:48.889  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:04:48.889  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:48.889  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:48.890  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:04:48.892  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:04:48.892  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:04:48.892  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:48.892  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:04:48.892  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:48.892  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 2
+12-20 17:04:48.892  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:48.893  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:48.893  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:48.893  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:48.893  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:48.893  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:48.893  1022  1022 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PAUSED(2), position=11042, buffered position=0, speed=0.0, updated=245362, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:48.894  1022  1022 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-20 17:04:48.896  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:04:48.896  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PAUSED(2), position=11042, buffered position=0, speed=0.0, updated=245362, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:48.896  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:04:48.896  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:04:49.039   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:04:49.039   395   496 D audioserver: -129
+12-20 17:04:49.090  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:04:49.090  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:04:49.111   834   899 D EGL_emulation: app_time_stats: avg=1111.36ms min=49.16ms max=3084.05ms count=3
+12-20 17:04:49.323   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:49.324   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:49.418   518   546 D ActivityManager: sync unfroze 5613 com.google.android.gms.ui for 3
+12-20 17:04:49.455  5613  6550 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-20 17:04:50.385  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:50.387  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946688, pluginId: ForNow, methodName: guiaUpdate
+12-20 17:04:50.387  4445  4445 V Capacitor: callback: 86946688, pluginId: ForNow, methodName: guiaUpdate, methodData: {"id":"mxw3j5xhfccf5","pausa":1512,"pausadoEm":0,"refalar":true}
+12-20 17:04:50.388   518  1198 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4445 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@2c8b8c9com.wsqm1990.fornow.GuiaService@e8a10d0 callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-20 17:04:50.389   395   395 D audioserver: FGS Logger Transaction failed
+12-20 17:04:50.389   395   395 D audioserver: -129
+12-20 17:04:50.390   518  2269 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:04:50.391  1022  1022 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PLAYING(3), position=11049, buffered position=0, speed=1.0, updated=246870, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:50.391  1022  1022 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-20 17:04:50.391  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:04:50.391  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=11050, buffered position=0, speed=1.0, updated=246871, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:50.392  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:04:50.392  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:04:50.392  1022  1022 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PLAYING(3), position=11049, buffered position=0, speed=1.0, updated=246870, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:50.397  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:04:50.397  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946689, pluginId: SystemBars, methodName: setStyle
+12-20 17:04:50.398  4445  4445 V Capacitor: callback: 86946689, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:04:50.403  1022  1022 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-20 17:04:50.403  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:04:50.403  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=11051, buffered position=0, speed=1.0, updated=246872, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:04:50.403  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-20 17:04:50.404  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:50.404  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:50.404  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:04:50.404  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+12-20 17:04:50.404  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:04:50.405  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:04:50.405  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:50.406  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:50.406  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-20 17:04:50.406  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:04:50.407  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:50.407  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:50.407  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:04:50.416  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:50.418  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:04:50.430  4445  4470 D EGL_emulation: app_time_stats: avg=917.62ms min=313.44ms max=1521.80ms count=2
+12-20 17:04:50.604  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:04:50.604  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:04:50.610   834   899 D EGL_emulation: app_time_stats: avg=499.60ms min=49.28ms max=1249.29ms count=3
+12-20 17:04:50.840   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:50.841   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:04:51.296  2367  3439 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@94bcd91 [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.297  2367  2367 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-20 17:04:51.297  2367  3439 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.300  2367  3439 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-20 17:04:51.300  2367  3439 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-20 17:04:51.301  2367  3439 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-20 17:04:51.304  2367  6562 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-20 17:04:51.304  2367  6562 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-20 17:04:51.310  2367  6562 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-20 17:04:51.311  2367  6562 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-20 17:04:51.311  2367  3439 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.311  2367  3439 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.312  2367  3439 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.312  2367  3439 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-20 17:04:51.313  2367  3439 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-20 17:04:51.321  2367  6562 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-20 17:04:51.321  2367  6562 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-20 17:04:51.323  2367  3439 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:51.325  1046  1489 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-20 17:04:51.325  1046  1489 D SmsNumberUtils: destAddr is not formatted.
+12-20 17:04:51.325  1046  1489 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-20 17:04:51.329  2367  3439 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-20 17:04:51.689   834   834 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-20 17:04:51.690   834   899 D EGL_emulation: app_time_stats: avg=359.94ms min=49.35ms max=813.09ms count=3
+12-20 17:04:51.831  2367  2367 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-20 17:04:52.123  4445  6535 D BufferPoolAccessor2.0: bufferpool2 0x73d4d3784f28 : 5(28800 size) total buffers - 4(23040 size) used buffers - 481/486 (recycle/alloc) - 8/963 (fetch/transfer)
+12-20 17:04:52.123   465  6536 D BufferPoolAccessor2.0: bufferpool2 0x79adf70433a8 : 4(368640 size) total buffers - 1(92160 size) used buffers - 475/479 (recycle/alloc) - 5/478 (fetch/transfer)
+12-20 17:04:52.221   518   610 D ActivityManager: freezing 5495 com.google.android.gms
+12-20 17:04:52.932  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+--------- beginning of kernel
+12-20 17:04:53.125     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6563 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 17:04:52.933  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946690, pluginId: ForNow, methodName: guiaState
+12-20 17:04:52.933  4445  4445 V Capacitor: callback: 86946690, pluginId: ForNow, methodName: guiaState, methodData: {}
+12-20 17:04:52.936  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","id":"mxw3j5xhfccf5","ini":1797786277829,"pausa":1512,"pausadoEm":0,"running":true,"faixa":0,"faixas":6,"ended":false}
+12-20 17:04:53.006  6568  6568 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 17:04:53.007  6568  6568 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 17:04:53.012   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 17:04:53.012  6568  6569 I Gralloc4: mapper 4.x is not supported
+12-20 17:04:53.208     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.

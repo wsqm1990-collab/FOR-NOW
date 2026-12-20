@@ -1,0 +1,772 @@
+--------- beginning of main
+12-20 17:06:27.447  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:27.448  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946741, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:27.449  4445  4445 V Capacitor: callback: 86946741, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:27.450  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:27.478  4445  4470 D EGL_emulation: app_time_stats: avg=1747.57ms min=1747.57ms max=1747.57ms count=1
+12-20 17:06:28.670   340  4882 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 10673280
+12-20 17:06:28.760  6764  6764 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 17:06:28.761  6764  6764 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 17:06:28.767   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 17:06:28.767  6764  6765 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-20 17:06:28.962     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 17:06:28.822  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:28.823  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946742, pluginId: ForNow, methodName: previaParar
+12-20 17:06:28.823  4445  4445 V Capacitor: callback: 86946742, pluginId: ForNow, methodName: previaParar, methodData: {}
+12-20 17:06:28.824  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:28.826  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946743, pluginId: ForNow, methodName: guiaStart
+12-20 17:06:28.827  4445  4445 V Capacitor: callback: 86946743, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mxw3ljkjjp5w9","ini":1797786388819,"voz":true,"som":"mix:mmxw3liidq9jsu","volume":1,"fimFade":180000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"","s":1800,"a":"","v":0}],"camadas":[{"sons":["midia\/musicas\/R03.ogg","midia\/musicas\/R04.ogg","midia\/musicas\/R05.ogg","midia\/musicas\/R06.ogg","midia\/musicas\/R07.ogg","midia\/musicas\/R08.ogg","midia\/musicas\/R01.ogg","midia\/musicas\/R02.ogg"],"vol":0.85},{"sons":["midia\/sons\/N01.ogg"],"vol":0.38}],"volSom":0.6,"motor":"app","junto":false}
+12-20 17:06:28.827  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:28.829  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946744, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:28.829  4445  4445 V Capacitor: callback: 86946744, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+--------- beginning of system
+12-20 17:06:28.831   518  2268 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER,reasonCode:MEDIA_SESSION_CALLBACK,duration:10000,callingUid:1000>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:3; bindFromPackage:null: isBindService:false]
+12-20 17:06:28.831   518  2268 D OomAdjuster: Not killing cached processes
+12-20 17:06:28.839   518  2268 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4445 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@b44f108com.wsqm1990.fornow.GuiaService@6b516ab callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-20 17:06:28.839   518  2268 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-20 17:06:28.841   518  2268 I MediaSessionStack: addSession to bottom of stack | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:28.841   518  2268 D MediaSessionService: Media button session is changed to com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:28.842  1022  1022 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-20 17:06:28.842  1022  1022 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-20 17:06:28.842  1022  1022 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-20 17:06:28.842  1022  1022 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-20 17:06:28.842   518  2313 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.wsqm1990.fornow reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-20 17:06:28.844  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:28.844  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:28.844  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:28.844  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-20 17:06:28.844  1022  1022 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-20 17:06:28.844  1022  1022 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-20 17:06:28.844  1022  1022 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-20 17:06:28.844  1022  1022 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-20 17:06:28.845  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:28.845  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_NAME_NOTIFY support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_NOTIFY support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:28.845  1022  1022 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-20 17:06:28.848  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.848  1022  1022 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-20 17:06:28.849  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:28.849  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:28.849  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:28.849  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:28.850   518  2313 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:28.851  4445  4445 I ForNow  : somlog início (mistura no app): 8 músicas, sons/N01.ogg
+12-20 17:06:28.852  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-20 17:06:28.853  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:28.853  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-20 17:06:28.854  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:28.854  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=35, buffered position=0, speed=1.0, updated=345334, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:28.854  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:28.854  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:06:28.854  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-20 17:06:28.854  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:28.854  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-20 17:06:28.855  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:28.855  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=35, buffered position=0, speed=1.0, updated=345334, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:28.855  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-20 17:06:28.855  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:28.855  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:28.856  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:28.856  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:06:28.856  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:06:28.856  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.856  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.857  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:28.857  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.857  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-20 17:06:28.858  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:28.858  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:28.858  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:28.858  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:28.860   395  4321 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 17:06:28.860   395  4321 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-20 17:06:28.861   395  4321 D AF::TrackHandle: OpPlayAudio: track:88 usage:1 not muted
+12-20 17:06:28.868   395  4321 D audioserver: FGS Logger Transaction failed
+12-20 17:06:28.868   395  4321 D audioserver: -129
+12-20 17:06:28.869  4445  4445 I ForNow  : guia start id=mxw3ljkjjp5w9 passos=1 som=mix:mmxw3liidq9jsu lista=8 camadas=2 voz=true total=1800000
+12-20 17:06:28.875  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:28.876  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:28.879  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:28.883  4445  6768 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-20 17:06:28.883  4445  6770 D CCodec  : allocate(c2.android.opus.decoder)
+12-20 17:06:28.884  4445  6770 I CCodec  : setting up 'default' as default (vendor) store
+12-20 17:06:28.884  4445  4470 D EGL_emulation: app_time_stats: avg=1406.74ms min=1406.74ms max=1406.74ms count=1
+12-20 17:06:28.885  4445  6770 I CCodec  : Created component [c2.android.opus.decoder]
+12-20 17:06:28.885  4445  6770 D CCodecConfig: read media type: audio/opus
+12-20 17:06:28.886  4445  4445 I ForNow  : somlog saída: alto-falante
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-20 17:06:28.886  4445  6770 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-20 17:06:28.887  4445  6770 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:28.887  4445  6770 D CCodecConfig: c2 config diff is Dict {
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-20 17:06:28.887  4445  6770 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-20 17:06:28.887  4445  6770 D CCodecConfig: }
+12-20 17:06:28.888  4445  6770 D MediaCodec: flushMediametrics
+12-20 17:06:28.888  4445  6770 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-20 17:06:28.888  4445  6770 D CCodecConfig: no c2 equivalents for csd-1
+12-20 17:06:28.888  4445  6770 D CCodecConfig: no c2 equivalents for csd-2
+12-20 17:06:28.888  4445  6770 D CCodecConfig: no c2 equivalents for track-id
+12-20 17:06:28.888  4445  6770 D CCodecConfig: no c2 equivalents for durationUs
+12-20 17:06:28.888  4445  6770 D CCodecConfig: no c2 equivalents for flags
+12-20 17:06:28.888  4445  6770 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-20 17:06:28.888  4445  6770 W Codec2Client: query -- param skipped: index = 1107298332.
+12-20 17:06:28.888  4445  6770 D CCodec  : encoding statistics level = 0
+12-20 17:06:28.888  4445  6770 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t bitrate = 6000
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t max-input-size = 5760
+12-20 17:06:28.888  4445  6770 D CCodec  :   string mime = "audio/opus"
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:28.888  4445  6770 D CCodec  : }
+12-20 17:06:28.888  4445  6770 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:28.888  4445  6770 D CCodec  :   string mime = "audio/raw"
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t channel-mask = 3
+12-20 17:06:28.888  4445  6770 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-20 17:06:28.888  4445  6770 D CCodec  : }
+12-20 17:06:28.888  4445  6770 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:28.888  4445  6770 W Codec2Client: query -- param skipped: index = 1342179345.
+12-20 17:06:28.888  4445  6770 W Codec2Client: query -- param skipped: index = 2415921170.
+12-20 17:06:28.889  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
+12-20 17:06:28.891   465   876 D BufferPoolAccessor2.0: bufferpool2 0x79adf70400c8 : 0(0 size) total buffers - 0(0 size) used buffers - 250/254 (recycle/alloc) - 7/254 (fetch/transfer)
+12-20 17:06:28.891   465   876 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79adf70400c8 cached: 0/0M, 0/0% in use; allocs: 254, 98% recycled; transfers: 254, 97% unfetched
+12-20 17:06:28.891  4445  4445 I ForNow  : somlog saída: tipo 18 sdk_gphone64_x86_64
+12-20 17:06:28.892  4445  5767 D BufferPoolAccessor2.0: bufferpool2 0x73d4d37941f8 : 0(0 size) total buffers - 0(0 size) used buffers - 257/262 (recycle/alloc) - 8/514 (fetch/transfer)
+12-20 17:06:28.892  4445  5767 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73d4d37941f8 cached: 0/0M, 0/0% in use; allocs: 262, 98% recycled; transfers: 514, 98% unfetched
+12-20 17:06:28.892  4445  6770 I CCodecBufferChannel: [c2.android.opus.decoder#434] Created output block pool with allocatorID 16 => poolID 50 - OK
+12-20 17:06:28.892  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] Configured output block pool ids 50 => OK
+12-20 17:06:28.892   465  6771 D SimpleC2Component: Using output block pool with poolID 50 => got 50 - 0
+12-20 17:06:28.893   465  6771 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-20 17:06:28.917  4445  6768 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-20 17:06:28.918  4445  6772 D CCodec  : allocate(c2.android.opus.decoder)
+12-20 17:06:28.918  4445  6772 I CCodec  : setting up 'default' as default (vendor) store
+12-20 17:06:28.919  4445  6772 I CCodec  : Created component [c2.android.opus.decoder]
+12-20 17:06:28.919  4445  6772 D CCodecConfig: read media type: audio/opus
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-20 17:06:28.920  4445  6772 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-20 17:06:28.921  4445  6772 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:28.921  4445  6772 D CCodecConfig: c2 config diff is Dict {
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-20 17:06:28.921  4445  6772 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-20 17:06:28.921  4445  6772 D CCodecConfig: }
+12-20 17:06:28.922  4445  6772 D MediaCodec: flushMediametrics
+12-20 17:06:28.922  4445  6772 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-20 17:06:28.922  4445  6772 D CCodecConfig: no c2 equivalents for csd-1
+12-20 17:06:28.922  4445  6772 D CCodecConfig: no c2 equivalents for csd-2
+12-20 17:06:28.922  4445  6772 D CCodecConfig: no c2 equivalents for track-id
+12-20 17:06:28.922  4445  6772 D CCodecConfig: no c2 equivalents for durationUs
+12-20 17:06:28.922  4445  6772 D CCodecConfig: no c2 equivalents for flags
+12-20 17:06:28.922  4445  6772 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-20 17:06:28.922  4445  6772 W Codec2Client: query -- param skipped: index = 1107298332.
+12-20 17:06:28.922  4445  6772 D CCodec  : encoding statistics level = 0
+12-20 17:06:28.923  4445  6772 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t bitrate = 6000
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t max-input-size = 5760
+12-20 17:06:28.923  4445  6772 D CCodec  :   string mime = "audio/opus"
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:28.923  4445  6772 D CCodec  : }
+12-20 17:06:28.923  4445  6772 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:28.923  4445  6772 D CCodec  :   string mime = "audio/raw"
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t channel-mask = 3
+12-20 17:06:28.923  4445  6772 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-20 17:06:28.923  4445  6772 D CCodec  : }
+12-20 17:06:28.923  4445  6772 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:28.923  4445  6772 W Codec2Client: query -- param skipped: index = 1342179345.
+12-20 17:06:28.923  4445  6772 W Codec2Client: query -- param skipped: index = 2415921170.
+12-20 17:06:28.923  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] Created input block pool with allocatorID 16 => poolID 30 - OK (0)
+12-20 17:06:28.924  4445  6772 I CCodecBufferChannel: [c2.android.opus.decoder#86] Created output block pool with allocatorID 16 => poolID 51 - OK
+12-20 17:06:28.924  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] Configured output block pool ids 51 => OK
+12-20 17:06:28.924   465  6773 D SimpleC2Component: Using output block pool with poolID 51 => got 51 - 0
+12-20 17:06:28.926   465  6773 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-20 17:06:28.937   395   496 D AudioFlinger: mixer(0x75792426d930) throttle end: throttle time(32)
+12-20 17:06:29.037   518   518 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-20 17:06:29.039  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:29.039  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:29.044   834   899 D EGL_emulation: app_time_stats: avg=1665.18ms min=19.85ms max=3310.50ms count=2
+12-20 17:06:29.067  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:29.067  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:29.093   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:29.096  4445  6767 I ForNow  : som midia/musicas/R03.ogg (1/8)
+12-20 17:06:29.096  4445  6767 I ForNow  : som midia/sons/N01.ogg (1/1)
+12-20 17:06:29.097   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:29.289   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:29.292   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:29.396  6348  6348 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-20 17:06:29.396  6348  6348 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-20 17:06:29.398  6348  6348 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-20 17:06:29.593     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-20 17:06:29.594     0     0 I servicemanager: Unregistering artd
+12-20 17:06:29.595     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-20 17:06:29.598     0     0 I init    : Service 'artd' (pid 6348) exited with status 0 oneshot service took 159.895996 seconds in background
+12-20 17:06:29.599     0     0 I init    : Sending signal 9 to service 'artd' (pid 6348) process group...
+12-20 17:06:29.601     0     0 I libprocessgroup: Successfully killed process cgroup uid 1082 pid 6348 in 0ms
+12-20 17:06:30.577  4445  5766 D BufferPoolAccessor2.0: bufferpool2 0x73d4d3799e78 : 0(0 size) total buffers - 0(0 size) used buffers - 339/344 (recycle/alloc) - 9/678 (fetch/transfer)
+12-20 17:06:30.577  4445  5766 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-20 17:06:30.636   465   832 D BufferPoolAccessor2.0: bufferpool2 0x79adf7042a68 : 0(0 size) total buffers - 0(0 size) used buffers - 252/255 (recycle/alloc) - 4/255 (fetch/transfer)
+12-20 17:06:30.637   465   832 D BufferPoolAccessor2.0: bufferpool2 0x79adf70425c8 : 0(0 size) total buffers - 0(0 size) used buffers - 330/336 (recycle/alloc) - 6/336 (fetch/transfer)
+12-20 17:06:30.637   465   832 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-20 17:06:31.577  4445  5766 D BufferPoolAccessor2.0: bufferpool2 0x73d4d37a95e8 : 0(0 size) total buffers - 0(0 size) used buffers - 258/263 (recycle/alloc) - 5/516 (fetch/transfer)
+12-20 17:06:31.577  4445  5766 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-20 17:06:31.682   834   834 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-20 17:06:31.690   834   899 D EGL_emulation: app_time_stats: avg=440.95ms min=10.88ms max=2362.74ms count=6
+12-20 17:06:32.698   518   610 D ActivityManager: freezing 1047 com.android.settings
+12-20 17:06:32.698   518   610 D ActivityManager: freezing 3538 com.android.dynsystem:dynsystem
+12-20 17:06:32.698   518   610 D ActivityManager: freezing 3516 com.android.dynsystem
+12-20 17:06:32.698   518   610 D ActivityManager: freezing 2393 com.android.localtransport
+12-20 17:06:32.698   518   610 D ActivityManager: freezing 1838 com.android.keychain
+12-20 17:06:33.045     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6774 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 17:06:32.857  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:32.859  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946745, pluginId: ForNow, methodName: guiaStop
+12-20 17:06:32.859  4445  4445 V Capacitor: callback: 86946745, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mxw3ljkjjp5w9"}
+12-20 17:06:32.859  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:32.860  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946746, pluginId: ForNow, methodName: brilho
+12-20 17:06:32.860  4445  4445 V Capacitor: callback: 86946746, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-20 17:06:32.860  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:32.860  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946747, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:32.860  4445  4445 V Capacitor: callback: 86946747, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:32.864  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.865  4445  6770 D CCodecBufferChannel: [c2.android.opus.decoder#434] MediaCodec discarded an unknown buffer
+12-20 17:06:32.866  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.866  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.866  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.866  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.867  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.867  4445  6772 D CCodecBufferChannel: [c2.android.opus.decoder#86] MediaCodec discarded an unknown buffer
+12-20 17:06:32.868  4445  4445 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-20 17:06:32.869   465   876 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:32.869  4445  4445 I ForNow  : guia finish complete=false by=app id=mxw3ljkjjp5w9
+12-20 17:06:32.869  4445  4445 I ForNow  : somlog fim (app)
+12-20 17:06:32.870  4445  6772 D MediaCodec: flushMediametrics
+12-20 17:06:32.870  4445  6772 D MediaCodec: flushMediametrics
+12-20 17:06:32.870  4445  6772 W MediaCodec: no metrics handle found
+12-20 17:06:32.870  4445  6778 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:32.873   518  2313 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4445 clientId=android.media.AudioManager@b44f108com.wsqm1990.fornow.GuiaService@6b516ab
+12-20 17:06:32.874  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.874  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.874  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.874  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.874   518  2313 I MediaSessionStack: removeSession | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:32.874   518  2313 D MediaSessionService: Media button session is changed to null
+12-20 17:06:32.875  1022  1022 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-20 17:06:32.875  1022  1022 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-20 17:06:32.876  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:32.876  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:32.876  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:06:32.876  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.876  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.876  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.876  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.876  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.876  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.877  1022  1022 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-20 17:06:32.877  1022  1022 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-20 17:06:32.877  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:32.877  4445  6777 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:32.877   465   475 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:32.877   465   475 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:32.878  4445  6770 D MediaCodec: flushMediametrics
+12-20 17:06:32.878  4445  6770 D MediaCodec: flushMediametrics
+12-20 17:06:32.878  4445  6770 W MediaCodec: no metrics handle found
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= INACTIVE
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature CURRENT_GROUP_OBJ_ID(BIT 13) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature PARENT_GROUP_OBJ_ID(BIT 14) support: false
+12-20 17:06:32.880  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature SEARCH_RESULT_OBJ_ID(BIT 20) support: false
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:06:32.880  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:32.881  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:32.881  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:32.881  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 0
+12-20 17:06:32.881  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:32.882  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:32.882  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:32.883  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:32.883  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mxw3ljkjjp5w9","ini":1797786388819,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1797786392862,"complete":false}
+12-20 17:06:32.888  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:32.896   834   899 D EGL_emulation: app_time_stats: avg=1206.13ms min=1206.13ms max=1206.13ms count=1
+12-20 17:06:32.912  4445  4470 D EGL_emulation: app_time_stats: avg=4027.84ms min=4027.84ms max=4027.84ms count=1
+12-20 17:06:32.995   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:32.995   395   496 D audioserver: -129
+12-20 17:06:33.007   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:33.007   395   496 D audioserver: -129
+12-20 17:06:33.669   518   610 D ActivityManager: freezing 5495 com.google.android.gms
+12-20 17:06:33.670  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:33.672  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946748, pluginId: ForNow, methodName: guiaStart
+12-20 17:06:33.673  4445  4445 V Capacitor: callback: 86946748, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mxw3lnb8y2fks","ini":1797786393668,"voz":true,"som":"midia\/musicas\/R03.ogg","volume":1,"fimFade":180000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"","s":1800,"a":"","v":0}],"sons":["midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg","midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/M13.ogg","musicas\/M15"],"volSom":0.6,"motor":"app","junto":false}
+12-20 17:06:33.674  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:33.674  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946749, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:33.675  4445  4445 V Capacitor: callback: 86946749, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:33.677   518  2341 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER,reasonCode:MEDIA_SESSION_CALLBACK,duration:10000,callingUid:1000>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:4; bindFromPackage:null: isBindService:false]
+12-20 17:06:33.684   518  2313 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/4445 AA=USAGE_MEDIA/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@b44f108com.wsqm1990.fornow.GuiaService@6b516ab callingPack=com.wsqm1990.fornow req=2 flags=0x0 sdk=36
+12-20 17:06:33.684   518  2313 I AudioService.FadeOutManager: unfadeOutUid() uid:10192
+12-20 17:06:33.686   518  2313 I MediaSessionStack: addSession to bottom of stack | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:33.687   518  2313 D MediaSessionService: Media button session is changed to com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:33.687  1022  1022 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-20 17:06:33.688  1022  1022 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-20 17:06:33.688  1022  1022 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-20 17:06:33.688  1022  1022 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-20 17:06:33.688   518  2621 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:33.688  4445  4445 I ForNow  : somlog início (mistura no app): 6 músicas
+12-20 17:06:33.689  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:33.689  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=21, buffered position=0, speed=1.0, updated=350169, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.689  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.689  1022  1022 W MediaControlGattService: Feature PLAYER_NAME_NOTIFY support: true
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:33.690  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+12-20 17:06:33.692  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.692  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:33.692  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.692  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-20 17:06:33.692  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_NOTIFY support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:33.693  1022  1022 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+12-20 17:06:33.694  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.694  1022  1022 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-20 17:06:33.695   395  4321 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 17:06:33.695   395  4321 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-20 17:06:33.695  1022  1022 W MediaPlayerList: onMediaKeyEventSessionChanged(Token): Addressed Player changed to a player we didn't have a session for
+12-20 17:06:33.696   395  4321 D AF::TrackHandle: OpPlayAudio: track:89 usage:1 not muted
+12-20 17:06:33.696  1022  1022 I MediaPlayerList: Adding wrapped media player: com.wsqm1990.fornow at key: 2
+12-20 17:06:33.696  1022  1022 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.wsqm1990.fornow
+12-20 17:06:33.697  1022  1022 D MediaPlayerList: setActivePlayer(): setting player to com.wsqm1990.fornow
+12-20 17:06:33.700   395  4321 D audioserver: FGS Logger Transaction failed
+12-20 17:06:33.700   395  4321 D audioserver: -129
+12-20 17:06:33.701   518  2677 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.wsqm1990.fornow reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-20 17:06:33.702  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:33.702  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=34, buffered position=0, speed=1.0, updated=350182, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.702  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:33.702  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:06:33.702  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:33.702  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:33.702  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:33.703  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:33.703  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-20 17:06:33.703  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:33.703  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-20 17:06:33.703  4445  4445 I ForNow  : guia start id=mxw3lnb8y2fks passos=1 som=midia/musicas/R03.ogg lista=6 camadas=1 voz=true total=1800000
+12-20 17:06:33.704  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:33.705  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=36, buffered position=0, speed=1.0, updated=350184, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.705  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:33.705  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-20 17:06:33.705  1022  1022 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.wsqm1990.fornow : PlaybackState {state=PLAYING(3), position=20, buffered position=0, speed=1.0, updated=350168, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.705  1022  1022 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.wsqm1990.fornow
+12-20 17:06:33.706  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:33.706  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=37, buffered position=0, speed=1.0, updated=350185, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.707  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.707  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.707  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.707  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 2
+12-20 17:06:33.707  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:33.707  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.wsqm1990.fornow
+12-20 17:06:33.708  1022  1022 I MediaPlayerList: sendMediaUpdate: Creating a one item queue for a player with no queue
+12-20 17:06:33.709  1022  1022 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=40, buffered position=0, speed=1.0, updated=350188, actions=519, custom actions=[], active item id=-1, error=null}
+12-20 17:06:33.709  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.709  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:33.709  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:33.712  4445  4445 I ForNow  : somlog saída: alto-falante
+12-20 17:06:33.717  4445  4445 I ForNow  : somlog saída: tipo 18 sdk_gphone64_x86_64
+12-20 17:06:33.720  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:33.721  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:33.733  4445  6782 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-20 17:06:33.734  4445  6783 D CCodec  : allocate(c2.android.opus.decoder)
+12-20 17:06:33.734  4445  6783 I CCodec  : setting up 'default' as default (vendor) store
+12-20 17:06:33.735  4445  6783 I CCodec  : Created component [c2.android.opus.decoder]
+12-20 17:06:33.735  4445  6783 D CCodecConfig: read media type: audio/opus
+12-20 17:06:33.736  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-20 17:06:33.736  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-20 17:06:33.736  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-20 17:06:33.736  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-20 17:06:33.737  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-20 17:06:33.737  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-20 17:06:33.737  4445  6783 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-20 17:06:33.737  4445  6783 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:33.737  4445  6783 D CCodecConfig: c2 config diff is Dict {
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-20 17:06:33.737  4445  6783 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-20 17:06:33.737  4445  6783 D CCodecConfig: }
+12-20 17:06:33.739  4445  6783 D MediaCodec: flushMediametrics
+12-20 17:06:33.739  4445  6783 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-20 17:06:33.739  4445  6783 D CCodecConfig: no c2 equivalents for csd-1
+12-20 17:06:33.739  4445  6783 D CCodecConfig: no c2 equivalents for csd-2
+12-20 17:06:33.739  4445  6783 D CCodecConfig: no c2 equivalents for track-id
+12-20 17:06:33.739  4445  6783 D CCodecConfig: no c2 equivalents for durationUs
+12-20 17:06:33.739  4445  6783 D CCodecConfig: no c2 equivalents for flags
+12-20 17:06:33.739  4445  6783 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-20 17:06:33.739  4445  6783 W Codec2Client: query -- param skipped: index = 1107298332.
+12-20 17:06:33.739  4445  6783 D CCodec  : encoding statistics level = 0
+12-20 17:06:33.739  4445  6783 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t bitrate = 6000
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t max-input-size = 5760
+12-20 17:06:33.739  4445  6783 D CCodec  :   string mime = "audio/opus"
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:33.739  4445  6783 D CCodec  : }
+12-20 17:06:33.739  4445  6783 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:33.739  4445  6783 D CCodec  :   string mime = "audio/raw"
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t channel-mask = 3
+12-20 17:06:33.739  4445  6783 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-20 17:06:33.739  4445  6783 D CCodec  : }
+12-20 17:06:33.740  4445  6783 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:33.741  4445  6783 W Codec2Client: query -- param skipped: index = 1342179345.
+12-20 17:06:33.741  4445  6783 W Codec2Client: query -- param skipped: index = 2415921170.
+12-20 17:06:33.742  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] Created input block pool with allocatorID 16 => poolID 31 - OK (0)
+12-20 17:06:33.743   465   874 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79adf70425c8 cached: 0/0M, 0/0% in use; allocs: 336, 98% recycled; transfers: 336, 98% unfetched
+12-20 17:06:33.743   465   874 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x79adf7042a68 cached: 0/0M, 0/0% in use; allocs: 255, 99% recycled; transfers: 255, 98% unfetched
+12-20 17:06:33.743  4445  5767 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73d4d3799e78 cached: 0/0M, 0/0% in use; allocs: 344, 99% recycled; transfers: 678, 99% unfetched
+12-20 17:06:33.743  4445  6783 I CCodecBufferChannel: [c2.android.opus.decoder#280] Created output block pool with allocatorID 16 => poolID 52 - OK
+12-20 17:06:33.743  4445  5767 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x73d4d37a95e8 cached: 0/0M, 0/0% in use; allocs: 263, 98% recycled; transfers: 516, 99% unfetched
+12-20 17:06:33.743  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] Configured output block pool ids 52 => OK
+12-20 17:06:33.744   465  6784 D SimpleC2Component: Using output block pool with poolID 52 => got 52 - 0
+12-20 17:06:33.745   465  6784 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-20 17:06:33.883   518   518 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-20 17:06:33.885  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:33.885  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:33.902  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:33.902  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:33.928   834   899 D EGL_emulation: app_time_stats: avg=343.85ms min=13.12ms max=984.37ms count=3
+12-20 17:06:33.944   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:33.947   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:33.969  4445  6781 I ForNow  : som midia/musicas/R03.ogg (1/6)
+12-20 17:06:34.139   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:34.141   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:34.577  4445  5766 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-20 17:06:34.637   465   832 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-20 17:06:35.510  5387  5523 I NearbyDiscovery: FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+12-20 17:06:35.511  5387  5523 I NearbyDiscovery: DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+12-20 17:06:36.208  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:36.208  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946750, pluginId: ForNow, methodName: guiaStop
+12-20 17:06:36.209  4445  4445 V Capacitor: callback: 86946750, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mxw3lnb8y2fks"}
+12-20 17:06:36.209  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:36.210  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946751, pluginId: ForNow, methodName: brilho
+12-20 17:06:36.210  4445  4445 V Capacitor: callback: 86946751, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-20 17:06:36.211  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:36.211  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946752, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:36.212  4445  4445 V Capacitor: callback: 86946752, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:36.214  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.215  4445  6783 D CCodecBufferChannel: [c2.android.opus.decoder#280] MediaCodec discarded an unknown buffer
+12-20 17:06:36.217  4445  4445 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-20 17:06:36.217   465  4868 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:36.217   465  4868 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:36.218  4445  6788 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:36.218  4445  6783 D MediaCodec: flushMediametrics
+12-20 17:06:36.218  4445  6783 D MediaCodec: flushMediametrics
+12-20 17:06:36.218  4445  6783 W MediaCodec: no metrics handle found
+12-20 17:06:36.218  4445  4445 I ForNow  : guia finish complete=false by=app id=mxw3lnb8y2fks
+12-20 17:06:36.218  4445  4445 I ForNow  : somlog fim (app)
+12-20 17:06:36.221   518  2677 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4445 clientId=android.media.AudioManager@b44f108com.wsqm1990.fornow.GuiaService@6b516ab
+12-20 17:06:36.222  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.222  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.222  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.222   518  2341 I MediaSessionStack: removeSession | record: com.wsqm1990.fornow/ForNow (userId=0)
+12-20 17:06:36.222   518  2341 D MediaSessionService: Media button session is changed to null
+12-20 17:06:36.223  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.223  1022  1022 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-20 17:06:36.223  1022  1022 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-20 17:06:36.223  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updatePlayerState: playbackState= INACTIVE
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 1
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_URL(BIT 3) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature CURRENT_TRACK_SEGMENT_OBJ_ID(BIT 10) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature CURRENT_TRACK_OBJ_ID(BIT 11) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature NEXT_TRACK_OBJ_ID(BIT 12) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature CURRENT_GROUP_OBJ_ID(BIT 13) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PARENT_GROUP_OBJ_ID(BIT 14) support: false
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateObjectID
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature SEARCH_RESULT_OBJ_ID(BIT 20) support: false
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature PLAYING_ORDER(BIT 15) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateMediaStateChar
+12-20 17:06:36.223  1022  1022 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-20 17:06:36.223  1022  1022 D MediaControlGattService: updateMediaStateChar setting to state= 0
+12-20 17:06:36.224  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:36.224  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:36.224  1022  1022 W AudioMediaPlayerWrapper: The session was destroyed com.wsqm1990.fornow
+12-20 17:06:36.224  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mxw3lnb8y2fks","ini":1797786393668,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1797786396212,"complete":false}
+12-20 17:06:36.225  1022  1022 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.wsqm1990.fornow
+12-20 17:06:36.225  1022  1022 D MediaPlayerList: sendMediaUpdate state=null
+12-20 17:06:36.225  1022  1022 D AvrcpTargetJni: sendMediaUpdateNative
+12-20 17:06:36.225  1022  1022 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-20 17:06:36.225  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.227  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.227  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.232  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.232  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.233  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.233  1022  1022 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 1
+12-20 17:06:36.233  1022  1022 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-20 17:06:36.241  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:36.248   834   899 D EGL_emulation: app_time_stats: avg=464.04ms min=15.04ms max=2071.23ms count=5
+12-20 17:06:36.266  4445  4470 D EGL_emulation: app_time_stats: avg=1676.72ms min=818.47ms max=2534.97ms count=2
+12-20 17:06:36.349   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:36.349   395   496 D audioserver: -129
+12-20 17:06:36.361   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:36.361   395   496 D audioserver: -129
+12-20 17:06:36.883   518  2313 D OomAdjuster: Not killing cached processes
+12-20 17:06:36.883   518  2313 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/4445 clientId=android.media.AudioManager@b44f108com.wsqm1990.fornow.GuiaService@6b516ab
+12-20 17:06:37.018  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:37.019  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946753, pluginId: ForNow, methodName: guiaStart
+12-20 17:06:37.020  4445  4445 V Capacitor: callback: 86946753, pluginId: ForNow, methodName: guiaStart, methodData: {"id":"mxw3lpw7vcxbo","ini":1797786397015,"voz":true,"som":"midia\/musicas\/R03.ogg","volume":1,"fimFade":180000,"rate":0.9,"lang":"pt-BR","labels":{"title":"For Now","text":"Sessão em andamento","paused":"Pausado","pause":"Pausar","resume":"Continuar","end":"Encerrar","channel":"Sessões"},"passos":[{"t":"","s":1800,"a":"","v":0}],"sons":["midia\/musicas\/R03.ogg","midia\/musicas\/R06.ogg","midia\/musicas\/R08.ogg","midia\/musicas\/M08.ogg","midia\/musicas\/M13.ogg","musicas\/M15"],"volSom":0.6,"motor":"app","junto":true}
+12-20 17:06:37.021  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:37.022  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946754, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:37.022  4445  4445 V Capacitor: callback: 86946754, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:37.023   518  2313 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.fornow; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.fornow.GUIA_START cmp=com.wsqm1990.fornow/.GuiaService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER,reasonCode:MEDIA_SESSION_CALLBACK,duration:10000,callingUid:1000>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-20 17:06:37.035  4445  4445 I ForNow  : somlog início (mistura no app): 6 músicas
+12-20 17:06:37.041  4445  4445 I ForNow  : somlog junto com outros apps: sem pedir o foco do áudio (o outro app continua tocando)
+12-20 17:06:37.049   395   395 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-20 17:06:37.049   395   395 D AudioFlinger: Client defaulted notificationFrames to 12000 for frameCount 24000
+12-20 17:06:37.050   395   395 D AF::TrackHandle: OpPlayAudio: track:90 usage:1 not muted
+12-20 17:06:37.057  4445  4445 I ForNow  : guia start id=mxw3lpw7vcxbo passos=1 som=midia/musicas/R03.ogg lista=6 camadas=1 voz=true total=1800000
+12-20 17:06:37.059   395   395 D audioserver: FGS Logger Transaction failed
+12-20 17:06:37.059   395   395 D audioserver: -129
+12-20 17:06:37.064  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:37.065  4445  4445 I ForNow  : somlog saída: alto-falante
+12-20 17:06:37.068  4445  4445 I ForNow  : somlog saída: tipo 18 sdk_gphone64_x86_64
+12-20 17:06:37.071  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:37.081  4445  6791 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-20 17:06:37.081  4445  6792 D CCodec  : allocate(c2.android.opus.decoder)
+12-20 17:06:37.082  4445  6792 I CCodec  : setting up 'default' as default (vendor) store
+12-20 17:06:37.083  4445  6792 I CCodec  : Created component [c2.android.opus.decoder]
+12-20 17:06:37.083  4445  6792 D CCodecConfig: read media type: audio/opus
+12-20 17:06:37.083  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-20 17:06:37.084  4445  6792 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-20 17:06:37.085  4445  6792 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:37.085  4445  6792 D CCodecConfig: c2 config diff is Dict {
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   c2::u32 coded.bitrate.value = 6000
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 5760
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   string input.media-type.value = "audio/opus"
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-20 17:06:37.085  4445  6792 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-20 17:06:37.085  4445  6792 D CCodecConfig: }
+12-20 17:06:37.086  4445  6792 D MediaCodec: flushMediametrics
+12-20 17:06:37.086  4445  6792 D CCodec  : [c2.android.opus.decoder] buffers are bound to CCodec for this session
+12-20 17:06:37.086  4445  6792 D CCodecConfig: no c2 equivalents for csd-1
+12-20 17:06:37.086  4445  6792 D CCodecConfig: no c2 equivalents for csd-2
+12-20 17:06:37.086  4445  6792 D CCodecConfig: no c2 equivalents for track-id
+12-20 17:06:37.086  4445  6792 D CCodecConfig: no c2 equivalents for durationUs
+12-20 17:06:37.086  4445  6792 D CCodecConfig: no c2 equivalents for flags
+12-20 17:06:37.086  4445  6792 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 2
+12-20 17:06:37.087  4445  6792 W Codec2Client: query -- param skipped: index = 1107298332.
+12-20 17:06:37.087  4445  6792 D CCodec  : encoding statistics level = 0
+12-20 17:06:37.087  4445  6792 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t bitrate = 6000
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t max-input-size = 5760
+12-20 17:06:37.087  4445  6792 D CCodec  :   string mime = "audio/opus"
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:37.087  4445  6792 D CCodec  : }
+12-20 17:06:37.087  4445  6792 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t channel-count = 2
+12-20 17:06:37.087  4445  6792 D CCodec  :   string mime = "audio/raw"
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t sample-rate = 48000
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t channel-mask = 3
+12-20 17:06:37.087  4445  6792 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-20 17:06:37.087  4445  6792 D CCodec  : }
+12-20 17:06:37.087  4445  6792 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-20 17:06:37.088  4445  6792 W Codec2Client: query -- param skipped: index = 1342179345.
+12-20 17:06:37.088  4445  6792 W Codec2Client: query -- param skipped: index = 2415921170.
+12-20 17:06:37.088  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] Created input block pool with allocatorID 16 => poolID 32 - OK (0)
+12-20 17:06:37.088  4445  6792 I CCodecBufferChannel: [c2.android.opus.decoder#141] Created output block pool with allocatorID 16 => poolID 53 - OK
+12-20 17:06:37.089  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] Configured output block pool ids 53 => OK
+12-20 17:06:37.092   465  6793 D SimpleC2Component: Using output block pool with poolID 53 => got 53 - 0
+12-20 17:06:37.092   465  6793 I C2SoftOpusDec: Configuring decoder: 48000 Hz, 2 channels
+12-20 17:06:37.234   518   518 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-20 17:06:37.235  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:37.235  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:37.259  1665  1946 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-20 17:06:37.259  1665  1946 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-20 17:06:37.278   834   899 D EGL_emulation: app_time_stats: avg=343.06ms min=13.90ms max=980.97ms count=3
+12-20 17:06:37.294   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:37.297   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:37.324  4445  6790 I ForNow  : som midia/musicas/R03.ogg (1/6)
+12-20 17:06:37.489   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:37.492   834   898 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-20 17:06:37.578  4445  5766 D BufferPoolAccessor2.0: bufferpool2 0x73d4d37ad6a8 : 0(0 size) total buffers - 0(0 size) used buffers - 225/230 (recycle/alloc) - 5/450 (fetch/transfer)
+12-20 17:06:37.578  4445  5766 D BufferPoolAccessor2.0: bufferpool2 0x73d4d37a8368 : 0(0 size) total buffers - 0(0 size) used buffers - 226/231 (recycle/alloc) - 9/452 (fetch/transfer)
+12-20 17:06:37.578  4445  5766 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-20 17:06:37.637   465   832 D BufferPoolAccessor2.0: bufferpool2 0x79adf703ebf8 : 0(0 size) total buffers - 0(0 size) used buffers - 217/223 (recycle/alloc) - 6/223 (fetch/transfer)
+12-20 17:06:37.637   465   832 D BufferPoolAccessor2.0: bufferpool2 0x79adf7040318 : 0(0 size) total buffers - 0(0 size) used buffers - 221/222 (recycle/alloc) - 1/222 (fetch/transfer)
+12-20 17:06:37.637   465   832 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-20 17:06:38.783   834   834 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-20 17:06:39.548  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:39.549  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946755, pluginId: ForNow, methodName: somLog
+12-20 17:06:39.549  4445  4445 V Capacitor: callback: 86946755, pluginId: ForNow, methodName: somLog, methodData: {}
+12-20 17:06:39.558  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: {"itens":["1797786123521|início (mistura no app): sem fundo","1797786123609|saída: alto-falante","1797786123609|saída: tipo 18 sdk_gphone64_x86_64","1797786130953|tela desligou","1797786159085|tela ligou","1797786163920|fim (app)","1797786163999|início (mistura no app): sem fundo","1797786164056|saída: alto-falante","1797786164061|saída: tipo 18 sdk_gphone64_x86_64","1797786165401|fim (app)","1797786166862|início (mistura no app): sons/N01.ogg","1797786166958|saída: alto-falante","1797786166959|saída: tipo 18 sdk_gphone64_x86_64","1797786170329|fim (app)","1797786226140|início (mistura no app): sem fundo","1797786226168|saída: alto-falante","1797786226172|saída: tipo 18 sdk_gphone64_x86_64","1797786228878|fim (app)","1797786232129|início (mistura no app): sem fundo","1797786232149|saída: alto-falante","1797786232151|saída: tipo 18 sdk_gphone64_x86_64","1797786239149|fim (app)","1797786242530|início (mistura no app): sem fundo","1797786242578|saída: alto-falante","1797786242581|saída: tipo 18 sdk_gphone64_x86_64","1797786248817|fim (app)","1797786250457|início (mistura no app): sons/N02.ogg","1797786250479|saída: alto-falante","1797786250484|saída: tipo 18 sdk_gphone64_x86_64","1797786266658|fim (app)","1797786268661|início (mistura no app): 7 músicas","1797786268691|saída: alto-falante","1797786268694|saída: tipo 18 sdk_gphone64_x86_64","1797786275841|fim (app)","1797786277861|início (mistura no app): 6 músicas","1797786277887|saída: alto-falante","1797786277893|saída: tipo 18 sdk_gphone64_x86_64","1797786301064|fim (app)","1797786301909|início (mistura no app): 8 músicas","1797786301948|saída: alto-falante","1797786301955|saída: tipo 18 sdk_gphone64_x86_64","1797786304605|fim (app)","1797786306029|início (mistura no app): 8d/sons/N01.ogg","1797786306061|saída: alto-falante","1797786306063|saída: tipo 18 sdk_gphone64_x86_64","1797786311177|fim (app)","1797786312630|início (mistura no app): ruidos/rosa.ogg","1797786312646|saída: alto-falante","1797786312648|saída: tipo 18 sdk_gphone64_x86_64","1797786376658|fim (app)","1797786379478|início (mistura no app): 8 músicas","1797786379506|saída: alto-falante","1797786379509|saída: tipo 18 sdk_gphone64_x86_64","1797786385679|fim (app)","1797786388851|início (mistura no app): 8 músicas, sons/N01.ogg","1797786388886|saída: alto-falante","1797786388891|saída: tipo 18 sdk_gphone64_x86_64","1797786392870|fim (app)","1797786393688|início (mistura no app): 6 músicas","1797786393712|saída: alto-falante","1797786393717|saída: tipo 18 sdk_gphone64_x86_64","1797786396218|fim (app)","1797786397035|início (mistura no app): 6 músicas","1797786397041|junto com outros apps: sem pedir o foco do áudio (o outro app continua tocando)","1797786397065|saída: alto-falante","1797786397068|saída: tipo 18 sdk_gphone64_x86_64"]}
+12-20 17:06:39.565  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:39.565  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946756, pluginId: ForNow, methodName: guiaStop
+12-20 17:06:39.566  4445  4445 V Capacitor: callback: 86946756, pluginId: ForNow, methodName: guiaStop, methodData: {"id":"mxw3lpw7vcxbo"}
+12-20 17:06:39.566  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:39.567  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946757, pluginId: ForNow, methodName: brilho
+12-20 17:06:39.567  4445  4445 V Capacitor: callback: 86946757, pluginId: ForNow, methodName: brilho, methodData: {"nivel":-1}
+12-20 17:06:39.568  4445  4445 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-20 17:06:39.569  4445  4445 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 86946758, pluginId: SystemBars, methodName: setStyle
+12-20 17:06:39.569  4445  4445 V Capacitor: callback: 86946758, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT"}
+12-20 17:06:39.572  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.572  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.572  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.572  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.573  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.573  4445  6792 D CCodecBufferChannel: [c2.android.opus.decoder#141] MediaCodec discarded an unknown buffer
+12-20 17:06:39.573  4445  4445 V Capacitor/ForNowPlugin: Notifying listeners for event guia
+12-20 17:06:39.574  4445  4445 I ForNow  : guia finish complete=false by=app id=mxw3lpw7vcxbo
+12-20 17:06:39.574  4445  4445 I ForNow  : somlog fim (app)
+12-20 17:06:39.575  4445  6792 D MediaCodec: flushMediametrics
+12-20 17:06:39.575  4445  6792 D MediaCodec: flushMediametrics
+12-20 17:06:39.575  4445  6792 W MediaCodec: no metrics handle found
+12-20 17:06:39.575   465  4868 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:39.575   465  4868 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:39.575  4445  6797 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-20 17:06:39.578  4445  5766 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-20 17:06:39.583  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","id":"mxw3lpw7vcxbo","ini":1797786397015,"pausa":0,"pausadoEm":0,"running":false,"faixa":0,"faixas":0,"by":"app","endedAt":1797786399569,"complete":false}
+12-20 17:06:39.596   834   899 D EGL_emulation: app_time_stats: avg=463.53ms min=14.49ms max=2068.50ms count=5
+12-20 17:06:39.600  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:39.601  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:39.602  4445  4445 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-20 17:06:39.627  4445  4470 D EGL_emulation: app_time_stats: avg=1680.37ms min=811.16ms max=2549.58ms count=2
+12-20 17:06:39.638   465   832 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-20 17:06:39.704   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:39.704   395   496 D audioserver: -129
+12-20 17:06:39.716   395   496 D audioserver: FGS Logger Transaction failed
+12-20 17:06:39.716   395   496 D audioserver: -129
