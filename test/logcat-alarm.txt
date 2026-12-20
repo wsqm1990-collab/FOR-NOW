@@ -1,0 +1,4 @@
+--------- beginning of main
+12-20 17:17:46.212  4326  4428 I ForNow  : alarme agendado tipo=teste at=1797787106407 proximo=1797787106407
+12-20 17:18:26.417  4326  4326 I ForNow  : alarme tocou tipo=teste previsto=1797787106407 real=1797787106414 atraso=7
+12-20 17:18:34.382  4326  4326 I ForNow  : alarme parou tipo=teste pelaPessoa=true
